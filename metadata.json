@@ -1,0 +1,6 @@
+{
+  "name": "史镜 · 跨时空人格志",
+  "description": "多维性格评测与中外历史名人对照 PWA：通过六维人格坐标系，探索你与历史人物的灵魂共振与命运分叉，支持离线图鉴、对照海报与 AI 跨时空对话。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

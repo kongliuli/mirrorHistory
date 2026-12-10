@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Archive, BookOpen, Compass, Home } from 'lucide-react';
 import { getQuestionsByMode } from './data/questions';
+import { getFigureIndex, loadFigureLibrary } from './data/figureStore';
 import { computeUserVector, matchHistoricalFigures } from './utils/matching';
 import {
   deleteAssessmentRecord,
@@ -11,6 +12,7 @@ import {
 import type {
   AppView,
   AssessmentMatchResult,
+  FigureIndexItem,
   HistoricalFigure,
   SavedAssessmentRecord,
 } from './types';
@@ -37,11 +39,22 @@ export default function App() {
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [matchResult, setMatchResult] = useState<AssessmentMatchResult | null>(null);
-  const [previewFigure, setPreviewFigure] = useState<HistoricalFigure | null>(null);
+  const [previewFigure, setPreviewFigure] = useState<FigureIndexItem | null>(null);
+  const [figures, setFigures] = useState<FigureIndexItem[]>(getFigureIndex);
 
   const [archives, setArchives] = useState<SavedAssessmentRecord[]>(() => loadSavedArchives());
   const [unlockedIds, setUnlockedIds] = useState<string[]>(() => loadUnlockedFigureIds());
   const isSubmittingRef = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    void loadFigureLibrary().then((loadedFigures) => {
+      if (active) setFigures(loadedFigures);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const activeQuestions = useMemo(() => getQuestionsByMode(quizMode), [quizMode]);
 
@@ -77,7 +90,7 @@ export default function App() {
         if (isSubmittingRef.current) return;
         isSubmittingRef.current = true;
         const userVector = computeUserVector(nextAnswers, activeQuestions);
-        const result = matchHistoricalFigures(userVector);
+        const result = matchHistoricalFigures(userVector, figures);
         setMatchResult(result);
         const saved = saveAssessmentResult(result, quizMode);
         setArchives(saved.archives);
@@ -86,15 +99,15 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [answers, activeQuestions, currentQuestionIdx, quizMode]
+    [answers, activeQuestions, currentQuestionIdx, figures, quizMode]
   );
 
   const handleLoadArchive = useCallback((record: SavedAssessmentRecord) => {
-    const recomputed = matchHistoricalFigures(record.userVector);
+    const recomputed = matchHistoricalFigures(record.userVector, figures);
     setMatchResult(recomputed);
     setView('result');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [figures]);
 
   const handleDeleteArchive = useCallback((id: string) => {
     const next = deleteAssessmentRecord(id);
@@ -181,6 +194,7 @@ export default function App() {
             unlockedCount={unlockedIds.length}
             hasHistory={archives.length > 0}
             onOpenArchive={() => navigate('archive')}
+            figures={figures}
           />
         )}
 
@@ -216,6 +230,7 @@ export default function App() {
               initialFigure={previewFigure}
               onClearInitialFigure={() => setPreviewFigure(null)}
               onStartQuiz={() => startQuiz(quizMode)}
+              figures={figures}
             />
           )}
 
@@ -225,6 +240,7 @@ export default function App() {
               onLoadRecord={handleLoadArchive}
               onDeleteRecord={handleDeleteArchive}
               onStartQuiz={() => startQuiz(quizMode)}
+              figures={figures}
             />
           )}
 

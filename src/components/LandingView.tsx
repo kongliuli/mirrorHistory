@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
-import { HERO_ARTWORK_URL, HISTORICAL_FIGURES } from '../data/figures';
-import type { HistoricalFigure } from '../types';
+import { HERO_ARTWORK_URL } from '../data/figures';
+import type { FigureIndexItem } from '../types';
 import { FigurePortrait } from './FigurePortrait';
 import { PWAInstallButton } from './PWAControls';
 
@@ -10,10 +10,11 @@ interface LandingViewProps {
   onChangeMode: (mode: 'quick' | 'deep') => void;
   onStartQuiz: (mode: 'quick' | 'deep') => void;
   onOpenGallery: () => void;
-  onSelectFigurePreview: (figure: HistoricalFigure) => void;
+  onSelectFigurePreview: (figure: FigureIndexItem) => void;
   unlockedCount: number;
   hasHistory: boolean;
   onOpenArchive: () => void;
+  figures: FigureIndexItem[];
 }
 
 const FEATURED_IDS = ['su-shi', 'da-vinci', 'wang-yangming', 'marie-curie'];
@@ -27,10 +28,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
   unlockedCount,
   hasHistory,
   onOpenArchive,
+  figures,
 }) => {
   const featuredFigures = FEATURED_IDS.map((id) =>
-    HISTORICAL_FIGURES.find((f) => f.id === id)
-  ).filter((f): f is HistoricalFigure => Boolean(f));
+    figures.find((f) => f.id === id)
+  ).filter((f): f is FigureIndexItem => Boolean(f));
 
   return (
     <div className="space-y-16 lg:space-y-24 pb-16">
@@ -45,7 +47,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               在历史长卷里，照见与你同频的灵魂与分叉
             </h1>
             <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl">
-              通过日常与抉择情境，测绘你的六维性格坐标系，计算你与 16 位中外历史名人的契合度。不仅告诉你「最像谁」，更用双轨雷达与生平节点拆解你们的<strong>灵魂共振</strong>与<strong>命运异同</strong>。
+               通过日常与抉择情境，测绘你的六维性格坐标系，计算你与馆藏历史名人的契合度。不仅告诉你「最像谁」，更用双轨雷达与生平节点拆解你们的<strong>灵魂共振</strong>与<strong>命运异同</strong>。
             </p>
           </div>
 
@@ -82,7 +84,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                       : 'text-[#57534E] hover:text-[#1A1816]'
                   }`}
                 >
-                  深度剖面 · 14 题（约 3 分钟）
+                   深度剖面 · 18 题（约 3 分钟）
                 </button>
               </div>
             </div>
@@ -111,7 +113,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
             {hasHistory && (
               <p className="text-xs text-[#78716C] pt-1">
-                本地已解锁 <span className="font-mono tabular-nums text-[#1A1816] font-medium">{unlockedCount} / {HISTORICAL_FIGURES.length}</span> 位历史名人
+                本地已解锁 <span className="font-mono tabular-nums text-[#1A1816] font-medium">{unlockedCount} / {figures.length}</span> 位历史名人
                 <span className="mx-2" aria-hidden="true">·</span>
                 <button
                   type="button"
@@ -193,7 +195,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             onClick={onOpenGallery}
             className="text-sm font-medium text-[#1E3A5F] hover:text-[#162C49] inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <span>查看全部 {HISTORICAL_FIGURES.length} 位人物</span>
+            <span>查看全部 {figures.length} 位人物</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
@@ -221,7 +223,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   {figure.name}
                 </h3>
                 <p className="text-xs text-[#57534E] line-clamp-2 leading-relaxed">
-                  {figure.archetype} — {figure.quote}
+                  {figure.archetype} · {figure.role}
                 </p>
               </div>
             </button>

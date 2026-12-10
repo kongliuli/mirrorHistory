@@ -1,0 +1,69 @@
+{
+  "id": "catherine-the-great",
+  "accessionNo": "CM-W51",
+  "name": "叶卡捷琳娜大帝",
+  "englishName": "叶卡捷琳娜大帝",
+  "era": "启蒙近代",
+  "lifespan": "1729—1796",
+  "culture": "west",
+  "role": "政治改革",
+  "archetype": "启蒙铁腕",
+  "gender": "F",
+  "domain": "pol",
+  "eraGroup": "renaissance-enlight",
+  "quote": "我赞成启蒙，但我也必须以专制君主的方式统治。",
+  "quoteSource": "叶卡捷琳娜致伏尔泰书信与《训诫》（1767）所见立场转述",
+  "monogram": "帝",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 42,
+    "order": 58,
+    "social": 86,
+    "drive": 14,
+    "empathy": 28,
+    "risk": 78
+  },
+  "summary": "叶卡捷琳娜以宫廷政变取得皇位后扩张俄国、改革行政和教育，并以启蒙语言包装集权统治，留下改革与帝国扩张并存的遗产。",
+  "biographyMilestones": [
+    {
+      "period": "1762",
+      "title": "政变登上俄国皇位",
+      "detail": "叶卡捷琳娜在近卫军支持下推翻彼得三世，成为俄罗斯帝国女皇。"
+    },
+    {
+      "period": "1767",
+      "title": "颁布《训诫》并召开立法委员会",
+      "detail": "她以孟德斯鸠等启蒙思想撰写《训诫》，试图为帝国法律改革提供原则。"
+    },
+    {
+      "period": "1772—1795",
+      "title": "参与瓜分波兰并扩大疆域",
+      "detail": "俄国在三次瓜分波兰中取得领土，她同时完成对黑海和南方地区的扩张。"
+    }
+  ],
+  "strengths": [
+    "能把启蒙论述转化为行政改革议程",
+    "善于经营宫廷、军队与知识网络的联盟"
+  ],
+  "blindSpots": [
+    "改革理想受制于农奴制与帝国扩张",
+    "以国家秩序为由压制反叛和政治异议"
+  ],
+  "dimensionNotes": {
+    "reason": "《训诫》将刑罚、法律和治理原则组织为改革论证。",
+    "order": "她重组省制、行政机构与教育体系，强化帝国治理能力。",
+    "social": "与伏尔泰等欧洲思想家通信，利用知识网络提升统治合法性。",
+    "drive": "从夺取皇位到扩张黑海，她持续把个人权力转化为国家工程。",
+    "empathy": "推动女子教育和地方慈善机构，关注贵族之外的公共教育需求。",
+    "risk": "1762年发动宫廷政变夺位，承担失败后被囚禁或处决的风险。"
+  },
+  "counterpartIds": [
+    "zheng-yi-sao"
+  ],
+  "evidenceSource": "《叶卡捷琳娜文集》《训诫》、俄罗斯帝国档案与近代俄国史研究",
+  "alternativeArchetype": "启蒙铁腕"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "immanuel-kant",
+  "accessionNo": "CM-W15",
+  "name": "伊曼努尔·康德",
+  "englishName": "伊曼努尔·康德",
+  "era": "启蒙近代",
+  "lifespan": "1724—1804",
+  "culture": "west",
+  "role": "思想哲学",
+  "archetype": "绝对律令",
+  "gender": "M",
+  "domain": "phil",
+  "eraGroup": "renaissance-enlight",
+  "quote": "启蒙就是人类走出自己所加之于自己的不成熟状态。",
+  "quoteSource": "《答复这个问题：什么是启蒙？》（1784）中译",
+  "monogram": "德",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 23,
+    "order": 12,
+    "social": 20,
+    "drive": 90,
+    "empathy": 34,
+    "risk": 14
+  },
+  "summary": "康德以批判哲学重新界定知识、道德与审美的边界，并以公共理性和永久和平构想现代自由人的责任。",
+  "biographyMilestones": [
+    {
+      "period": "1755",
+      "title": "在柯尼斯堡大学取得任教资格",
+      "detail": "康德发表关于宇宙起源的自然史论文并开始大学教学，逐渐形成独立哲学声誉。"
+    },
+    {
+      "period": "1770",
+      "title": "任逻辑与形而上学教授",
+      "detail": "他在柯尼斯堡大学获得教授职位，经历“沉默十年”后完成批判哲学转向。"
+    },
+    {
+      "period": "1781",
+      "title": "出版《纯粹理性批判》",
+      "detail": "该书分析经验与先验条件，随后《实践理性批判》和《判断力批判》构成批判哲学体系。"
+    }
+  ],
+  "strengths": [
+    "能以概念区分处理知识、道德与审美问题",
+    "把个人自律提升为普遍化的道德原则"
+  ],
+  "blindSpots": [
+    "体系化抽象容易忽略历史和身体差异",
+    "关于种族、性别与殖民的判断受十八世纪局限"
+  ],
+  "dimensionNotes": {
+    "reason": "先验分析区分经验材料与使经验可能的认识结构。",
+    "order": "批判哲学以范畴、原则和限度建立严密的知识边界。",
+    "social": "公共理性和法权思想把个人判断放进共同世界的制度条件。",
+    "drive": "多年教学与写作形成稳定的批判体系，坚持完成艰巨的概念工程。",
+    "empathy": "“把人当作目的”要求道德行动尊重每个人的自主性。",
+    "risk": "在宗教审查压力下继续发表启蒙和永久和平论述，承担被限制言论的风险。"
+  },
+  "counterpartIds": [
+    "sun-simiao"
+  ],
+  "evidenceSource": "康德《纯粹理性批判》《实践理性批判》《什么是启蒙》与德国哲学史研究",
+  "alternativeArchetype": "绝对律令"
+}

@@ -8,6 +8,18 @@ export type DimensionKey =
 
 export type PersonalityVector = Record<DimensionKey, number>;
 
+export type FigureDomain = 'phil' | 'pol' | 'sci' | 'soc' | 'exp' | 'art';
+export type FigureGender = 'M' | 'F';
+export type EraGroup =
+  | 'preqin'
+  | 'han-wei'
+  | 'tang-song'
+  | 'ming-modern'
+  | 'classic-medieval'
+  | 'renaissance-enlight'
+  | 'modern-sci-soc'
+  | 'modern-pol-art-phil';
+
 export interface DimensionDefinition {
   key: DimensionKey;
   label: string;
@@ -42,7 +54,7 @@ export interface BiographyMilestone {
   detail: string;
 }
 
-export interface HistoricalFigure {
+export interface FigureIndexItem {
   id: string;
   accessionNo: string;
   name: string;
@@ -52,8 +64,11 @@ export interface HistoricalFigure {
   culture: 'east' | 'west';
   role: string;
   archetype: string;
-  quote: string;
-  quoteSource: string;
+  domain?: FigureDomain;
+  gender?: FigureGender;
+  eraGroup?: EraGroup;
+  shardId?: string;
+  portraitTier?: 'hero' | 'curated' | 'monogram';
   portraitUrl?: string;
   monogram: string;
   sealStyle: {
@@ -62,19 +77,40 @@ export interface HistoricalFigure {
     ink: string;
   };
   vector: PersonalityVector;
+  counterpartIds: string[];
+}
+
+export interface FigureDetail {
+  quote: string;
+  quoteSource: string;
   summary: string;
   biographyMilestones: BiographyMilestone[];
   strengths: string[];
   blindSpots: string[];
   dimensionNotes: Record<DimensionKey, string>;
-  counterpartIds: string[];
+  evidenceSource?: string;
+  alternativeArchetype?: string;
+}
+
+export type HistoricalFigure = FigureIndexItem & FigureDetail;
+
+export interface FigureIndex {
+  version: 1;
+  generatedAt: string;
+  contentHash: string;
+  figures: FigureIndexItem[];
+  stats: {
+    mean: PersonalityVector;
+    standardDeviation: PersonalityVector;
+  };
 }
 
 export interface MatchScoreItem {
-  figure: HistoricalFigure;
+  figure: FigureIndexItem;
   matchPercent: number;
   euclideanDistance: number;
   cosineSimilarity: number;
+  rawAffinity: number;
 }
 
 export interface DimensionComparison {

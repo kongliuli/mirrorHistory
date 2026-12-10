@@ -6,10 +6,15 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
-    "build": "vite build",
+    "build": "npm run validate:figures && npm run build:figures && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "build:figures": "node scripts/build-figures.mjs",
+    "validate:figures": "node scripts/validate-figures.mjs",
+    "validate:questions": "node --import tsx scripts/validate-question-structure.mjs",
+    "validate:monte-carlo": "node --import tsx scripts/validate-monte-carlo.mjs",
+    "test": "node --import tsx --test src/**/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

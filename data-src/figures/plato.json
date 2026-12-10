@@ -1,0 +1,69 @@
+{
+  "id": "plato",
+  "accessionNo": "CM-W10",
+  "name": "柏拉图",
+  "englishName": "柏拉图",
+  "era": "古典时代",
+  "lifespan": "约公元前427年—前347年",
+  "culture": "west",
+  "role": "思想哲学",
+  "archetype": "理念学院",
+  "gender": "M",
+  "domain": "phil",
+  "eraGroup": "classic-medieval",
+  "quote": "未经审视的人生不值得过。",
+  "quoteSource": "柏拉图《申辩篇》38a 中译",
+  "monogram": "图",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 63,
+    "order": 32,
+    "social": 56,
+    "drive": 92,
+    "empathy": 48,
+    "risk": 34
+  },
+  "summary": "柏拉图以苏格拉底对话、理念论和政治哲学构造西方哲学经典体系，并通过雅典学园形成长期教育传统。",
+  "biographyMilestones": [
+    {
+      "period": "公元前399年",
+      "title": "苏格拉底受审并被处死",
+      "detail": "苏格拉底之死使柏拉图反思城邦政治、知识与正义，成为其写作的核心背景。"
+    },
+    {
+      "period": "约公元前387年",
+      "title": "在雅典创立学园",
+      "detail": "柏拉图建立学园，组织数学、哲学和政治教育，吸引亚里士多德等学生。"
+    },
+    {
+      "period": "约公元前360年",
+      "title": "完成《理想国》等政治对话",
+      "detail": "他以对话形式讨论正义、灵魂、教育和政体，构造哲学家治理的理想模型。"
+    }
+  ],
+  "strengths": [
+    "用对话形式持续检验概念和政治判断",
+    "把教育、灵魂和制度放入统一的哲学结构"
+  ],
+  "blindSpots": [
+    "理念论和等级政治压低了经验与民主参与的价值",
+    "作品中的戏剧性发言使作者立场常难以直接确定"
+  ],
+  "dimensionNotes": {
+    "reason": "对话通过反诘、定义和反例逐步检验正义与知识概念。",
+    "order": "灵魂三分、教育阶段和政体类型形成层级化哲学秩序。",
+    "social": "学园、苏格拉底圈子和西西里政治经验塑造了其公共思想。",
+    "drive": "在导师死亡与政治失败后仍持续经营学园和写作。",
+    "empathy": "《理想国》以洞穴寓言呈现受限教育者的困境和转变。",
+    "risk": "以哲学家治理挑战雅典民主的常识，承担政治理想被视为反民主的风险。"
+  },
+  "counterpartIds": [
+    "wang-xizhi"
+  ],
+  "evidenceSource": "柏拉图《申辩篇》《理想国》《会饮篇》、古典哲学手稿与雅典史研究",
+  "alternativeArchetype": "理念学院"
+}

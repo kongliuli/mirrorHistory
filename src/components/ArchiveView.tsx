@@ -1,13 +1,13 @@
 import React from 'react';
 import { ArrowRight, Trash2 } from 'lucide-react';
-import { getFigureById } from '../data/figures';
-import type { SavedAssessmentRecord } from '../types';
+import type { FigureIndexItem, SavedAssessmentRecord } from '../types';
 
 interface ArchiveViewProps {
   records: SavedAssessmentRecord[];
   onLoadRecord: (record: SavedAssessmentRecord) => void;
   onDeleteRecord: (id: string) => void;
   onStartQuiz: () => void;
+  figures: FigureIndexItem[];
 }
 
 export const ArchiveView: React.FC<ArchiveViewProps> = ({
@@ -15,6 +15,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
   onLoadRecord,
   onDeleteRecord,
   onStartQuiz,
+  figures,
 }) => {
   return (
     <div className="space-y-8 pb-16 max-w-4xl mx-auto">
@@ -32,7 +33,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
         <div className="bg-white border border-[#E4DFD4] rounded-2xl p-10 text-center space-y-4">
           <p className="text-lg font-semibold text-[#1A1816]">尚未保存任何评测档案</p>
           <p className="text-sm text-[#57534E] max-w-md mx-auto">
-            完成 8 题快速对照或 14 题深度剖面后，系统会自动为你封存一份带时间戳的六维档案，方便随时回看。
+             完成 8 题快速对照或 18 题深度剖面后，系统会自动为你封存一份带时间戳的六维档案，方便随时回看。
           </p>
           <button
             type="button"
@@ -46,9 +47,9 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
       ) : (
         <div className="space-y-3">
           {records.map((rec) => {
-            const primary = getFigureById(rec.primaryFigureId);
-            const east = getFigureById(rec.bestEastId);
-            const west = getFigureById(rec.bestWestId);
+            const primary = figures.find((figure) => figure.id === rec.primaryFigureId);
+            const east = figures.find((figure) => figure.id === rec.bestEastId);
+            const west = figures.find((figure) => figure.id === rec.bestWestId);
             const dateStr = new Date(rec.createdAt).toLocaleString('zh-CN', {
               year: 'numeric',
               month: '2-digit',
@@ -66,7 +67,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#78716C] font-mono tabular-nums">
                     <span>{dateStr}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{rec.mode === 'quick' ? '快速版 8 题' : '深度版 14 题'}</span>
+                    <span>{rec.mode === 'quick' ? '快速版 8 题' : '深度版 18 题'}</span>
                   </div>
                   <h2 className="text-lg font-semibold text-[#1A1816]">
                     主匹配：{primary?.name ?? rec.primaryFigureId}

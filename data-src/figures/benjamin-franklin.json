@@ -1,0 +1,69 @@
+{
+  "id": "benjamin-franklin",
+  "accessionNo": "CM-W35",
+  "name": "本杰明·富兰克林",
+  "englishName": "本杰明·富兰克林",
+  "era": "启蒙近代",
+  "lifespan": "1706—1790",
+  "culture": "west",
+  "role": "实干商医教",
+  "archetype": "务实通才",
+  "gender": "M",
+  "domain": "soc",
+  "eraGroup": "renaissance-enlight",
+  "quote": "能够忍耐的人，就能够得到他想要的东西。",
+  "quoteSource": "《穷理查年鉴》（1736）格言，中译",
+  "monogram": "林",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 40,
+    "order": 44,
+    "social": 90,
+    "drive": 22,
+    "empathy": 64,
+    "risk": 54
+  },
+  "summary": "富兰克林把印刷、科学实验、公共组织和外交结合起来，既推动费城公共事业，也在美国独立和宪法建构中发挥关键作用。",
+  "biographyMilestones": [
+    {
+      "period": "1729",
+      "title": "接手《宾夕法尼亚公报》",
+      "detail": "富兰克林成为报纸经营者和主要撰稿人，以印刷业积累财富并扩大公共影响。"
+    },
+    {
+      "period": "1752",
+      "title": "完成雷电实验并推动避雷针",
+      "detail": "风筝实验使他研究电与雷电的关系，随后改进避雷针并成为欧洲科学界熟知的实验家。"
+    },
+    {
+      "period": "1776",
+      "title": "参与《独立宣言》与外交",
+      "detail": "他参与起草《独立宣言》，随后赴法国争取军事与财政援助。"
+    }
+  ],
+  "strengths": [
+    "把科学兴趣转为公共设施和可使用的发明",
+    "能在印刷、政治谈判与社团组织之间切换"
+  ],
+  "blindSpots": [
+    "早期政治立场受殖民利益和阶层身份限制",
+    "晚年的反奴隶制立场来得较晚，仍留下历史矛盾"
+  ],
+  "dimensionNotes": {
+    "reason": "1752年雷电实验以可重复的电学观察挑战自然现象的传统解释。",
+    "order": "他创办图书馆、消防队和大学等组织，把个人兴趣变成城市制度。",
+    "social": "费城俱乐部和法国外交活动显示他善于建立跨阶层、跨国合作网络。",
+    "drive": "从学徒印刷工到外交家，他持续通过自学扩大行动范围。",
+    "empathy": "图书馆、消防组织和医院等倡议直接改善普通城市居民生活。",
+    "risk": "1776年后赴法国谈判援助，承担失败可能导致战争失利的政治风险。"
+  },
+  "counterpartIds": [
+    "zhang-jian"
+  ],
+  "evidenceSource": "富兰克林《自传》《穷理查年鉴》、美国国会文献与科学史档案",
+  "alternativeArchetype": "务实通才"
+}

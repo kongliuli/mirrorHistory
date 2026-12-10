@@ -619,7 +619,7 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
     quoteSource: '《致提奥书信集》',
     monogram: 'V',
     sealStyle: { bg: '#F2EEE4', accent: '#B07D2B', ink: '#1A1816' },
-    vector: { reason: 95, order: 86, social: 24, drive: 94, empathy: 96, risk: 78 },
+    vector: { reason: 95, order: 86, social: 24, drive: 94, empathy: 95, risk: 78 },
     summary:
       '生前几乎只卖出一幅画，却用十年燃烧般的创作点亮了整个现代艺术史。在他给弟弟提奥的数百封书信里，藏着对矿工、麦田与星空最深沉滚烫的爱与清醒的艺术思考。',
     biographyMilestones: [
@@ -711,7 +711,7 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
     quoteSource: '古典史传记述',
     monogram: 'X',
     sealStyle: { bg: '#EDE9E2', accent: '#7A2E2E', ink: '#1A1816' },
-    vector: { reason: 46, order: 84, social: 90, drive: 48, empathy: 34, risk: 96 },
+    vector: { reason: 46, order: 84, social: 90, drive: 48, empathy: 34, risk: 95 },
     summary:
       '师从亚里士多德、20岁即位、32岁便建立横跨欧亚非大帝国的传奇统帅。他不仅以闪电战术未尝败绩，更试图融合希腊与波斯文明，把“边界”二字从自己的词典里抹去。',
     biographyMilestones: [

@@ -29,6 +29,8 @@ export const ResultView: React.FC<ResultViewProps> = ({
 }) => {
   const {
     activeFigure,
+    detailLoading,
+    detailError,
     report,
     script,
     showOverture,
@@ -40,6 +42,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
     setSelectedFigureId,
     setActiveAct,
     setShowPosterModal,
+    openPoster,
     replayOverture,
     enterStage,
     selectAct,
@@ -64,12 +67,12 @@ export const ResultView: React.FC<ResultViewProps> = ({
           viewAllActs={viewAllActs}
           onSelectFigure={setSelectedFigureId}
           onToggleViewAll={toggleViewAllActs}
-          onOpenPoster={() => setShowPosterModal(true)}
+          onOpenPoster={openPoster}
           onRetake={onRetake}
         />
 
         <AnimatePresence mode="wait">
-          {showOverture ? (
+          {showOverture && activeFigure && report && script ? (
             <OvertureCurtain
               key={`overture-${activeFigure.id}`}
               figure={activeFigure}
@@ -77,7 +80,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
               overtureLines={script.overtureLines}
               onEnterStage={enterStage}
             />
-          ) : (
+          ) : activeFigure && report && script ? (
             <motion.div
               key="stage-body"
               initial={{ opacity: 0 }}
@@ -129,7 +132,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
                   <ActFiveFinale
                     report={report}
                     script={script}
-                    onOpenPoster={() => setShowPosterModal(true)}
+                    onOpenPoster={openPoster}
                     onOpenGallery={onOpenGallery}
                   />
                 )}
@@ -144,11 +147,21 @@ export const ResultView: React.FC<ResultViewProps> = ({
                 )}
               </div>
             </motion.div>
+          ) : (
+            <div className="min-h-[420px] flex items-center justify-center px-6 text-center">
+              <p className="text-sm text-[#B8B0C4]">
+                {detailLoading
+                  ? '正在加载人物档案……'
+                  : detailError
+                    ? '人物档案暂时无法加载，请稍后重试。'
+                    : '正在准备剧场演出……'}
+              </p>
+            </div>
           )}
         </AnimatePresence>
       </div>
 
-      {showPosterModal && (
+      {showPosterModal && report && (
         <Suspense fallback={null}>
           <PosterModal
             report={report}

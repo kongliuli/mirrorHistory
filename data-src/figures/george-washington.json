@@ -1,0 +1,69 @@
+{
+  "id": "george-washington",
+  "accessionNo": "CM-W19",
+  "name": "乔治·华盛顿",
+  "englishName": "乔治·华盛顿",
+  "era": "启蒙近代",
+  "lifespan": "1732—1799",
+  "culture": "west",
+  "role": "政治改革",
+  "archetype": "克制立宪",
+  "gender": "M",
+  "domain": "pol",
+  "eraGroup": "renaissance-enlight",
+  "quote": "政府不是口才或辩论，而是力量；像火一样，它是危险的仆人和可怕的主人。",
+  "quoteSource": "《告别演说》（1796）中译",
+  "monogram": "顿",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 37,
+    "order": 16,
+    "social": 68,
+    "drive": 70,
+    "empathy": 40,
+    "risk": 44
+  },
+  "summary": "华盛顿以大陆军统帅和美国首任总统的身份完成战争与建国的制度转换，并以主动交出权力树立共和领导者的先例。",
+  "biographyMilestones": [
+    {
+      "period": "1754",
+      "title": "在法英北美冲突中担任军官",
+      "detail": "华盛顿在朱蒙维尔峡谷冲突中崭露头角，随后参与法印战争，积累军事经验。"
+    },
+    {
+      "period": "1775—1781",
+      "title": "统率大陆军争取独立",
+      "detail": "大陆会议任命华盛顿为总司令，他在长期物资短缺中维持军队并最终赢得战争。"
+    },
+    {
+      "period": "1789—1797",
+      "title": "担任美国首任总统并主动退休",
+      "detail": "他主持联邦政府初建、财政制度和外交秩序，第二任期结束后回到弗农山庄。"
+    }
+  ],
+  "strengths": [
+    "能在战争联盟中维持长期组织纪律",
+    "把个人声望转化为新共和国的制度信用"
+  ],
+  "blindSpots": [
+    "奴隶主身份与共和自由理想存在根本矛盾",
+    "军事与总统权威仍为后来行政权扩张留下空间"
+  ],
+  "dimensionNotes": {
+    "reason": "他在战争和建国中接受文官机构的任命与约束。",
+    "order": "军队指挥、财政联邦化和总统行政形成新的权力秩序。",
+    "social": "大陆会议、州政府和法国盟友共同构成独立战争的协作网络。",
+    "drive": "在困境、失败和补给不足中坚持统率大陆军多年。",
+    "empathy": "冬季营地中的军队巡视和补给倡议体现了对士兵处境的关注。",
+    "risk": "战争胜利后拒绝成为君主，主动交出军权并承担政治影响力下降的风险。"
+  },
+  "counterpartIds": [
+    "fan-zhongyan"
+  ],
+  "evidenceSource": "华盛顿《告别演说》、大陆会议文献、总统文件与美国建国史研究",
+  "alternativeArchetype": "克制立宪"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "socrates",
+  "accessionNo": "CM-W09",
+  "name": "苏格拉底",
+  "englishName": "苏格拉底",
+  "era": "古典时代",
+  "lifespan": "约公元前470年—前399年",
+  "culture": "west",
+  "role": "思想哲学",
+  "archetype": "产婆诘问",
+  "gender": "M",
+  "domain": "phil",
+  "eraGroup": "classic-medieval",
+  "quote": "我唯一知道的，就是我一无所知。",
+  "quoteSource": "柏拉图《申辩篇》21d 中译转述",
+  "monogram": "底",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 47,
+    "order": 82,
+    "social": 86,
+    "drive": 94,
+    "empathy": 54,
+    "risk": 76
+  },
+  "summary": "苏格拉底以街头问答、反诘和道德自省挑战雅典知识权威，受审后拒绝逃亡并饮鸩而死，成为哲学生活的象征。",
+  "biographyMilestones": [
+    {
+      "period": "约公元前431—前404年",
+      "title": "参加伯罗奔尼撒战争",
+      "detail": "苏格拉底作为重装步兵参加波提狄亚、德里翁和安菲波利斯战役，体现城邦公民责任。"
+    },
+    {
+      "period": "公元前406年",
+      "title": "在审判将军案中坚持程序原则",
+      "detail": "担任五百人会议成员时，他反对在程序不足的情况下集体审判将军。"
+    },
+    {
+      "period": "公元前399年",
+      "title": "因不敬神与腐蚀青年受审并死刑",
+      "detail": "苏格拉底在《申辩篇》式的辩护中拒绝停止哲学活动，最终服毒身亡。"
+    }
+  ],
+  "strengths": [
+    "以连续提问揭示定义和信念中的矛盾",
+    "把道德判断落实为个人生活的一致性"
+  ],
+  "blindSpots": [
+    "反诘可能使对话对象感到羞辱并激化敌意",
+    "没有留下本人著作，思想主要依赖学生和批评者重构"
+  ],
+  "dimensionNotes": {
+    "reason": "苏格拉底式反诘要求对方说明定义并检验推论一致性。",
+    "order": "他把知识、德性和生活选择组织为每日自我审查。",
+    "social": "雅典广场、青年圈和公共法庭成为哲学对话的现场。",
+    "drive": "面对审判和死刑仍坚持哲学生活，不以逃亡换取生存。",
+    "empathy": "他通过承认无知打开对话空间，让被忽视的普通人参与思考。",
+    "risk": "公开质疑城邦权威和名流知识，最终承担被定罪并处死的风险。"
+  },
+  "counterpartIds": [
+    "wang-yangming"
+  ],
+  "evidenceSource": "柏拉图《申辩篇》《克力同》、色诺芬《回忆苏格拉底》与雅典史研究",
+  "alternativeArchetype": "产婆诘问"
+}

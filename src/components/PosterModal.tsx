@@ -3,6 +3,8 @@ import { Download, X } from 'lucide-react';
 import { DIMENSIONS } from '../data/dimensions';
 import type { FigureComparisonReport, PersonalityVector } from '../types';
 
+const LIBRARY_SIZE = 120;
+
 interface PosterModalProps {
   report: FigureComparisonReport;
   userVector: PersonalityVector;
@@ -130,7 +132,7 @@ export const PosterModal: React.FC<PosterModalProps> = ({
       ctx.fillStyle = palette.muted;
       ctx.font = '500 18px "IBM Plex Mono", monospace';
       ctx.fillText(
-        `${figure.accessionNo} · ${figure.culture === 'east' ? '东方剧目' : '西方剧目'}`,
+         `第 ${figure.accessionNo} / ${LIBRARY_SIZE} 席 · ${figure.culture === 'east' ? '东方剧目' : '西方剧目'}`,
         W - 68,
         86
       );
@@ -358,7 +360,7 @@ export const PosterModal: React.FC<PosterModalProps> = ({
       // Footer compliance note
       ctx.fillStyle = palette.muted;
       ctx.font = '400 16px "Noto Sans SC", sans-serif';
-      ctx.fillText('人文性格投射与历史文化对照 · 仅供自我探索与阅读参考', 68, 1134);
+       ctx.fillText(`百席馆藏人格投射 · 仅供自我探索与阅读参考`, 68, 1134);
       ctx.textAlign = 'right';
       ctx.font = '500 16px "IBM Plex Mono", monospace';
       ctx.fillText('CHRONICLE MIRROR THEATER', W - 68, 1134);
@@ -392,9 +394,9 @@ export const PosterModal: React.FC<PosterModalProps> = ({
       <div className="w-full max-w-xl rounded-2xl bg-[#181422] border border-[#342C45] text-[#F5EFE6] p-5 sm:p-6 shadow-2xl my-auto space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs tracking-widest text-[#E5C17B] uppercase">3:4 剧场纪念海报</p>
-            <h3 id="poster-modal-title" className="text-lg font-semibold text-[#F5EFE6]">
-              你 × {figure.name} · {matchPercent}% 特映戏票
+             <p className="text-xs tracking-widest text-[#E5C17B] uppercase">百席馆藏 · 3:4 剧场纪念海报</p>
+             <h3 id="poster-modal-title" className="text-lg font-semibold text-[#F5EFE6]">
+               你 × {figure.name} · 第 {figure.accessionNo} 席 · {matchPercent}% 特映戏票
             </h3>
           </div>
           <button

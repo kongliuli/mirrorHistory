@@ -1,0 +1,69 @@
+{
+  "id": "grace-hopper",
+  "accessionNo": "CM-W59",
+  "name": "格蕾丝·霍珀",
+  "englishName": "格蕾丝·霍珀",
+  "era": "近现代",
+  "lifespan": "1906—1992",
+  "culture": "west",
+  "role": "科学技术",
+  "archetype": "编译先锋",
+  "gender": "F",
+  "domain": "sci",
+  "eraGroup": "modern-sci-soc",
+  "quote": "人类最危险的一句话是：“我们一直都是这样做的。”",
+  "quoteSource": "美国海军与计算史资料中归于霍珀的演讲格言",
+  "monogram": "珀",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 20,
+    "order": 74,
+    "social": 76,
+    "drive": 48,
+    "empathy": 48,
+    "risk": 72
+  },
+  "summary": "霍珀把海军计算经验、编译器设计和标准化教育结合起来，推动高级编程语言与软件工程进入可复用、可培训的阶段。",
+  "biographyMilestones": [
+    {
+      "period": "1934",
+      "title": "取得耶鲁数学博士学位",
+      "detail": "霍珀完成关于代数几何的博士论文，随后在瓦萨学院任教并研究数学。"
+    },
+    {
+      "period": "1944",
+      "title": "加入海军并参与哈佛马克一号",
+      "detail": "二战期间她加入海军预备役，参与马克一号编程，积累大型计算机系统经验。"
+    },
+    {
+      "period": "1952—1959",
+      "title": "推动编译器与COBOL标准",
+      "detail": "霍珀团队开发A-0编译系统并参与FLOW-MATIC、COBOL工作，促进商业软件语言标准化。"
+    }
+  ],
+  "strengths": [
+    "把抽象数学转化为可供更多人使用的软件工具",
+    "善于用教学、标准和示范项目推动技术扩散"
+  ],
+  "blindSpots": [
+    "过度强调标准化可能压缩少数技术路线的试验空间",
+    "军方等级制度与商业需求影响了她对软件方向的选择"
+  ],
+  "dimensionNotes": {
+    "reason": "编译器把人类可读指令转换为机器代码，降低编程的形式门槛。",
+    "order": "她推动语言规范、测试和可维护流程，使软件成为组织化工程。",
+    "social": "海军、企业、大学和标准委员会构成她推广COBOL的协作网络。",
+    "drive": "退役后多次回到现役与培训岗位，持续推动计算教育。",
+    "empathy": "她坚持让更多非数学专业人员学习编程，回应组织对人才可用性的需求。",
+    "risk": "在重视硬件编码的时代推动编译器和英文式语言，承担被技术界质疑的风险。"
+  },
+  "counterpartIds": [
+    "huang-daopo"
+  ],
+  "evidenceSource": "霍珀论文与演讲、美国海军档案、史密森学会计算史资料",
+  "alternativeArchetype": "编译先锋"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "johannes-gutenberg",
+  "accessionNo": "CM-W28",
+  "name": "约翰内斯·古腾堡",
+  "englishName": "约翰内斯·古腾堡",
+  "era": "文艺复兴",
+  "lifespan": "约1400—1468",
+  "culture": "west",
+  "role": "科学技术",
+  "archetype": "活字工匠",
+  "gender": "M",
+  "domain": "sci",
+  "eraGroup": "renaissance-enlight",
+  "quote": "印刷术使文字可以更快、更广地到达读者。",
+  "quoteSource": "古腾堡印刷实践与同时代书籍史料的可靠转述",
+  "monogram": "堡",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 33,
+    "order": 56,
+    "social": 38,
+    "drive": 24,
+    "empathy": 28,
+    "risk": 62
+  },
+  "summary": "古腾堡把金属活字、油性油墨和螺旋压印结合为可复制的印刷系统，推动宗教文本、教育和公共传播发生结构性变化。",
+  "biographyMilestones": [
+    {
+      "period": "约1430年代",
+      "title": "在斯特拉斯堡试验镜具与机械工艺",
+      "detail": "古腾堡以金属加工和镜具制造积累技术经验，并开始试验复制文字的工艺。"
+    },
+    {
+      "period": "约1450",
+      "title": "在美因茨建立印刷作坊",
+      "detail": "他与投资者合作改进活字、铸字和印刷流程，形成可连续生产的作坊系统。"
+    },
+    {
+      "period": "约1455",
+      "title": "完成四十二行圣经印刷",
+      "detail": "四十二行圣经成为早期欧洲印刷的代表成果，证明复杂长篇文本可以批量复制。"
+    }
+  ],
+  "strengths": [
+    "把铸字、油墨、纸张和压印整合为完整流程",
+    "能把手工技艺转化为可扩张的复制生产"
+  ],
+  "blindSpots": [
+    "商业融资和专利式保密导致长期债务与合作纠纷",
+    "印刷传播也会扩大宗教冲突和未经审查的政治文本"
+  ],
+  "dimensionNotes": {
+    "reason": "活字组合让同一版面可以拆解重排，大幅降低复制成本。",
+    "order": "铸字规格、排版、印墨和压印构成标准化作坊流程。",
+    "social": "投资者、抄写传统、教会和城市读者共同形成印刷市场。",
+    "drive": "面对债务诉讼和竞争仍持续改进印刷设备与书籍生产。",
+    "empathy": "更便宜的圣经和文本让非抄写员群体有机会接触书面知识。",
+    "risk": "以新工艺挑战抄本生产与既有书商秩序，承担融资失败和法律纠纷。"
+  },
+  "counterpartIds": [
+    "shang-yang"
+  ],
+  "evidenceSource": "古腾堡圣经、早期印刷品目录、美因茨档案与印刷史研究",
+  "alternativeArchetype": "活字工匠"
+}

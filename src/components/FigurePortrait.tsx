@@ -1,11 +1,84 @@
 import React, { useState } from 'react';
-import type { HistoricalFigure } from '../types';
+import type { FigureDomain, FigureIndexItem } from '../types';
 
 interface FigurePortraitProps {
-  figure: HistoricalFigure;
+  figure: FigureIndexItem;
   className?: string;
   aspectClass?: string;
   compact?: boolean;
+}
+
+export function getPortraitPresentation(figure: Pick<FigureIndexItem, 'portraitUrl'>, imgFailed: boolean): 'image' | 'monogram' {
+  return figure.portraitUrl && !imgFailed ? 'image' : 'monogram';
+}
+
+function getPortraitDomain(figure: Pick<FigureIndexItem, 'domain' | 'role'>): FigureDomain {
+  if (figure.domain) return figure.domain;
+  if (/(科学|数学|技术)/.test(figure.role)) return 'sci';
+  if (/(军事|探险|外交)/.test(figure.role)) return 'exp';
+  if (/(政治|改革)/.test(figure.role)) return 'pol';
+  if (/(哲学|思想)/.test(figure.role)) return 'phil';
+  if (/(文学|艺术|音乐|诗|书画)/.test(figure.role)) return 'art';
+  return 'soc';
+}
+
+function renderDomainGeometry(domain: FigureDomain, accent: string): React.ReactNode {
+  const geometryProps = {
+    fill: 'none',
+    stroke: accent,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+
+  switch (domain) {
+    case 'phil':
+      return (
+        <g {...geometryProps} strokeOpacity="0.2" strokeWidth="1">
+          <circle cx="150" cy="185" r="48" />
+          <circle cx="150" cy="185" r="30" strokeDasharray="2 4" />
+          <path d="M104 185h92M150 139v92" />
+        </g>
+      );
+    case 'pol':
+      return (
+        <g {...geometryProps} strokeOpacity="0.18" strokeWidth="1">
+          <rect x="92" y="127" width="116" height="116" />
+          <rect x="110" y="145" width="80" height="80" strokeDasharray="5 4" />
+          <path d="M92 185h116M150 127v116" />
+        </g>
+      );
+    case 'sci':
+      return (
+        <g {...geometryProps} strokeOpacity="0.2" strokeWidth="1">
+          <ellipse cx="150" cy="185" rx="76" ry="30" transform="rotate(-28 150 185)" />
+          <ellipse cx="150" cy="185" rx="76" ry="30" transform="rotate(28 150 185)" />
+          <circle cx="150" cy="185" r="8" fill={accent} fillOpacity="0.18" />
+          <circle cx="216" cy="149" r="4" fill={accent} fillOpacity="0.36" stroke="none" />
+        </g>
+      );
+    case 'soc':
+      return (
+        <g {...geometryProps} strokeOpacity="0.2" strokeWidth="1">
+          <path d="M150 118l58 34v66l-58 34-58-34v-66z" />
+          <path d="M92 152l58 34 58-34M150 186v66" />
+          <circle cx="150" cy="186" r="7" fill={accent} fillOpacity="0.22" />
+        </g>
+      );
+    case 'exp':
+      return (
+        <g {...geometryProps} strokeOpacity="0.2" strokeWidth="1">
+          <path d="M150 112l14 58 52 15-52 15-14 58-14-58-52-15 52-15z" />
+          <path d="M150 126v118M91 185h118" strokeDasharray="4 5" />
+        </g>
+      );
+    case 'art':
+      return (
+        <g {...geometryProps} strokeOpacity="0.2" strokeWidth="1">
+          <path d="M88 229c24-72 100-112 124-40 13 39-11 73-46 73-31 0-49-23-39-47 9-22 38-31 58-16" />
+          <path d="M94 137l112 96M104 120l112 96" strokeDasharray="3 6" />
+        </g>
+      );
+  }
 }
 
 export const FigurePortrait: React.FC<FigurePortraitProps> = ({
@@ -15,7 +88,8 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
   compact = false,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
-  const showImage = Boolean(figure.portraitUrl) && !imgFailed;
+  const showImage = getPortraitPresentation(figure, imgFailed) === 'image';
+  const portraitDomain = getPortraitDomain(figure);
 
   if (showImage) {
     return (
@@ -102,6 +176,7 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
           strokeOpacity="0.1"
           strokeWidth="1"
         />
+        {renderDomainGeometry(portraitDomain, figure.sealStyle.accent)}
       </svg>
 
       <div className={`relative z-10 flex items-center justify-between ${compact ? 'p-3' : 'p-5'}`}>

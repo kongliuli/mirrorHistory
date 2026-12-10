@@ -6,6 +6,7 @@ import type {
   DimensionComparison,
   DimensionKey,
   FigureComparisonReport,
+  FigureIndexItem,
   HistoricalFigure,
   MatchScoreItem,
   PersonalityVector,
@@ -18,7 +19,7 @@ export function clampScore(value: number): number {
 /**
  * Compute a normalized 6-dimensional personality vector (5..95) from user answers.
  * Scales dynamically by the number of answered questions so both 8-question Quick mode
- * and 14-question Deep mode achieve full, expressive dynamic range across 0-100.
+ * and 18-question Deep mode achieve full, expressive dynamic range across 0-100.
  */
 export function computeUserVector(
   answers: Record<string, string>,
@@ -33,7 +34,15 @@ export function computeUserVector(
     risk: 0,
   };
 
-  const maxAbsPossible: PersonalityVector = {
+  const maxPosPossible: PersonalityVector = {
+    reason: 0,
+    order: 0,
+    social: 0,
+    drive: 0,
+    empathy: 0,
+    risk: 0,
+  };
+  const minNegPossible: PersonalityVector = {
     reason: 0,
     order: 0,
     social: 0,
@@ -56,18 +65,22 @@ export function computeUserVector(
         const absVal = Math.abs(opt.deltas[key] ?? 0);
         if (absVal > questionPeak) questionPeak = absVal;
       }
-      maxAbsPossible[key] += questionPeak;
+        const values = question.options.map((opt) => opt.deltas[key] ?? 0);
+        maxPosPossible[key] += Math.max(0, ...values);
+        minNegPossible[key] += Math.min(0, ...values);
     }
   }
 
   const result = {} as PersonalityVector;
   for (const key of DIMENSION_KEYS) {
-    const span = maxAbsPossible[key];
-    if (span <= 0) {
+    const positive = maxPosPossible[key];
+    const negative = Math.abs(minNegPossible[key]);
+    if (positive <= 0 && negative <= 0) {
       result[key] = 50;
     } else {
-      // Normalize ratio (-1..1) onto a realistic 10..90 range centered at 50
-      const ratio = rawSums[key] / span;
+      const ratio = rawSums[key] >= 0
+        ? rawSums[key] / Math.max(positive, 1)
+        : rawSums[key] / Math.max(negative, 1);
       result[key] = clampScore(50 + ratio * 42);
     }
   }
@@ -81,7 +94,8 @@ export function computeUserVector(
  */
 export function calculateFigureAffinity(
   userVector: PersonalityVector,
-  figure: HistoricalFigure
+  figure: FigureIndexItem,
+  populationStats?: { mean: PersonalityVector; standardDeviation: PersonalityVector }
 ): MatchScoreItem {
   let sumSq = 0;
   let dotCentered = 0;
@@ -89,8 +103,10 @@ export function calculateFigureAffinity(
   let normFigSq = 0;
 
   for (const key of DIMENSION_KEYS) {
-    const u = userVector[key];
-    const f = figure.vector[key];
+    const mean = populationStats?.mean[key] ?? 50;
+    const standardDeviation = populationStats?.standardDeviation[key] ?? 20;
+    const u = 50 + ((userVector[key] - mean) / Math.max(standardDeviation, 1)) * 20;
+    const f = 50 + ((figure.vector[key] - mean) / Math.max(standardDeviation, 1)) * 20;
     const diff = u - f;
     sumSq += diff * diff;
 
@@ -103,14 +119,14 @@ export function calculateFigureAffinity(
 
   const euclideanDistance = Math.sqrt(sumSq);
   // Sharper non-linear proximity curve improves separation among close Top 3 candidates
-  const distanceScore = Math.exp(-euclideanDistance / 92);
+  const distanceScore = Math.exp(-euclideanDistance / 65);
 
   const denom = Math.sqrt(normUserSq) * Math.sqrt(normFigSq);
   const cosineSimilarity = denom > 1e-6 ? dotCentered / denom : 0;
   const cosineNormalized = (cosineSimilarity + 1) / 2; // 0..1
 
   // Weighted blend: Euclidean captures absolute intensity, cosine captures directional shape
-  const blended = distanceScore * 0.78 + cosineNormalized * 0.22;
+  const blended = distanceScore * 0.65 + cosineNormalized * 0.35;
   const matchPercent = Math.max(46, Math.min(98, Math.round(42 + blended * 56)));
 
   return {
@@ -118,6 +134,7 @@ export function calculateFigureAffinity(
     matchPercent,
     euclideanDistance: Number(euclideanDistance.toFixed(2)),
     cosineSimilarity: Number(cosineSimilarity.toFixed(3)),
+    rawAffinity: blended,
   };
 }
 
@@ -126,12 +143,12 @@ export function calculateFigureAffinity(
  */
 export function matchHistoricalFigures(
   userVector: PersonalityVector,
-  figures: HistoricalFigure[] = HISTORICAL_FIGURES
+  figures: FigureIndexItem[] = HISTORICAL_FIGURES
 ): AssessmentMatchResult {
   const rankings = figures
     .map((figure) => calculateFigureAffinity(userVector, figure))
     .sort((a, b) => {
-      if (b.matchPercent !== a.matchPercent) return b.matchPercent - a.matchPercent;
+      if (b.rawAffinity !== a.rawAffinity) return b.rawAffinity - a.rawAffinity;
       return a.euclideanDistance - b.euclideanDistance;
     });
 

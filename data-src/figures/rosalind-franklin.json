@@ -1,0 +1,69 @@
+{
+  "id": "rosalind-franklin",
+  "accessionNo": "CM-W58",
+  "name": "罗莎琳德·富兰克林",
+  "englishName": "罗莎琳德·富兰克林",
+  "era": "近现代",
+  "lifespan": "1920—1958",
+  "culture": "west",
+  "role": "科学技术",
+  "archetype": "精密衍射",
+  "gender": "F",
+  "domain": "sci",
+  "eraGroup": "modern-sci-soc",
+  "quote": "科学和日常生活不能也不应该分开。",
+  "quoteSource": "罗斯琳德·富兰克林书信与演讲相关表述转述",
+  "monogram": "林",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 10,
+    "order": 42,
+    "social": 24,
+    "drive": 66,
+    "empathy": 26,
+    "risk": 40
+  },
+  "summary": "罗斯琳德·富兰克林以精密X射线晶体学揭示DNA、病毒和煤的结构，虽在世时受到性别与合作争议影响，仍成为结构生物学的重要先驱。",
+  "biographyMilestones": [
+    {
+      "period": "1945",
+      "title": "完成剑桥化学博士论文",
+      "detail": "富兰克林研究煤炭和碳材料的微观结构，建立以X射线衍射分析物质的专业能力。"
+    },
+    {
+      "period": "1951—1953",
+      "title": "在伦敦国王学院研究DNA",
+      "detail": "她获得DNA纤维的高质量衍射照片，包括著名的Photo 51，并分析出螺旋结构关键参数。"
+    },
+    {
+      "period": "1953—1958",
+      "title": "转向病毒结构研究",
+      "detail": "离开国王学院后，她在伯克贝克研究烟草花叶病毒，形成病毒结构研究团队，去世前仍在工作。"
+    }
+  ],
+  "strengths": [
+    "以实验精度和数据质量解决结构问题",
+    "能独立建立从样品制备到数学解释的完整流程"
+  ],
+  "blindSpots": [
+    "团队沟通和机构分工导致其贡献长期被低估",
+    "对数据控制的坚持与合作研究的开放需求存在张力"
+  ],
+  "dimensionNotes": {
+    "reason": "X射线衍射图样把分子排列转化为可计算的结构约束。",
+    "order": "样品制备、曝光、测量和建模组成严格的实验流程。",
+    "social": "剑桥、国王学院和伯克贝克的实验室网络提供跨学科合作。",
+    "drive": "在煤、DNA和病毒三个研究对象间持续推进结构分析。",
+    "empathy": "她把研究成果视为可共同检验的公共知识，重视方法透明。",
+    "risk": "坚持独立解释DNA数据并转向病毒研究，承担机构冲突与学术声誉风险。"
+  },
+  "counterpartIds": [
+    "wu-jianxiong"
+  ],
+  "evidenceSource": "富兰克林论文与实验记录、DNA晶体学档案、伦敦大学档案与科学史研究",
+  "alternativeArchetype": "精密衍射"
+}

@@ -46,8 +46,26 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2}', 'pwa-*.png', 'apple-touch-icon.png', 'data/figures/index.json'],
+          globIgnores: ['**/portraits/extended/**', '**/data/figures/shards/**'],
+          maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: /\/data\/figures\/shards\/.*\.json$/i,
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'figure-shards',
+                expiration: { maxEntries: 16, maxAgeSeconds: 60 * 60 * 24 * 30, purgeOnQuotaError: true },
+              },
+            },
+            {
+              urlPattern: /\/portraits\/.*\.webp$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'figure-portraits',
+                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 60, purgeOnQuotaError: true },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',

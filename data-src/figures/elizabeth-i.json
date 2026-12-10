@@ -1,0 +1,69 @@
+{
+  "id": "elizabeth-i",
+  "accessionNo": "CM-W50",
+  "name": "伊丽莎白一世",
+  "englishName": "伊丽莎白一世",
+  "era": "文艺复兴",
+  "lifespan": "1533—1603",
+  "culture": "west",
+  "role": "政治改革",
+  "archetype": "审慎女王",
+  "gender": "F",
+  "domain": "pol",
+  "eraGroup": "renaissance-enlight",
+  "quote": "我知道我拥有一个弱小而柔弱女人的身体，但我有一颗英格兰国王的心。",
+  "quoteSource": "蒂尔伯里演说（1588）史料转述",
+  "monogram": "世",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 34,
+    "order": 24,
+    "social": 80,
+    "drive": 22,
+    "empathy": 26,
+    "risk": 39
+  },
+  "summary": "伊丽莎白一世在宗教分裂与欧洲强权竞争中稳定英格兰政局，以海军防御、宗教和解与文化赞助塑造都铎晚期国家。",
+  "biographyMilestones": [
+    {
+      "period": "1558",
+      "title": "继承英格兰王位",
+      "detail": "玛丽一世去世后，伊丽莎白即位，面对宗教冲突、财政压力和王位继承问题。"
+    },
+    {
+      "period": "1559",
+      "title": "推动宗教和解安排",
+      "detail": "她支持《至尊法案》和《统一法案》，确立英格兰教会的国家框架并缓和派系冲突。"
+    },
+    {
+      "period": "1588",
+      "title": "应对西班牙无敌舰队",
+      "detail": "西班牙舰队入侵时，伊丽莎白在蒂尔伯里向军队发表演说，英格兰随后击退入侵。"
+    }
+  ],
+  "strengths": [
+    "能在宗教派系之间维持可运作的政治平衡",
+    "善于利用仪式、演说和文化赞助塑造君主形象"
+  ],
+  "blindSpots": [
+    "继承人问题长期悬而未决并加剧宫廷竞争",
+    "对爱尔兰和殖民扩张的国家暴力承担历史责任"
+  ],
+  "dimensionNotes": {
+    "reason": "她通过宗教法案在教义冲突中选择可执行的制度折衷。",
+    "order": "枢密院、财政和地方行政在她任内形成较稳定的治理协作。",
+    "social": "宫廷仪式、肖像和戏剧赞助把女王形象传播到不同社会层级。",
+    "drive": "在长期未婚与多重继承压力下持续维护王权独立。",
+    "empathy": "蒂尔伯里演说承认士兵的危险处境，以共同防卫建立情感联结。",
+    "risk": "1588年亲赴军队附近发表演说，把王室权威置于战争现场。"
+  },
+  "counterpartIds": [
+    "xiao-zhuang"
+  ],
+  "evidenceSource": "伊丽莎白一世演说与书信、英国国家档案馆、都铎史研究",
+  "alternativeArchetype": "审慎女王"
+}

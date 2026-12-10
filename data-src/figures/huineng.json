@@ -1,0 +1,69 @@
+{
+  "id": "huineng",
+  "accessionNo": "CM-E15",
+  "name": "慧能",
+  "englishName": "慧能",
+  "era": "隋唐",
+  "lifespan": "638年—713年",
+  "culture": "east",
+  "role": "思想哲学",
+  "archetype": "顿悟禅心",
+  "gender": "M",
+  "domain": "phil",
+  "eraGroup": "tang-song",
+  "quote": "《六祖坛经》以偈语写道：“菩提本无树，明镜亦非台。”",
+  "quoteSource": "《六祖坛经》；《宋高僧传》",
+  "monogram": "能",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#1E3A5F",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 95,
+    "order": 82,
+    "social": 62,
+    "drive": 76,
+    "empathy": 66,
+    "risk": 36
+  },
+  "summary": "慧能出身岭南，以顿悟与不立文字的禅学主张挑战以文字和门第为中心的修行秩序。他在曹溪长期说法，成为中国禅宗南宗的核心祖师。",
+  "biographyMilestones": [
+    {
+      "period": "676年",
+      "title": "受五祖弘忍传法",
+      "detail": "慧能在黄梅获得弘忍传授衣法，随后南下避开争夺。"
+    },
+    {
+      "period": "约700年",
+      "title": "在曹溪弘法",
+      "detail": "他在韶州曹溪宝林寺长期说法，门下形成南宗禅的传播网络。"
+    },
+    {
+      "period": "713年",
+      "title": "圆寂于新州",
+      "detail": "慧能在新州国恩寺圆寂，弟子整理其说法形成《六祖坛经》传统。"
+    }
+  ],
+  "strengths": [
+    "把复杂修行思想转化为直接的语言",
+    "突破门第和地域限制传播禅法"
+  ],
+  "blindSpots": [
+    "生平早期细节混有宗教传说",
+    "顿悟叙事容易被后世简化为拒绝长期修行"
+  ],
+  "dimensionNotes": {
+    "reason": "慧能的reason维度为95，可从慧能在黄梅受法、南下弘法并驻锡曹溪，形成禅宗南宗传统。观察到高位取向。",
+    "order": "慧能的order维度为82，可从慧能在黄梅受法、南下弘法并驻锡曹溪，形成禅宗南宗传统。观察到高位取向。",
+    "social": "慧能的social维度为62，可从慧能在黄梅受法、南下弘法并驻锡曹溪，形成禅宗南宗传统。观察到中位取向。",
+    "drive": "慧能的drive维度为76，可从慧能在黄梅受法、南下弘法并驻锡曹溪，形成禅宗南宗传统。观察到高位取向。",
+    "empathy": "慧能的empathy维度为66，可从慧能在黄梅受法、南下弘法并驻锡曹溪，形成禅宗南宗传统。观察到中位取向。",
+    "risk": "慧能的risk维度为36，可从慧能在黄梅受法、南下弘法并驻锡曹溪，形成禅宗南宗传统。观察到中位取向。"
+  },
+  "counterpartIds": [
+    "mary-shelley"
+  ],
+  "evidenceSource": "《六祖坛经》；《宋高僧传》",
+  "alternativeArchetype": "顿悟禅心"
+}

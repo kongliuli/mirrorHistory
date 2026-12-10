@@ -1,0 +1,69 @@
+{
+  "id": "wang-yangming",
+  "accessionNo": "CM-E02",
+  "name": "王阳明",
+  "englishName": "Wang Yangming",
+  "era": "明代",
+  "lifespan": "1472—1529",
+  "culture": "east",
+  "role": "哲学家 · 军事家 · 教育家",
+  "archetype": "知行合一破局者",
+  "quote": "破山中贼易，破心中贼难。",
+  "quoteSource": "《与杨仕德薛尚谦书》",
+  "portraitUrl": "/src/assets/images/portrait_wang_yangming_1796886572701.webp",
+  "monogram": "阳",
+  "sealStyle": {
+    "bg": "#EDE9DF",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 58,
+    "order": 84,
+    "social": 66,
+    "drive": 82,
+    "empathy": 46,
+    "risk": 82
+  },
+  "summary": "立德、立功、立言三不朽的儒家奇人。他既能在绝境中向内悟出“心即理”，也能在枪林弹雨里奇谋平叛，把思想直接淬炼成行动力。",
+  "biographyMilestones": [
+    {
+      "period": "1508 · 龙场悟道",
+      "title": "绝境荒山里的思想核爆",
+      "detail": "因触怒权宦刘瑾遭廷杖流放贵州龙场，在疫病与绝望中独坐石棺彻夜思索，终悟“圣人之道，吾性自足”。"
+    },
+    {
+      "period": "1519 · 四十三日平宁王",
+      "title": "文人书生奇谋定乱",
+      "detail": "宁王朱宸濠起兵造反震动朝野，王阳明在无兵无粮的危局下巧设疑兵、直捣南昌，仅月余便生擒宁王。"
+    },
+    {
+      "period": "1521—1528 · 致良知讲学",
+      "title": "打破权威，唤醒普通人的主体性",
+      "detail": "提出“满街都是圣人”，将高悬庙堂的理学拉回日常实践，深刻影响了东亚数百年的思想与行动哲学。"
+    }
+  ],
+  "strengths": [
+    "绝境中向内重建秩序的惊人定力",
+    "思想洞察与现实执行无缝衔接",
+    "敢于挑战千年教条的思想孤勇"
+  ],
+  "blindSpots": [
+    "自我要求近乎严苛，易长期透支身心",
+    "洞察人心太透，有时对世俗妥协显得疏离"
+  ],
+  "dimensionNotes": {
+    "reason": "兼具哲学思辨与顿悟直觉，在理性推演与内在体验之间达成罕见平衡。",
+    "order": "敢于在程朱理学独尊的时代另立心学一脉，是彻底的思想破界者。",
+    "social": "既耐得住龙场寂寞，晚年又能聚众讲学、感召门徒遍布天下。",
+    "drive": "虽善兵法谋略，但一生真正驱动他的是“致良知”的精神信念。",
+    "empathy": "历经廷杖与战火锻造出“此心不动”的强大情绪定力，极少被外界噪音动摇。",
+    "risk": "无论是独闯匪巢还是奇袭宁王，都展现出关键时刻敢于险中求胜的胆魄。"
+  },
+  "counterpartIds": [
+    "socrates"
+  ],
+  "gender": "M",
+  "eraGroup": "ming-modern",
+  "evidenceSource": "《与杨仕德薛尚谦书》"
+}

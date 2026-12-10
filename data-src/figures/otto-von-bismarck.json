@@ -1,0 +1,69 @@
+{
+  "id": "otto-von-bismarck",
+  "accessionNo": "CM-W21",
+  "name": "奥托·冯·俾斯麦",
+  "englishName": "奥托·冯·俾斯麦",
+  "era": "近现代",
+  "lifespan": "1815—1898",
+  "culture": "west",
+  "role": "政治改革",
+  "archetype": "铁血均势",
+  "gender": "M",
+  "domain": "pol",
+  "eraGroup": "modern-pol-art-phil",
+  "quote": "政治是可能的艺术，是在可能与不可避免之间寻找平衡。",
+  "quoteSource": "俾斯麦《思考与回忆》政治论述转述",
+  "monogram": "麦",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 29,
+    "order": 26,
+    "social": 64,
+    "drive": 12,
+    "empathy": 16,
+    "risk": 62
+  },
+  "summary": "俾斯麦以外交联盟、战争和行政整合推动德意志统一，建立德意志帝国，同时以社会保险和保守国家权力压制社会主义运动。",
+  "biographyMilestones": [
+    {
+      "period": "1862",
+      "title": "出任普鲁士首相",
+      "detail": "俾斯麦面对议会军费冲突上台，以“铁与血”路线推进军队改革和国家权力集中。"
+    },
+    {
+      "period": "1870—1871",
+      "title": "通过普法战争完成德国统一",
+      "detail": "普鲁士击败法国后，南德诸邦加入统一进程，威廉一世在凡尔赛称帝。"
+    },
+    {
+      "period": "1883—1889",
+      "title": "建立国家社会保险制度",
+      "detail": "俾斯麦推动疾病、工伤和养老保险，以国家福利缓和工人运动并巩固帝国。"
+    }
+  ],
+  "strengths": [
+    "能以联盟、战争和谈判组合达成国家目标",
+    "把政治对手的诉求转化为国家制度工具"
+  ],
+  "blindSpots": [
+    "统一依赖军事冲突和精英主导，民主参与有限",
+    "反社会主义和文化斗争加剧了社会与宗教分裂"
+  ],
+  "dimensionNotes": {
+    "reason": "他以力量对比、联盟利益和时机判断处理议会与外交危机。",
+    "order": "官僚机构、军队、联邦议会和社会保险构成帝国治理系统。",
+    "social": "普鲁士宫廷、德意志诸邦、欧洲外交和工人组织形成博弈网络。",
+    "drive": "从普鲁士首相到帝国宰相持续推动统一和联盟布局。",
+    "empathy": "社会保险承认工人在疾病、工伤和老年中的制度性脆弱。",
+    "risk": "以战争和军费突破议会僵局，承担失败导致普鲁士政权危机的风险。"
+  },
+  "counterpartIds": [
+    "zhang-juzheng"
+  ],
+  "evidenceSource": "俾斯麦《思考与回忆》、德意志帝国法案与欧洲外交史研究",
+  "alternativeArchetype": "铁血均势"
+}

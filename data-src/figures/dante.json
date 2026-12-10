@@ -1,0 +1,69 @@
+{
+  "id": "dante",
+  "accessionNo": "CM-W42",
+  "name": "但丁·阿利吉耶里",
+  "englishName": "但丁·阿利吉耶里",
+  "era": "中世纪",
+  "lifespan": "1265—1321",
+  "culture": "west",
+  "role": "文学艺术",
+  "archetype": "流亡神曲",
+  "gender": "M",
+  "domain": "art",
+  "eraGroup": "classic-medieval",
+  "quote": "走进来的人，放弃一切希望。",
+  "quoteSource": "《神曲·地狱篇》第三歌（约1320）中译",
+  "monogram": "里",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 82,
+    "order": 42,
+    "social": 26,
+    "drive": 90,
+    "empathy": 76,
+    "risk": 56
+  },
+  "summary": "但丁在流亡中以托斯卡纳俗语写成《神曲》，把个人政治失意、古典传统和基督教宇宙秩序组织成欧洲文学的里程碑。",
+  "biographyMilestones": [
+    {
+      "period": "1295",
+      "title": "进入佛罗伦萨政治生活",
+      "detail": "但丁加入药剂师行会并参与佛罗伦萨公共事务，逐渐卷入圭尔夫派内部斗争。"
+    },
+    {
+      "period": "1302",
+      "title": "被佛罗伦萨永久流放",
+      "detail": "黑党掌权后但丁被判罚金与流放，拒绝接受屈辱条件后长期离开故乡。"
+    },
+    {
+      "period": "约1320",
+      "title": "完成《神曲》并定居拉文纳",
+      "detail": "流亡期间完成三部曲，以俗语诗体描绘地狱、炼狱与天堂，晚年在拉文纳去世。"
+    }
+  ],
+  "strengths": [
+    "把政治流亡转化为宏大的诗学结构",
+    "能融合古典、神学和地方语言传统"
+  ],
+  "blindSpots": [
+    "强烈的党派判断使作品带有个人报复色彩",
+    "神学宇宙的等级秩序保留了中世纪社会边界"
+  ],
+  "dimensionNotes": {
+    "reason": "《神曲》以层层对应的寓言和韵律结构构造完整的道德宇宙。",
+    "order": "三部曲把罪、净化与救赎排列为严密的旅程秩序。",
+    "social": "使用佛罗伦萨俗语写作，提升地方语言承载复杂思想的能力。",
+    "drive": "流亡后仍持续写作，把失去政治共同体的经验转为文学工程。",
+    "empathy": "地狱与炼狱中的众多灵魂保留具体痛苦，使抽象罪责具有个人面貌。",
+    "risk": "在诗中把现实政治人物置于地狱，承担与故乡和权力彻底决裂的风险。"
+  },
+  "counterpartIds": [
+    "tao-yuanming"
+  ],
+  "evidenceSource": "但丁《神曲》《帝制论》、佛罗伦萨公民档案与中世纪文学史研究",
+  "alternativeArchetype": "流亡神曲"
+}

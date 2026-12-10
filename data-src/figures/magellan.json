@@ -1,0 +1,69 @@
+{
+  "id": "magellan",
+  "accessionNo": "CM-W41",
+  "name": "斐迪南·麦哲伦",
+  "englishName": "斐迪南·麦哲伦",
+  "era": "文艺复兴",
+  "lifespan": "约1480—1521",
+  "culture": "west",
+  "role": "军事探险外交",
+  "archetype": "环球铁舰",
+  "gender": "M",
+  "domain": "exp",
+  "eraGroup": "renaissance-enlight",
+  "quote": "我愿意在未知海域寻找通往香料群岛的道路。",
+  "quoteSource": "皮加费塔《首次环球航行记》所载航行事迹转述",
+  "monogram": "伦",
+  "sealStyle": {
+    "bg": "#EFECE4",
+    "accent": "#7C4F28",
+    "ink": "#1A1816"
+  },
+  "vector": {
+    "reason": 30,
+    "order": 66,
+    "social": 56,
+    "drive": 36,
+    "empathy": 14,
+    "risk": 95
+  },
+  "summary": "麦哲伦以葡萄牙航海经验服务西班牙，率远征队穿越南美海峡并进入太平洋，虽死于菲律宾，船队最终完成首次环球航行。",
+  "biographyMilestones": [
+    {
+      "period": "1505—1511",
+      "title": "参加印度洋与马六甲航行",
+      "detail": "麦哲伦在葡萄牙远征中积累印度洋、东南亚航线和海上战争经验。"
+    },
+    {
+      "period": "1519",
+      "title": "率西班牙船队出航",
+      "detail": "他受查理一世委托寻找通往香料群岛的西向航路，率五艘船从圣卢卡尔出发。"
+    },
+    {
+      "period": "1520—1521",
+      "title": "穿越海峡并在菲律宾遇战身亡",
+      "detail": "船队通过后来称为麦哲伦海峡的水道进入太平洋，他在麦克坦战斗中阵亡。"
+    }
+  ],
+  "strengths": [
+    "把航海经验转为跨洋路线规划",
+    "能在物资短缺和未知地理中维持远征队前进"
+  ],
+  "blindSpots": [
+    "远征依赖帝国竞争与殖民暴力",
+    "对当地政治和贸易关系的判断导致菲律宾冲突"
+  ],
+  "dimensionNotes": {
+    "reason": "航海日志、纬度观测和海峡测绘把未知海域转成可导航路线。",
+    "order": "船队编制、补给制度和航海指令支撑长期跨洋行动。",
+    "social": "葡萄牙、西班牙王室、航海家和东南亚港口构成远征网络。",
+    "drive": "在失去葡萄牙支持后仍寻找新赞助者并启动西向航行。",
+    "empathy": "与菲律宾和摩鹿加居民交易、结盟的尝试显示出对地方信息的依赖。",
+    "risk": "穿越未知海峡和太平洋，承担船员叛变、饥饿、疾病与船难风险。"
+  },
+  "counterpartIds": [
+    "qin-shihuang"
+  ],
+  "evidenceSource": "皮加费塔《首次环球航行记》、西班牙航海档案与大航海时代研究",
+  "alternativeArchetype": "环球铁舰"
+}

@@ -9,20 +9,30 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+
+let cachedClient: GoogleGenAI | null = null;
+let cachedApiKey: string | undefined;
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    cachedClient = null;
+    cachedApiKey = undefined;
     return null;
   }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
+  if (!cachedClient || cachedApiKey !== apiKey) {
+    cachedClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
       },
-    },
-  });
+    });
+    cachedApiKey = apiKey;
+  }
+  return cachedClient;
 }
 
 interface DimensionPayload {
@@ -56,6 +66,71 @@ interface ChatRequestBody {
   message?: string;
 }
 
+function sanitizeDimensions(raw: unknown): DimensionPayload[] {
+  if (!Array.isArray(raw)) return [];
+  const clean: DimensionPayload[] = [];
+  for (const item of raw.slice(0, 6)) {
+    if (!item || typeof item !== 'object') continue;
+    const d = item as Record<string, unknown>;
+    const userScore = Number(d.userScore);
+    const figureScore = Number(d.figureScore);
+    if (
+      typeof d.label !== 'string' ||
+      typeof d.lowLabel !== 'string' ||
+      typeof d.highLabel !== 'string' ||
+      !Number.isFinite(userScore) ||
+      !Number.isFinite(figureScore)
+    ) {
+      continue;
+    }
+    clean.push({
+      key: typeof d.key === 'string' ? d.key : '',
+      label: d.label.slice(0, 40),
+      lowLabel: d.lowLabel.slice(0, 40),
+      highLabel: d.highLabel.slice(0, 40),
+      userScore,
+      figureScore,
+    });
+  }
+  return clean;
+}
+
+function sanitizeMilestones(
+  raw: unknown
+): Array<{ period: string; title: string; detail: string }> {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .slice(0, 3)
+    .filter((m): m is Record<string, unknown> => Boolean(m && typeof m === 'object'))
+    .map((m) => ({
+      period: typeof m.period === 'string' ? m.period.slice(0, 60) : '',
+      title: typeof m.title === 'string' ? m.title.slice(0, 80) : '',
+      detail: typeof m.detail === 'string' ? m.detail.slice(0, 300) : '',
+    }))
+    .filter((m) => m.title.length > 0 || m.detail.length > 0);
+}
+
+function sanitizeHistory(
+  raw: unknown
+): Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((turn): turn is Record<string, unknown> => {
+      if (!turn || typeof turn !== 'object') return false;
+      const t = turn as Record<string, unknown>;
+      return (
+        (t.role === 'user' || t.role === 'model') &&
+        typeof t.text === 'string' &&
+        t.text.trim().length > 0
+      );
+    })
+    .slice(-8)
+    .map((turn) => ({
+      role: turn.role as 'user' | 'model',
+      parts: [{ text: (turn.text as string).slice(0, 600) }],
+    }));
+}
+
 function formatDimensionsForPrompt(dimensions: DimensionPayload[]): string {
   return dimensions
     .slice(0, 6)
@@ -76,7 +151,9 @@ async function createServer() {
 
   app.post('/api/ai/insight', async (req, res) => {
     const body = (req.body || {}) as InsightRequestBody;
-    if (!body.figureName || !Array.isArray(body.dimensions) || body.dimensions.length === 0) {
+    const figureName = typeof body.figureName === 'string' ? body.figureName.trim() : '';
+    const dimensions = sanitizeDimensions(body.dimensions);
+    if (!figureName || dimensions.length === 0) {
       res.status(400).json({ error: '缺少必要的人物或六维性格数据。' });
       return;
     }
@@ -89,18 +166,18 @@ async function createServer() {
       return;
     }
 
-    const dimText = formatDimensionsForPrompt(body.dimensions);
-    const milestoneText = (body.milestones || [])
-      .slice(0, 3)
+    const dimText = formatDimensionsForPrompt(dimensions);
+    const milestoneText = sanitizeMilestones(body.milestones)
       .map((m) => `- ${m.period}「${m.title}」：${m.detail}`)
       .join('\n');
-    const focusNote = body.userPromptFocus?.trim()
-      ? `\n用户特别想探讨的话题：${body.userPromptFocus.trim().slice(0, 120)}`
-      : '';
+    const focusNote =
+      typeof body.userPromptFocus === 'string' && body.userPromptFocus.trim()
+        ? `\n用户特别想探讨的话题：${body.userPromptFocus.trim().slice(0, 120)}`
+        : '';
 
-    const prompt = `你是一位博学、克制且富有温度的历史传记学者与性格分析策展人。请根据以下用户的六维性格量化数据，撰写一份关于用户与历史人物「${body.figureName}」（${body.figureEra || ''} · ${body.figureRole || ''}，总体契合度 ${body.matchPercent ?? 80}%）的跨时空对照手记。
+    const prompt = `你是一位博学、克制且富有温度的历史传记学者与性格分析策展人。请根据以下用户的六维性格量化数据，撰写一份关于用户与历史人物「${figureName}」（${typeof body.figureEra === 'string' ? body.figureEra : ''} · ${typeof body.figureRole === 'string' ? body.figureRole : ''}，总体契合度 ${Number.isFinite(Number(body.matchPercent)) ? Math.round(Number(body.matchPercent)) : 80}%）的跨时空对照手记。
 
-人物简介：${(body.figureSummary || '').slice(0, 300)}
+人物简介：${(typeof body.figureSummary === 'string' ? body.figureSummary : '').slice(0, 300)}
 关键生平节点：
 ${milestoneText}
 
@@ -115,7 +192,7 @@ ${focusNote}
 
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+        model: GEMINI_MODEL,
         contents: prompt,
         config: {
           responseMimeType: 'application/json',
@@ -161,8 +238,9 @@ ${focusNote}
 
   app.post('/api/ai/chat', async (req, res) => {
     const body = (req.body || {}) as ChatRequestBody;
-    const userMessage = body.message?.trim();
-    if (!body.figureName || !userMessage) {
+    const figureName = typeof body.figureName === 'string' ? body.figureName.trim() : '';
+    const userMessage = typeof body.message === 'string' ? body.message.trim() : '';
+    if (!figureName || !userMessage) {
       res.status(400).json({ error: '请输入你想探讨的问题。' });
       return;
     }
@@ -175,10 +253,10 @@ ${focusNote}
       return;
     }
 
-    const dimText = Array.isArray(body.dimensions) ? formatDimensionsForPrompt(body.dimensions) : '';
-    const systemInstruction = `请你以历史人物「${body.figureName}」（${body.figureEra || ''} · ${body.figureRole || ''}）的口吻与思想底色，与一位来自当代的访客展开跨时空书信式对话。
-代表格言：${body.figureQuote || ''}
-访客与你的契合度为 ${body.matchPercent ?? 80}%，你们的六维性格对照如下：
+    const dimText = formatDimensionsForPrompt(sanitizeDimensions(body.dimensions));
+    const systemInstruction = `请你以历史人物「${figureName}」（${typeof body.figureEra === 'string' ? body.figureEra : ''} · ${typeof body.figureRole === 'string' ? body.figureRole : ''}）的口吻与思想底色，与一位来自当代的访客展开跨时空书信式对话。
+代表格言：${typeof body.figureQuote === 'string' ? body.figureQuote : ''}
+访客与你的契合度为 ${Number.isFinite(Number(body.matchPercent)) ? Math.round(Number(body.matchPercent)) : 80}%，你们的六维性格对照如下：
 ${dimText}
 
 对话准则：
@@ -186,14 +264,11 @@ ${dimText}
 2. 回复长度控制在 90-180 字，真诚回应访客的困惑，并结合你们性格的相似或互补之处给出启发。
 3. 严禁虚构不存在的重大历史事件，严禁给出医疗或理财断言；保持人文反思与心理陪伴感。`;
 
-    const historyTurns = (body.history || []).slice(-8).map((turn) => ({
-      role: turn.role,
-      parts: [{ text: turn.text.slice(0, 600) }],
-    }));
+    const historyTurns = sanitizeHistory(body.history);
 
     try {
       const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+        model: GEMINI_MODEL,
         contents: [
           ...historyTurns,
           { role: 'user', parts: [{ text: userMessage.slice(0, 500) }] },
@@ -215,6 +290,10 @@ ${dimText}
         error: '跨时空对话暂时中断，请稍后再试。',
       });
     }
+  });
+
+  app.all('/api/*', (_req, res) => {
+    res.status(404).json({ error: '请求的 API 路径不存在。' });
   });
 
   if (!isProd) {

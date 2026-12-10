@@ -156,6 +156,41 @@ function getPoleDescription(key: DimensionKey, score: number): string {
   return `在「${dim.lowLabel}」与「${dim.highLabel}」间保持平衡`;
 }
 
+function buildDimensionNarrative(
+  key: DimensionKey,
+  userScore: number,
+  figureScore: number,
+  delta: number,
+  absDelta: number,
+  figure: HistoricalFigure,
+  mode: 'default' | 'resonance' | 'divergence'
+): string {
+  const dim = DIMENSION_MAP[key];
+  const userPole = getPoleDescription(key, userScore);
+  const figPole = getPoleDescription(key, figureScore);
+  const note = figure.dimensionNotes[key];
+
+  if (mode === 'resonance' || (mode === 'default' && absDelta <= 14)) {
+    if (absDelta <= 14) {
+      if (userPole === figPole) {
+        return `你们在「${dim.label}」上高度同频（分差仅 ${absDelta} 分），都${userPole}。${note}`;
+      }
+      return `你们在「${dim.label}」上高度接近（分差仅 ${absDelta} 分，你${userPole}，${figure.name}${figPole}）。${note}`;
+    }
+    return `在六个维度中，你们在「${dim.label}」上相对最接近（你 ${userScore} 分 vs ${figure.name} ${figureScore} 分，分差 ${absDelta} 分）。${note}`;
+  }
+
+  if (delta === 0) {
+    return `即便在相对差异排前的「${dim.label}」上，你们的得分也完全重合（同为 ${userScore} 分）。${note}`;
+  }
+
+  const directionLabel =
+    delta > 0
+      ? `相比${figure.name}，你更倾向「${dim.highLabel}」`
+      : `相比${figure.name}，你更倾向「${dim.lowLabel}」`;
+  return `${directionLabel}（你 ${userScore} 分 vs ${figure.name} ${figureScore} 分，${figure.name}${figPole}）。${note}`;
+}
+
 /**
  * Build a detailed, automated similarity & divergence comparison report
  * between the user's 6D profile and a specific historical figure.
@@ -180,19 +215,15 @@ export function compareUserWithFigure(
       relation = 'divergence';
     }
 
-    const userPole = getPoleDescription(key, userScore);
-    const figPole = getPoleDescription(key, figureScore);
-
-    let narrative = '';
-    if (absDelta <= 14) {
-      narrative = `你们在「${dim.label}」上高度同频（分差仅 ${absDelta} 分），都${userPole}。${figure.dimensionNotes[key]}`;
-    } else {
-      const directionLabel =
-        delta > 0
-          ? `相比${figure.name}，你明显更倾向「${dim.highLabel}」`
-          : `相比${figure.name}，你明显更倾向「${dim.lowLabel}」`;
-      narrative = `${directionLabel}（你 ${userScore} 分 vs ${figure.name} ${figureScore} 分，${figure.name}${figPole}）。${figure.dimensionNotes[key]}`;
-    }
+    const narrative = buildDimensionNarrative(
+      key,
+      userScore,
+      figureScore,
+      delta,
+      absDelta,
+      figure,
+      'default'
+    );
 
     return {
       key,
@@ -213,22 +244,43 @@ export function compareUserWithFigure(
   const similarities = sortedByCloseness.slice(0, 2).map((item) => ({
     ...item,
     relation: 'resonance' as const,
+    narrative: buildDimensionNarrative(
+      item.key,
+      item.userScore,
+      item.figureScore,
+      item.delta,
+      item.absDelta,
+      figure,
+      'resonance'
+    ),
   }));
 
   const sortedByGap = [...rawComparisons].sort((a, b) => b.absDelta - a.absDelta);
   const differences = sortedByGap.slice(0, 2).map((item) => ({
     ...item,
     relation: 'divergence' as const,
+    narrative: buildDimensionNarrative(
+      item.key,
+      item.userScore,
+      item.figureScore,
+      item.delta,
+      item.absDelta,
+      figure,
+      'divergence'
+    ),
   }));
 
   const topDiff = differences[0];
   const milestone = figure.biographyMilestones[1] ?? figure.biographyMilestones[0];
-  const userTendency =
-    topDiff.delta > 0
-      ? `更高的「${topDiff.highLabel}」`
-      : `更沉稳的「${topDiff.lowLabel}」`;
 
-  const crossroadsPrompt = `若你置身于${figure.name}「${milestone.period} · ${milestone.title}」的命运十字路口，你身上与他/她拉开最大差异的维度在于「${topDiff.label}」——你带着${userTendency}入局，这既可能替你避开他/她当年的某些代价，也会让你写出一条截然不同的当代路径。`;
+  const crossroadsPrompt =
+    topDiff.delta === 0
+      ? `若你置身于${figure.name}「${milestone.period} · ${milestone.title}」的命运十字路口，你与他/她的六维底色几乎完全重合，连相对差异最大的「${topDiff.label}」也完全一致——你极易共鸣他/她当年的决断，也更需要借当代视野主动绕开当年曾付出的隐秘代价。`
+      : `若你置身于${figure.name}「${milestone.period} · ${milestone.title}」的命运十字路口，你身上与他/她拉开最大差异的维度在于「${topDiff.label}」——你带着${
+          topDiff.delta > 0
+            ? `更高的「${topDiff.highLabel}」`
+            : `更沉稳的「${topDiff.lowLabel}」`
+        }入局，这既可能替你避开他/她当年的某些代价，也会让你写出一条截然不同的当代路径。`;
 
   return {
     figure,

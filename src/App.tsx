@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Archive, BookOpen, Compass, Home } from 'lucide-react';
 import { getQuestionsByMode } from './data/questions';
 import { computeUserVector, matchHistoricalFigures } from './utils/matching';
@@ -14,13 +14,22 @@ import type {
   HistoricalFigure,
   SavedAssessmentRecord,
 } from './types';
-import { ArchiveView } from './components/ArchiveView';
-import { GalleryView } from './components/GalleryView';
 import { LandingView } from './components/LandingView';
-import { MethodologyView } from './components/MethodologyView';
 import { OfflineIndicator } from './components/PWAControls';
 import { QuizView } from './components/QuizView';
-import { ResultView } from './components/ResultView';
+
+const ResultView = lazy(() =>
+  import('./components/ResultView').then((m) => ({ default: m.ResultView }))
+);
+const GalleryView = lazy(() =>
+  import('./components/GalleryView').then((m) => ({ default: m.GalleryView }))
+);
+const ArchiveView = lazy(() =>
+  import('./components/ArchiveView').then((m) => ({ default: m.ArchiveView }))
+);
+const MethodologyView = lazy(() =>
+  import('./components/MethodologyView').then((m) => ({ default: m.MethodologyView }))
+);
 
 export default function App() {
   const [view, setView] = useState<AppView>('home');
@@ -32,10 +41,12 @@ export default function App() {
 
   const [archives, setArchives] = useState<SavedAssessmentRecord[]>(() => loadSavedArchives());
   const [unlockedIds, setUnlockedIds] = useState<string[]>(() => loadUnlockedFigureIds());
+  const isSubmittingRef = useRef(false);
 
   const activeQuestions = useMemo(() => getQuestionsByMode(quizMode), [quizMode]);
 
   const startQuiz = useCallback((mode: 'quick' | 'deep') => {
+    isSubmittingRef.current = false;
     setQuizMode(mode);
     setAnswers({});
     setCurrentQuestionIdx(0);
@@ -47,6 +58,10 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') {
+      params.delete('autostart');
+      const nextSearch = params.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+      window.history.replaceState(null, '', nextUrl);
       startQuiz('quick');
     }
   }, [startQuiz]);
@@ -59,6 +74,8 @@ export default function App() {
       if (currentQuestionIdx < activeQuestions.length - 1) {
         setCurrentQuestionIdx((prev) => prev + 1);
       } else {
+        if (isSubmittingRef.current) return;
+        isSubmittingRef.current = true;
         const userVector = computeUserVector(nextAnswers, activeQuestions);
         const result = matchHistoricalFigures(userVector);
         setMatchResult(result);
@@ -179,36 +196,42 @@ export default function App() {
           />
         )}
 
-        {view === 'result' && matchResult && (
-          <ResultView
-            matchResult={matchResult}
-            onRetake={() => startQuiz(quizMode)}
-            onOpenGallery={() => navigate('gallery')}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="py-20 text-center text-sm text-[#78716C]">正在加载页面……</div>
+          }
+        >
+          {view === 'result' && matchResult && (
+            <ResultView
+              matchResult={matchResult}
+              onRetake={() => startQuiz(quizMode)}
+              onOpenGallery={() => navigate('gallery')}
+            />
+          )}
 
-        {view === 'gallery' && (
-          <GalleryView
-            unlockedIds={unlockedIds}
-            latestUserVector={latestUserVector}
-            initialFigure={previewFigure}
-            onClearInitialFigure={() => setPreviewFigure(null)}
-            onStartQuiz={() => startQuiz(quizMode)}
-          />
-        )}
+          {view === 'gallery' && (
+            <GalleryView
+              unlockedIds={unlockedIds}
+              latestUserVector={latestUserVector}
+              initialFigure={previewFigure}
+              onClearInitialFigure={() => setPreviewFigure(null)}
+              onStartQuiz={() => startQuiz(quizMode)}
+            />
+          )}
 
-        {view === 'archive' && (
-          <ArchiveView
-            records={archives}
-            onLoadRecord={handleLoadArchive}
-            onDeleteRecord={handleDeleteArchive}
-            onStartQuiz={() => startQuiz(quizMode)}
-          />
-        )}
+          {view === 'archive' && (
+            <ArchiveView
+              records={archives}
+              onLoadRecord={handleLoadArchive}
+              onDeleteRecord={handleDeleteArchive}
+              onStartQuiz={() => startQuiz(quizMode)}
+            />
+          )}
 
-        {view === 'methodology' && (
-          <MethodologyView onStartQuiz={() => startQuiz(quizMode)} />
-        )}
+          {view === 'methodology' && (
+            <MethodologyView onStartQuiz={() => startQuiz(quizMode)} />
+          )}
+        </Suspense>
       </main>
 
       {/* Quiet Editorial Footer */}
@@ -242,7 +265,9 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   if (tab.id === 'quiz') {
-                    if (matchResult && view !== 'result') {
+                    if (view === 'result') {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (matchResult) {
                       navigate('result');
                     } else {
                       startQuiz(quizMode);

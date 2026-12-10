@@ -1,6 +1,6 @@
 import type { HistoricalFigure } from '../types';
 
-export const HERO_ARTWORK_URL = '/src/assets/images/hero_archival_mirror_1796886563449.jpg';
+export const HERO_ARTWORK_URL = '/src/assets/images/hero_archival_mirror_1796886563449.webp';
 
 export const HISTORICAL_FIGURES: HistoricalFigure[] = [
   {
@@ -15,7 +15,7 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
     archetype: '旷达诗意行者',
     quote: '莫听穿林打叶声，何妨吟啸且徐行。',
     quoteSource: '《定风波·莫听穿林打叶声》',
-    portraitUrl: '/src/assets/images/portrait_su_shi_1796886562128.jpg',
+    portraitUrl: '/src/assets/images/portrait_su_shi_1796886562128.webp',
     monogram: '轼',
     sealStyle: { bg: '#EFECE4', accent: '#1E3A5F', ink: '#1A1816' },
     vector: { reason: 86, order: 74, social: 78, drive: 76, empathy: 88, risk: 64 },
@@ -62,7 +62,7 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
     archetype: '知行合一破局者',
     quote: '破山中贼易，破心中贼难。',
     quoteSource: '《与杨仕德薛尚谦书》',
-    portraitUrl: '/src/assets/images/portrait_wang_yangming_1796886572701.jpg',
+    portraitUrl: '/src/assets/images/portrait_wang_yangming_1796886572701.webp',
     monogram: '阳',
     sealStyle: { bg: '#EDE9DF', accent: '#7C4F28', ink: '#1A1816' },
     vector: { reason: 58, order: 84, social: 66, drive: 82, empathy: 46, risk: 82 },
@@ -385,7 +385,7 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
     archetype: '无界好奇通才',
     quote: '求知是绝不会耗尽心智的唯一之事。',
     quoteSource: '《达·芬奇笔记》',
-    portraitUrl: '/src/assets/images/portrait_da_vinci_1796886559543.jpg',
+    portraitUrl: '/src/assets/images/portrait_da_vinci_1796886559543.webp',
     monogram: 'L',
     sealStyle: { bg: '#EFEAE1', accent: '#8C6239', ink: '#1A1816' },
     vector: { reason: 56, order: 92, social: 32, drive: 66, empathy: 58, risk: 68 },
@@ -432,7 +432,7 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
     archetype: '孤灯笃行真理者',
     quote: '生活中没有什么可怕的东西，只有需要去理解的东西。',
     quoteSource: '居里夫人手记',
-    portraitUrl: '/src/assets/images/portrait_marie_curie_1796886573369.jpg',
+    portraitUrl: '/src/assets/images/portrait_marie_curie_1796886573369.webp',
     monogram: 'M',
     sealStyle: { bg: '#E9ECEF', accent: '#1E3A5F', ink: '#1A1816' },
     vector: { reason: 14, order: 68, social: 22, drive: 88, empathy: 24, risk: 62 },

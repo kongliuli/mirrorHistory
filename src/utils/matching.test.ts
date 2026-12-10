@@ -89,3 +89,39 @@ test('calculateFigureAffinity stays bounded between 46 and 98 even for extreme o
   const affinity = calculateFigureAffinity(extremeOpposite, zhangQian);
   assert.ok(affinity.matchPercent >= 46 && affinity.matchPercent <= 98);
 });
+
+test('compareUserWithFigure keeps similarity and divergence narratives consistent on edge vectors', () => {
+  const suShi = getFigureById('su-shi')!;
+
+  // 1. Exact same vector (all deltas === 0)
+  const exactReport = compareUserWithFigure(suShi.vector, suShi);
+  assert.ok(!exactReport.differences[0].narrative.includes('高度同频'));
+  assert.ok(exactReport.differences[0].narrative.includes('完全重合'));
+  assert.ok(exactReport.crossroadsPrompt.includes('完全重合'));
+
+  // 2. Extreme opposite vector (even closest dimension has absDelta > 14)
+  const oppositeVec: PersonalityVector = {
+    reason: suShi.vector.reason > 50 ? 5 : 95,
+    order: suShi.vector.order > 50 ? 5 : 95,
+    social: suShi.vector.social > 50 ? 5 : 95,
+    drive: suShi.vector.drive > 50 ? 5 : 95,
+    empathy: suShi.vector.empathy > 50 ? 5 : 95,
+    risk: suShi.vector.risk > 50 ? 5 : 95,
+  };
+  const oppositeReport = compareUserWithFigure(oppositeVec, suShi);
+  assert.ok(!oppositeReport.similarities[0].narrative.includes('更倾向'));
+  assert.ok(oppositeReport.similarities[0].narrative.includes('相对最接近'));
+
+  // 3. Cross-pole within 14 points (e.g., user 36 vs figure 48 -> absDelta 12, different poles)
+  const customFigure = {
+    ...suShi,
+    vector: { ...suShi.vector, reason: 48 },
+  };
+  const nearCrossPoleReport = compareUserWithFigure(
+    { ...suShi.vector, reason: 36 },
+    customFigure
+  );
+  const reasonComp = nearCrossPoleReport.dimensionComparisons.find((d) => d.key === 'reason')!;
+  assert.ok(!reasonComp.narrative.includes('都偏'));
+  assert.ok(reasonComp.narrative.includes('高度接近'));
+});

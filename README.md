@@ -1,3 +1,90 @@
+# 史镜 · 跨时空人格志
+
+React + TypeScript + Vite PWA，以六维性格向量匹配中外历史人物。基础评测、人物图鉴、对照报告、海报与历史记录在浏览器运行；Express 只负责页面服务及可选的 Gemini AI 接口。没有数据库、登录或服务端档案同步。
+
+## 本地启动
+
+2026-12-11 已验证环境：Windows、Node.js 26.13.0、npm 11.20.0、Bun 1.4.5。仓库使用 `bun.lock` v2；本机原有 Bun 1.3.14 无法读取，不能用它执行冻结安装。请使用已验证的 Bun 1.4.5 或兼容版本；不需要改写锁文件。
+
+```powershell
+bun install --frozen-lockfile
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+npm run dev
+```
+
+使用示例环境配置时打开 <http://localhost:3107>；没有 `.env` 或 `PORT` 时默认端口为 3000。首次运行不需要 Gemini Key。前端由 Vite 热更新；修改 `server.ts` 或环境变量后需重启服务。
+
+若在 Windows 中出现“node/npm 不是内部或外部命令”，先检查当前进程的 PATH。本次调试中，在任务子进程内缩短 PATH 后 npm 脚本恢复正常；没有修改系统环境变量。可在专用 PowerShell 窗口临时运行（路径按本机安装位置调整）：
+
+```powershell
+$env:Path = 'C:\Program Files\nodejs;C:\Windows\System32;C:\Windows'
+npm.cmd run dev
+```
+
+生产构建与 PWA 验证：
+
+```powershell
+npm run build
+$env:NODE_ENV = 'production'
+npm start
+```
+
+`npm start` 本身不设置生产模式；返回开发模式前清除当前终端的 `NODE_ENV`。`npm run preview` 仅预览 Vite 静态产物，不包含 `/api/ai/*` 接口。`clean` 脚本仍使用 POSIX `rm`，不适用于 Windows 默认 cmd；正常启动、校验和构建均不依赖它。
+
+## 配置与数据边界
+
+| 配置 | 用途 |
+| --- | --- |
+| `PORT` | Express 端口，未设置时为 3000；服务目前监听 `0.0.0.0` |
+| `NODE_ENV=production` | 从 `dist/` 提供静态页面；其他值启用 Vite 中间件 |
+| `GEMINI_API_KEY` | 可选，仅在服务端使用；空值时基础功能照常工作，AI 接口返回 503 |
+| `GEMINI_MODEL` | 可选，覆盖服务端默认模型 `gemini-4-hydrogen`；启用 AI 前须确认账号实际支持的模型 |
+
+`.env` 已被 Git 忽略。旧环境示例中的 `APP_URL` 没有代码消费者，已移除。`GET /api/health` 返回服务状态和 `aiReady`，其中 `aiReady` 仅说明已设置可接受的 Key 字符串，不代表 Key 或模型已通过实际调用验证。
+
+历史评测与解锁记录保存在当前浏览器、当前站点来源的 localStorage。更换域名或端口会使用另一份本地存储。PWA 缓存首页、脚本和人物索引；详情分片在访问后缓存，未访问的扩展人物不保证离线可读。AI 始终需要联网。
+
+## 实现地图
+
+| 入口 | 职责 |
+| --- | --- |
+| `server.ts` | Express、健康检查、AI 手记和对话代理、开发/生产页面服务 |
+| `src/App.tsx` | 页面切换、评测状态、结果水合、档案与解锁记录 |
+| `src/data/questions.ts`、`src/data/dimensions.ts` | 8 题快速版、18 题深度版与六维定义 |
+| `src/utils/matching.ts` | 答案归一化、人物排序、东西方镜像及差异解读 |
+| `src/data/figureStore.ts` | 首屏人物索引、详情分片按需加载与 16 人内置降级数据 |
+| `data-src/figures/` | 120 位人物源数据（东方 60 / 西方 60） |
+| `scripts/build-figures.mjs` | 从源数据生成公开索引和 8 个详情分片 |
+| `src/components/result/` | 五幕结果剧场；`PosterModal.tsx` 绘制 PNG 海报 |
+| `src/utils/storage.ts`、`vite.config.ts` | 浏览器档案持久化与 PWA 缓存策略 |
+
+数据修改后运行 `npm run build:figures`。不要只修改 `public/data/figures/` 生成物；`npm run build` 会重新生成它们。构建会刷新索引的 `generatedAt`，单纯时间戳变化不代表人物内容发生变化。
+
+## 校验命令与本次结果
+
+```powershell
+npm run lint
+npm test
+npm run validate:questions
+npm run validate:figures
+npm run validate:monte-carlo
+npm run build
+```
+
+`lint` 实际执行 TypeScript 类型检查，并非 ESLint。2026-12-11 基线检查：类型检查、11 项单元测试、18 题结构与 120 人数据校验、生产构建通过；人物内容哈希为 `22cb0e25f0057357`。
+
+浏览器已验证：8 题快速评测、18 题深度评测、120 人索引、详情分片按需加载、李清照/苏轼双人比较、900×1200 海报生成、刷新后的档案回读，以及生产 PWA 缓存完成后的断网首页和已访问报告回读。尚未验证真实手机安装及 Gemini 成功调用。
+
+本次修复首页测评模式按钮在窄屏上的横向溢出；320、375、390、768、1024、1440px 六档视口均复测通过。开发与生产服务均验证了健康接口 200、无效 AI 请求 400、缺少 Key 时 AI 接口 503 的降级行为。
+
+Monte Carlo 脚本固定种子运行 100,000 次随机答题，另加 120 个“人物自身向量”校准探针。当前合并输出最高人物占比为 4.8921%，零匹配人物为 0。**零匹配为 0 包含校准探针，不能据此证明所有人物都能被随机答题命中；脚本也没有以 5% 作为失败退出门槛。** 这项输出与旧蓝图的严格分布验收口径应分开理解。
+
+本次复用原脚本、固定种子与匹配实现，仅在添加校准探针前读取随机结果：最高人物占比 4.897%，秋瑾（`qiu-jin`）与梵高（`van-gogh`）在这 100,000 次随机答题中未成为主匹配。此结果不证明两人不可达，但说明合并校准探针会掩盖有限样本的未命中情况；下一步应把随机分布与校准准确性分开验收。本次没有调整匹配算法或人物向量。
+
+现有 [大型人物库蓝图](docs/LARGE_LIBRARY_BLUEPRINT.md) 和 [历史剩余工作审计](docs/REMAINING_WORK.md) 是设计及历史背景。后者关于全分片首屏加载、缺少双人比较的描述已不符合当前实现。人物内容的史实质量与测评有效性不由结构校验或本次功能调试证明。
+
+## 原始竞品调研（保留，未在本次重新核实）
+
 1. 最直接竞品：多维情境 × 历史人物匹配
 产品名称	平台与形态	核心机制与维度	亮点与不足
 HPTI: Mirror of History	iOS 原生 App	32 道情境题；自研 6 维模型（仁爱/谋略/自由/勇气/艺术/韧性 B-S-L-C-A-R）	亮点：同时匹配 1 位中国古人 + 1 位西方名人（共 64 人），本地运行、有「命运海报」和「名人图鉴收集」。

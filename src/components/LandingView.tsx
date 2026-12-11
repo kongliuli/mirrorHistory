@@ -56,7 +56,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <div className="space-y-2">
               <span className="text-xs text-[#78716C] block">选择测评深度</span>
               <div
-                className="inline-flex items-center p-1 rounded-xl bg-[#ECE7DD] border border-[#DFD8CA]"
+                className="inline-flex max-w-full flex-col sm:flex-row sm:flex-wrap p-1 rounded-xl bg-[#ECE7DD] border border-[#DFD8CA]"
                 role="radiogroup"
                 aria-label="选择测评深度"
               >
@@ -156,7 +156,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <h2 className="text-base font-semibold text-[#1A1816]">东西方双镜像匹配</h2>
           </div>
           <p className="text-sm text-[#57534E] leading-relaxed">
-            收录 8 位东方名士与 8 位西方传奇人物。每次测评同步揭示你的主匹配人物，以及东方镜像与西方镜像的跨文化对照。
+            收录东方名士与西方传奇人物。每次测评同步揭示你的主匹配人物，以及东方镜像与西方镜像的跨文化对照。
           </p>
         </div>
 
@@ -187,7 +187,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="space-y-1.5">
             <p className="text-xs tracking-[0.14em] text-[#78716C] uppercase">馆藏精选人物</p>
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#1A1816]">
-              跨越千年的十六种精神坐标
+              跨越千年的精神坐标
             </h2>
           </div>
           <button

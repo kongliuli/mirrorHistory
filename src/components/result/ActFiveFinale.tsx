@@ -68,7 +68,7 @@ export const ActFiveFinale: React.FC<ActFiveFinaleProps> = ({
             className="inline-flex items-center gap-1.5 px-4 py-3 min-h-[46px] rounded-xl border border-[#362F45] text-sm text-[#E4DCEB] hover:border-[#E5C17B] hover:text-[#E5C17B] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            <span>探索全部 16 位剧目</span>
+            <span>探索全部馆藏剧目</span>
           </button>
         </div>
       </div>

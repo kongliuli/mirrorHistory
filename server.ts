@@ -161,7 +161,7 @@ async function createServer() {
     const ai = getGeminiClient();
     if (!ai) {
       res.status(503).json({
-        error: '当前环境尚未配置 Gemini API Key，可在右侧设置面板配置后启用 AI 深度解读；离线本地多维对照报告不受影响。',
+        error: 'AI 深度解读暂未启用，请联系应用管理员配置；本地多维对照报告不受影响。',
       });
       return;
     }

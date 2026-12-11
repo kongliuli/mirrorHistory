@@ -1326,11 +1326,61 @@
 .poster-dialog-header p { font-size: .75rem; color: var(--muted); margin-top: 4px; }
 .poster-close { display: grid; place-items: center; width: 42px; height: 42px; cursor: pointer; border-radius: 8px; }
 .poster-close:hover { background: var(--paper-tint); }
-.poster-theme { display: flex; gap: 24px; margin: 20px 0; }
-.poster-theme label { display: flex; align-items: center; gap: 8px; font-size: .8125rem; min-height: 32px; cursor: pointer; }
-.poster-theme input { accent-color: var(--green); }
-.poster-dialog canvas { display: block; width: min(100%, 360px); height: auto; margin: auto; border: 1px solid var(--line); border-radius: 8px; }
-.poster-dialog-actions { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.poster-theme-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  margin: 16px 0 18px;
+  background: var(--paper-tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.poster-theme-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.poster-theme-tab.is-active {
+  background: var(--paper-card);
+  color: var(--green-dark);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(31, 45, 40, 0.08);
+}
+.poster-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 45, 40, 0.18);
+  flex-shrink: 0;
+}
+.poster-swatch.is-light { background: #FAF8F3; }
+.poster-swatch.is-dark { background: #14352E; }
+.poster-preview-canvas,
+.poster-preview-img {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+.poster-mobile-tip {
+  text-align: center;
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.poster-dialog-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; }
 
 /* Methodology Page */
 .method-page { max-width: 780px; margin: 8px auto; }

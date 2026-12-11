@@ -64,5 +64,8 @@
   ],
   "gender": "M",
   "eraGroup": "tang-song",
-  "evidenceSource": "《梦溪笔谈》实证精神"
+  "evidenceSource": "《梦溪笔谈》实证精神",
+  "portraitUrl": "/portraits/shen-kuo.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "纪念雕像"
 }

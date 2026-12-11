@@ -65,5 +65,8 @@
     "du-fu"
   ],
   "evidenceSource": "爱迪生实验室记录与专利、美国国家历史档案及电气工业史研究",
-  "alternativeArchetype": "实业发明"
+  "alternativeArchetype": "实业发明",
+  "portraitUrl": "/portraits/thomas-edison.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

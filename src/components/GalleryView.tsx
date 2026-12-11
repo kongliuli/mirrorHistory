@@ -6,6 +6,7 @@ import { calculateFigureAffinity, compareUserWithFigure } from '../utils/matchin
 import type { FigureIndexItem, HistoricalFigure, PersonalityVector } from '../types';
 import { DualRadarChart } from './DualRadarChart';
 import { FigurePortrait } from './FigurePortrait';
+import { PortraitCredit } from './PortraitCredit';
 
 interface GalleryViewProps {
   unlockedIds: string[];
@@ -267,7 +268,8 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
               <div className="sm:col-span-4">
-                <FigurePortrait figure={selectedFigure} className="rounded-xl" />
+                  <FigurePortrait figure={selectedFigure} className="rounded-xl" />
+                  <PortraitCredit figureId={selectedFigure.id} />
               </div>
               <div className="sm:col-span-8 space-y-4">
                 {selectedDetail ? (

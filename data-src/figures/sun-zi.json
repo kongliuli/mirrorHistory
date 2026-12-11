@@ -65,5 +65,8 @@
     "john-d-rockefeller"
   ],
   "evidenceSource": "《孙子兵法·始计》；《史记·孙子吴起列传》",
-  "alternativeArchetype": "兵略精算"
+  "alternativeArchetype": "兵略精算",
+  "portraitUrl": "/portraits/sun-zi.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

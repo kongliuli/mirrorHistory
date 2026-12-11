@@ -10,7 +10,7 @@
   "archetype": "无界好奇通才",
   "quote": "求知是绝不会耗尽心智的唯一之事。",
   "quoteSource": "《达·芬奇笔记》",
-  "portraitUrl": "/src/assets/images/portrait_da_vinci_1796886559543.webp",
+  "portraitUrl": "/portraits/da-vinci.png",
   "monogram": "L",
   "sealStyle": {
     "bg": "#EFEAE1",
@@ -64,5 +64,7 @@
     "lin-huiyin"
   ],
   "gender": "M",
-  "eraGroup": "modern-pol-art-phil"
+  "eraGroup": "modern-pol-art-phil",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

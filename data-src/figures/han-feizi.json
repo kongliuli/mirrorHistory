@@ -65,5 +65,8 @@
     "marie-curie"
   ],
   "evidenceSource": "《韩非子·五蠹》",
-  "alternativeArchetype": "冷峻法理"
+  "alternativeArchetype": "冷峻法理",
+  "portraitUrl": "/portraits/han-feizi.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "纪念雕像"
 }

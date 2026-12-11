@@ -65,5 +65,8 @@
     "wu-jianxiong"
   ],
   "evidenceSource": "富兰克林论文与实验记录、DNA晶体学档案、伦敦大学档案与科学史研究",
-  "alternativeArchetype": "精密衍射"
+  "alternativeArchetype": "精密衍射",
+  "portraitUrl": "/portraits/rosalind-franklin.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

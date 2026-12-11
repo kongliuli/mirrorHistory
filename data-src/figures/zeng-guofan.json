@@ -65,5 +65,8 @@
     "augustus"
   ],
   "evidenceSource": "《曾国藩家书》；《曾国藩全集》",
-  "alternativeArchetype": "拙诚守序"
+  "alternativeArchetype": "拙诚守序",
+  "portraitUrl": "/portraits/zeng-guofan.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

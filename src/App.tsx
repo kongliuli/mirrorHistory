@@ -32,6 +32,7 @@ const ArchiveView = lazy(() =>
 const MethodologyView = lazy(() =>
   import('./components/MethodologyView').then((m) => ({ default: m.MethodologyView }))
 );
+const ImageSourcesView = lazy(() => import('./components/ImageSourcesView').then((m) => ({ default: m.ImageSourcesView })));
 
 export default function App() {
   const [view, setView] = useState<AppView>('home');
@@ -255,6 +256,7 @@ export default function App() {
           {view === 'methodology' && (
             <MethodologyView onStartQuiz={() => startQuiz(quizMode)} />
           )}
+          {view === 'sources' && <ImageSourcesView />}
         </Suspense>
       </main>
 
@@ -264,7 +266,7 @@ export default function App() {
           <span>史镜</span>
           <p>从自己的选择，读懂一点历史。</p>
         </div>
-        <PWAInstallButton />
+        <div><button type="button" className="ui-text-button" onClick={() => navigate('sources')}>图片来源</button><PWAInstallButton /></div>
       </footer>}
 
       {/* Mobile Compact Bottom Tab Bar (Thumb-Zone Ergonomics, <=15% Sticky Cap) */}

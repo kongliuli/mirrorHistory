@@ -65,5 +65,8 @@
     "mozi"
   ],
   "evidenceSource": "南丁格尔《医院札记》《护理札记》、克里米亚战争卫生报告与护理史研究",
-  "alternativeArchetype": "提灯统计"
+  "alternativeArchetype": "提灯统计",
+  "portraitUrl": "/portraits/florence-nightingale.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

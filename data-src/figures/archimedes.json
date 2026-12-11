@@ -65,5 +65,8 @@
     "shen-kuo"
   ],
   "evidenceSource": "阿基米德现存著作、普鲁塔克《马塞卢斯传》与古典工程史研究",
-  "alternativeArchetype": "杠杆求真"
+  "alternativeArchetype": "杠杆求真",
+  "portraitUrl": "/portraits/archimedes.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

@@ -65,5 +65,8 @@
     "plato"
   ],
   "evidenceSource": "王羲之《兰亭集序》",
-  "alternativeArchetype": "兰亭风流"
+  "alternativeArchetype": "兰亭风流",
+  "portraitUrl": "/portraits/wang-xizhi.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

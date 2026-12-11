@@ -33,18 +33,19 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
   return (
     <div
       className={`figure-portrait relative overflow-hidden ${aspectClass} ${className}`}
-      style={{ backgroundColor: figure.sealStyle.bg }}
+      style={{ backgroundColor: '#EFE9DD' }}
     >
       {showImage ? (
         <img
           src={assetUrl(figure.portraitUrl!)}
-          alt={`${figure.name}肖像`}
+          alt={`${figure.name} · ${figure.portraitKindLabel ?? '人物图像'}`}
           width={300}
           height={400}
           loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
           onError={() => setFailedUrl(figure.portraitUrl)}
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-contain p-2"
         />
       ) : (
         <div
@@ -58,6 +59,7 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
           {!compact && <small>{figure.lifespan}</small>}
         </div>
       )}
+      {!compact && showImage && <span className="portrait-kind-label">{figure.portraitKindLabel}</span>}
     </div>
   );
 };

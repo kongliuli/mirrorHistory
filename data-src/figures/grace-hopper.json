@@ -65,5 +65,8 @@
     "huang-daopo"
   ],
   "evidenceSource": "霍珀论文与演讲、美国海军档案、史密森学会计算史资料",
-  "alternativeArchetype": "编译先锋"
+  "alternativeArchetype": "编译先锋",
+  "portraitUrl": "/portraits/grace-hopper.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

@@ -30,7 +30,7 @@ export const PlaybillTopBar: React.FC<PlaybillTopBarProps> = ({
       <div
         className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#1A1624] border border-[#2E273B]"
         role="tablist"
-        aria-label="切换东西方灵魂剧目"
+        aria-label="切换东西方人物剧目"
       >
         <button
           type="button"

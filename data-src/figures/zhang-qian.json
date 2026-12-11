@@ -64,5 +64,8 @@
   ],
   "gender": "M",
   "eraGroup": "ming-modern",
-  "evidenceSource": "《史记·大宛列传》"
+  "evidenceSource": "《史记·大宛列传》",
+  "portraitUrl": "/portraits/zhang-qian.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

@@ -65,5 +65,8 @@
     "adam-smith"
   ],
   "evidenceSource": "宋应星《天工开物序》",
-  "alternativeArchetype": "天工实录"
+  "alternativeArchetype": "天工实录",
+  "portraitUrl": "/portraits/song-yingxing.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "相关史料"
 }

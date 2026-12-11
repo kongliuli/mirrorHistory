@@ -64,5 +64,8 @@
   ],
   "gender": "F",
   "eraGroup": "tang-song",
-  "evidenceSource": "《夏日绝句》"
+  "evidenceSource": "《夏日绝句》",
+  "portraitUrl": "/portraits/li-qingzhao.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

@@ -64,5 +64,8 @@
   ],
   "gender": "F",
   "eraGroup": "ming-modern",
-  "evidenceSource": "历史评价 · 无字碑留白"
+  "evidenceSource": "历史评价 · 无字碑留白",
+  "portraitUrl": "/portraits/wu-zetian.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

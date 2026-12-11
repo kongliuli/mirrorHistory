@@ -65,5 +65,8 @@
     "coco-chanel"
   ],
   "evidenceSource": "曹操《让县自明本志令》；《三国志·武帝纪》",
-  "alternativeArchetype": "乱世枭雄"
+  "alternativeArchetype": "乱世枭雄",
+  "portraitUrl": "/portraits/cao-cao.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

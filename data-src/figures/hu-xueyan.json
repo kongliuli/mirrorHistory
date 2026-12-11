@@ -65,5 +65,8 @@
     "marco-polo"
   ],
   "evidenceSource": "《清史稿·胡雪岩传》；《左宗棠全集》",
-  "alternativeArchetype": "红顶商略"
+  "alternativeArchetype": "红顶商略",
+  "portraitUrl": "/portraits/hu-xueyan.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

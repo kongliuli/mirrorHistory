@@ -65,5 +65,8 @@
     "ban-zhao"
   ],
   "evidenceSource": "伊本·西那《医典》《治愈之书》、阿拉伯医学手稿与医学史研究",
-  "alternativeArchetype": "医典博学"
+  "alternativeArchetype": "医典博学",
+  "portraitUrl": "/portraits/ibn-sina.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

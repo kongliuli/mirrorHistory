@@ -65,5 +65,8 @@
     "albert-einstein"
   ],
   "evidenceSource": "鲁迅《自题小像》",
-  "alternativeArchetype": "冷峻呐喊"
+  "alternativeArchetype": "冷峻呐喊",
+  "portraitUrl": "/portraits/lu-xun.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

@@ -10,7 +10,7 @@
   "archetype": "旷达诗意行者",
   "quote": "莫听穿林打叶声，何妨吟啸且徐行。",
   "quoteSource": "《定风波·莫听穿林打叶声》",
-  "portraitUrl": "/src/assets/images/portrait_su_shi_1796886562128.webp",
+  "portraitUrl": "/portraits/su-shi.jpg",
   "monogram": "轼",
   "sealStyle": {
     "bg": "#EFECE4",
@@ -65,5 +65,7 @@
   ],
   "gender": "M",
   "eraGroup": "tang-song",
-  "evidenceSource": "《定风波·莫听穿林打叶声》"
+  "evidenceSource": "《定风波·莫听穿林打叶声》",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

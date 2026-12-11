@@ -65,5 +65,8 @@
     "machiavelli"
   ],
   "evidenceSource": "《晋书·宣帝纪》；《三国志·魏书·明帝纪》",
-  "alternativeArchetype": "隐忍深谋"
+  "alternativeArchetype": "隐忍深谋",
+  "portraitUrl": "/portraits/sima-yi.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

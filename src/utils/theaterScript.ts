@@ -48,7 +48,7 @@ export function buildTheaterScript(report: FigureComparisonReport): TheaterScrip
   const overtureLines = [
     `全场灯光渐暗，你的六维性格星轨在幕布后缓缓成型。`,
     `在「${simTraitUser}」与「${secondTraitUser}」的交汇处，有一道跨越时空的脚步声正在靠近……`,
-    `当聚光灯落在「${figure.era}」，${figure.name}转过身来，与你达成 ${matchPercent}% 的灵魂共振。`,
+    `聚光灯落在「${figure.era}」。${figure.name}来到舞台中央，你们本次的相似度是 ${matchPercent}%。`,
   ];
 
   const act1Setting = `${figure.era}（${figure.lifespan}）· ${figure.archetype}`;

@@ -65,5 +65,8 @@
     "tao-yuanming"
   ],
   "evidenceSource": "但丁《神曲》《帝制论》、佛罗伦萨公民档案与中世纪文学史研究",
-  "alternativeArchetype": "流亡神曲"
+  "alternativeArchetype": "流亡神曲",
+  "portraitUrl": "/portraits/dante.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

@@ -1,239 +1,173 @@
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import { Download, RotateCcw, ArrowRight } from 'lucide-react';
-import { getFigureByIdAsync } from '../data/figureStore';
-import { compareUserWithFigure } from '../utils/matching';
-import type { AssessmentMatchResult, DimensionComparison, HistoricalFigure } from '../types';
-import { FigurePortrait } from './FigurePortrait';
-import { DualRadarChart } from './DualRadarChart';
+import React, { Suspense, lazy } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import type { AssessmentMatchResult } from '../types';
+import { ACTS } from './result/constants';
+import { useTheaterStage } from './result/useTheaterStage';
+import { PlaybillTopBar } from './result/PlaybillTopBar';
+import { OvertureCurtain } from './result/OvertureCurtain';
+import { ActBottomNav, ActTopNav } from './result/ActNavigationBar';
+import { ActOneEntrance } from './result/ActOneEntrance';
+import { ActTwoTwinShadows } from './result/ActTwoTwinShadows';
+import { ActThreeBiographyPlay } from './result/ActThreeBiographyPlay';
+import { ActFourCrossroadsDuet } from './result/ActFourCrossroadsDuet';
+import { ActFiveFinale } from './result/ActFiveFinale';
 
 const PosterModal = lazy(() =>
-  import('./PosterModal').then((module) => ({ default: module.PosterModal }))
+  import('./PosterModal').then((m) => ({ default: m.PosterModal }))
 );
+
 interface ResultViewProps {
   matchResult: AssessmentMatchResult;
   onRetake: () => void;
   onOpenGallery: () => void;
 }
 
-function explainComparison(dimension: DimensionComparison, name: string) {
-  if (dimension.delta === 0) return `这一项的分数相同，都是 ${dimension.userScore} 分。`;
-  const direction = dimension.delta > 0 ? dimension.highLabel : dimension.lowLabel;
-  return `与你相比，${name}在「${dimension.delta > 0 ? dimension.lowLabel : dimension.highLabel}」一端的倾向更多一些；你的回答则更偏向「${direction}」。`;
-}
-
-export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, onOpenGallery }) => {
-  const [selectedId, setSelectedId] = useState(matchResult.primaryMatch.figure.id);
-  const [detail, setDetail] = useState<HistoricalFigure | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [retry, setRetry] = useState(0);
-  const [showPoster, setShowPoster] = useState(false);
-  const selected =
-    matchResult.rankings.find((item) => item.figure.id === selectedId) ?? matchResult.primaryMatch;
-  const figure = selected.figure;
-  useEffect(() => {
-    setSelectedId(matchResult.primaryMatch.figure.id);
-  }, [matchResult]);
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setDetail(null);
-    setShowPoster(false);
-    void getFigureByIdAsync(figure.id).then((value) => {
-      if (active) {
-        setDetail(value ?? null);
-        setLoading(false);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [figure.id, retry]);
-  const report = useMemo(
-    () => (detail?.id === figure.id ? compareUserWithFigure(matchResult.userVector, detail) : null),
-    [matchResult.userVector, detail, figure.id]
-  );
+export const ResultView: React.FC<ResultViewProps> = ({
+  matchResult,
+  onRetake,
+  onOpenGallery,
+}) => {
+  const {
+    activeFigure,
+    detailLoading,
+    detailError,
+    report,
+    script,
+    showOverture,
+    activeAct,
+    viewAllActs,
+    showPosterModal,
+    isViewingEast,
+    isViewingWest,
+    setSelectedFigureId,
+    setActiveAct,
+    setShowPosterModal,
+    openPoster,
+    replayOverture,
+    enterStage,
+    selectAct,
+    toggleViewAllActs,
+    showAct,
+  } = useTheaterStage(matchResult);
 
   return (
-    <div className="result-page">
-      <div className="section-heading result-toolbar">
-        <p className="section-label">你的测试结果</p>
-        <button type="button" className="ui-text-button" onClick={onRetake}>
-          <RotateCcw size={16} aria-hidden="true" />
-          重新测试
-        </button>
-      </div>
-      <div className="result-switcher" aria-label="切换对照人物">
-        {[matchResult.bestEast, matchResult.bestWest].map((item) => (
-          <button
-            type="button"
-            key={item.figure.id}
-            aria-pressed={figure.id === item.figure.id}
-            onClick={() => setSelectedId(item.figure.id)}
-          >
-            <small>{item.figure.culture === 'east' ? '东方人物' : '西方人物'}</small>
-            <strong>{item.figure.name}</strong>
-            <span>相似度 {item.matchPercent}%</span>
-          </button>
-        ))}
-      </div>
-      <section className="result-profile" aria-labelledby="result-name">
-        <FigurePortrait figure={figure} compact eager />
-        <div>
-          <p className="section-label">
-            {figure.id === matchResult.primaryMatch.figure.id
-              ? '与你最接近的人物'
-              : '另一位对照人物'}
-          </p>
-          <h1 id="result-name">{figure.name}</h1>
-          <p className="result-role">{figure.role}</p>
-          <p className="result-era">
-            {figure.lifespan} · {figure.era}
-          </p>
-          <div className="result-profile-bottom">
-            <p className="result-score">
-              <strong>
-                {selected.matchPercent}
-                <span>%</span>
-              </strong>
-              <span>相似度</span>
-            </p>
-            <button
-              type="button"
-              className="ui-button ui-button-primary"
-              onClick={() => setShowPoster(true)}
-              disabled={!report}
+    <div className="pb-16 space-y-6">
+      <p className="text-xs text-[#62716B]">以五幕剧场阅读你的结果。剧场对白为文学化改写，并非历史人物原话；相似度不是准确率。</p>
+      <div
+        className="relative rounded-2xl sm:rounded-3xl bg-[#120F19] text-[#F5EFE6] border border-[#2C2538] shadow-2xl overflow-hidden"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 75% 42% at 50% 0%, rgba(229, 193, 123, 0.12), transparent 68%), radial-gradient(ellipse 60% 45% at 85% 95%, rgba(96, 165, 250, 0.08), transparent 65%)',
+        }}
+      >
+        <PlaybillTopBar
+          matchResult={matchResult}
+          isViewingEast={isViewingEast}
+          isViewingWest={isViewingWest}
+          showOverture={showOverture}
+          viewAllActs={viewAllActs}
+          onSelectFigure={setSelectedFigureId}
+          onToggleViewAll={toggleViewAllActs}
+          onOpenPoster={openPoster}
+          onRetake={onRetake}
+        />
+
+        <AnimatePresence mode="wait">
+          {showOverture && activeFigure && report && script ? (
+            <OvertureCurtain
+              key={`overture-${activeFigure.id}`}
+              figure={activeFigure}
+              matchPercent={report.matchPercent}
+              overtureLines={script.overtureLines}
+              onEnterStage={enterStage}
+            />
+          ) : activeFigure && report && script ? (
+            <motion.div
+              key="stage-body"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+              className="divide-y divide-[#252031]"
             >
-              <Download size={17} aria-hidden="true" />
-              保存结果海报
-            </button>
-          </div>
-          <p className="result-score-note">相似度表示本次回答与人物设定的接近程度，不是准确率。</p>
-        </div>
-      </section>
-      {loading && (
-        <p className="page-status" role="status">
-          正在加载人物资料…
-        </p>
-      )}
-      {!loading && !report && (
-        <div className="page-status" role="status">
-          <p>人物资料暂时无法读取，请联网后重试。</p>
-          <button
-            type="button"
-            className="ui-button ui-button-secondary"
-            onClick={() => setRetry((value) => value + 1)}
-          >
-            重新加载
-          </button>
-        </div>
-      )}
-      {report && (
-        <>
-          <section className="report-section" aria-labelledby="dimensions-title">
-            <div className="section-heading">
-              <div>
-                <h2 id="dimensions-title">六个维度，逐项看看</h2>
-                <p>两端是不同倾向，没有高低好坏之分。</p>
+              <ActTopNav
+                activeAct={activeAct}
+                viewAllActs={viewAllActs}
+                onSelectAct={selectAct}
+                onReplayOverture={replayOverture}
+              />
+
+              <div className="px-5 sm:px-8 lg:px-10 py-8 sm:py-10 space-y-12">
+                {showAct(0) && (
+                  <ActOneEntrance
+                    figure={activeFigure}
+                    matchPercent={report.matchPercent}
+                    script={script}
+                    topMatches={matchResult.topMatches}
+                    onSelectFigure={setSelectedFigureId}
+                  />
+                )}
+
+                {showAct(1) && (
+                  <ActTwoTwinShadows
+                    userVector={matchResult.userVector}
+                    report={report}
+                    script={script}
+                  />
+                )}
+
+                {showAct(2) && (
+                  <ActThreeBiographyPlay
+                    key={`act-2-${activeFigure.id}`}
+                    figure={activeFigure}
+                  />
+                )}
+
+                {showAct(3) && (
+                  <ActFourCrossroadsDuet
+                    key={`act-3-${activeFigure.id}`}
+                    script={script}
+                  />
+                )}
+
+                {showAct(4) && (
+                  <ActFiveFinale
+                    report={report}
+                    script={script}
+                    onOpenPoster={openPoster}
+                    onOpenGallery={onOpenGallery}
+                  />
+                )}
+
+                {!viewAllActs && (
+                  <ActBottomNav
+                    activeAct={activeAct}
+                    onPrev={() => setActiveAct((a) => Math.max(0, a - 1))}
+                    onNext={() => setActiveAct((a) => Math.min(ACTS.length - 1, a + 1))}
+                    onRetake={onRetake}
+                  />
+                )}
               </div>
-              <div className="dimension-legend">
-                <span>
-                  <i className="user-dot" />你
-                </span>
-                <span>
-                  <i className="figure-tick" />
-                  {figure.name}
-                </span>
-              </div>
+            </motion.div>
+          ) : (
+            <div className="min-h-[420px] flex items-center justify-center px-6 text-center">
+              <p className="text-sm text-[#B8B0C4]">
+                {detailLoading
+                  ? '正在加载人物档案……'
+                  : detailError
+                    ? '人物档案暂时无法加载，请稍后重试。'
+                    : '正在准备剧场演出……'}
+              </p>
             </div>
-            <div className="dimension-list">
-              {report.dimensionComparisons.map((dimension) => (
-                <div className="dimension-row" key={dimension.key}>
-                  <div className="dimension-heading">
-                    <h3>{dimension.label}</h3>
-                    <span>
-                      你 {dimension.userScore} · {figure.name} {dimension.figureScore}
-                    </span>
-                  </div>
-                  <div
-                    className="dimension-bar"
-                    role="img"
-                    aria-label={`${dimension.label}：你 ${dimension.userScore}，${figure.name} ${dimension.figureScore}，左侧${dimension.lowLabel}，右侧${dimension.highLabel}`}
-                  >
-                    <span className="dimension-midpoint" />
-                    <span className="dimension-user" style={{ left: `${dimension.userScore}%` }} />
-                    <span
-                      className="dimension-figure"
-                      style={{ left: `${dimension.figureScore}%` }}
-                    />
-                  </div>
-                  <div className="dimension-endpoints">
-                    <span>{dimension.lowLabel}</span>
-                    <span>{dimension.highLabel}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <details className="report-details">
-              <summary>查看六维雷达图</summary>
-              <div className="report-radar">
-                <DualRadarChart
-                  userVector={matchResult.userVector}
-                  figureVector={figure.vector}
-                  figureName={figure.name}
-                />
-              </div>
-            </details>
-          </section>
-          <section className="report-comparison" aria-label="相近与不同">
-            {[
-              { title: '相近的地方', rows: report.similarities },
-              { title: '不同的地方', rows: report.differences },
-            ].map(({ title, rows }) => (
-              <div key={title}>
-                <h2>{title}</h2>
-                {rows.map((dimension) => (
-                  <article key={dimension.key}>
-                    <h3>
-                      {dimension.label}
-                      <span>相差 {dimension.absDelta} 分</span>
-                    </h3>
-                    <p>{explainComparison(dimension, figure.name)}</p>
-                  </article>
-                ))}
-              </div>
-            ))}
-          </section>
-          <section className="report-section" aria-labelledby="biography-title">
-            <div className="section-heading">
-              <div>
-                <h2 id="biography-title">认识{figure.name}</h2>
-                <p>按时间看看人物经历，展开可读详细介绍。</p>
-              </div>
-            </div>
-            <div className="biography-accordion">
-              {report.figure.biographyMilestones.map((item, index) => (
-                <details key={`${item.period}-${index}`}>
-                  <summary>{item.period}</summary>
-                  <p>{item.detail}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
-      <div className="result-bottom">
-        <p>结果已保存在当前浏览器，可在「我的记录」中再次查看。</p>
-        <button type="button" className="ui-text-button" onClick={onOpenGallery}>
-          继续浏览人物库
-          <ArrowRight size={16} aria-hidden="true" />
-        </button>
+          )}
+        </AnimatePresence>
       </div>
-      {showPoster && report && (
-        <Suspense fallback={<p role="status">正在生成海报…</p>}>
+
+      {showPosterModal && report && (
+        <Suspense fallback={null}>
           <PosterModal
             report={report}
             userVector={matchResult.userVector}
-            onClose={() => setShowPoster(false)}
+            onClose={() => setShowPosterModal(false)}
           />
         </Suspense>
       )}

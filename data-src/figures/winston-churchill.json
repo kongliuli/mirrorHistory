@@ -65,5 +65,8 @@
     "tang-taizong"
   ],
   "evidenceSource": "丘吉尔《第二次世界大战回忆录》、1940年议会演说、英国国家档案馆与二战史研究",
-  "alternativeArchetype": "怒狮雄辩"
+  "alternativeArchetype": "怒狮雄辩",
+  "portraitUrl": "/portraits/winston-churchill.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

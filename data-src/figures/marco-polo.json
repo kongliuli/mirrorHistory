@@ -65,5 +65,8 @@
     "hu-xueyan"
   ],
   "evidenceSource": "《马可·波罗游记》抄本、威尼斯商贸档案、元代旅行史与文本研究",
-  "alternativeArchetype": "东方见闻"
+  "alternativeArchetype": "东方见闻",
+  "portraitUrl": "/portraits/marco-polo.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

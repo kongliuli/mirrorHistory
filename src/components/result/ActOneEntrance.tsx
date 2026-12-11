@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { HistoricalFigure, MatchScoreItem } from '../../types';
 import type { TheaterScript } from '../../utils/theaterScript';
 import { FigurePortrait } from '../FigurePortrait';
+import { PortraitCredit } from '../PortraitCredit';
 
 interface ActOneEntranceProps {
   figure: HistoricalFigure;
@@ -36,7 +37,7 @@ export const ActOneEntrance: React.FC<ActOneEntranceProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
         <div className="lg:col-span-5 grid grid-cols-[120px_1fr] sm:grid-cols-1 gap-4 sm:gap-0 items-center">
           <div className="relative p-2 sm:p-3 rounded-2xl bg-[#1A1624] border border-[#E5C17B]/30">
-            <FigurePortrait figure={figure} className="rounded-xl" />
+            <FigurePortrait figure={figure} className="rounded-xl" eager />
           </div>
 
           <div className="sm:hidden space-y-1.5 min-w-0">
@@ -47,7 +48,7 @@ export const ActOneEntrance: React.FC<ActOneEntranceProps> = ({
             <p className="text-xs text-[#E5C17B]">{figure.archetype}</p>
             <p className="font-mono text-2xl font-semibold text-[#93C5FD] tabular-nums pt-1">
               {matchPercent}%
-              <span className="ml-1.5 text-xs font-sans font-normal text-[#A59DB3]">灵魂共振</span>
+              <span className="ml-1.5 text-xs font-sans font-normal text-[#A59DB3]">本次相似度</span>
             </p>
           </div>
         </div>
@@ -69,7 +70,7 @@ export const ActOneEntrance: React.FC<ActOneEntranceProps> = ({
                 <span className="text-4xl font-mono font-semibold text-[#E5C17B] tabular-nums">
                   {matchPercent}%
                 </span>
-                <span className="text-xs text-[#A59DB3]">六维共振度</span>
+                <span className="text-xs text-[#A59DB3]">六维相似度</span>
               </div>
             </div>
           </div>
@@ -110,6 +111,8 @@ export const ActOneEntrance: React.FC<ActOneEntranceProps> = ({
             </div>
           </div>
         </div>
+
+        <div className="lg:col-span-12"><PortraitCredit figureId={figure.id} dark /></div>
       </div>
     </motion.section>
   );

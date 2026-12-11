@@ -65,5 +65,8 @@
     "zhang-jian"
   ],
   "evidenceSource": "富兰克林《自传》《穷理查年鉴》、美国国会文献与科学史档案",
-  "alternativeArchetype": "务实通才"
+  "alternativeArchetype": "务实通才",
+  "portraitUrl": "/portraits/benjamin-franklin.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

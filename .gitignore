@@ -3,6 +3,7 @@ build/
 dist/
 dev-dist/
 coverage/
+__pycache__/
 .DS_Store
 *.log
 .env*

@@ -65,5 +65,8 @@
     "florence-nightingale"
   ],
   "evidenceSource": "《墨子·兼爱下》",
-  "alternativeArchetype": "兼爱工匠"
+  "alternativeArchetype": "兼爱工匠",
+  "portraitUrl": "/portraits/mozi.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "相关史料"
 }

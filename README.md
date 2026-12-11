@@ -4,9 +4,23 @@ React + TypeScript + Vite PWA，以六维性格向量匹配中外历史人物。
 
 **AI 功能暂时关闭**：页面不再显示对话与 AI 手记入口，静态产物不包含 AI 面板或接口调用。原组件和服务端实现保留在源码中；本地 Express 的 `/api/ai/*` 也统一返回 503，即使设置 Key 也不会调用模型。
 
-当前界面采用简洁的测试流程：选择快速版或完整版 → 每题选项确认后进入下一题 → 直接查看人物、六维倾向和相近/不同之处。结果不再经过五幕剧场；海报提供简约白与墨绿色两种样式。人物背景资料可展开阅读。
+当前界面采用简洁的答题流程：选择快速版或完整版 → 每题选项确认后进入下一题。结果已恢复五幕剧场，可跳过序幕、逐幕阅读或展开全部五幕；AI 对话仍关闭。海报保留简约白与墨绿色两种样式，并加入真实史料图像与署名来源。
 
 2026-12-11 页面改版参考了 [16Personalities](https://www.16personalities.com/ch) 的入口层级、[Truity](https://www.truity.com/test/big-five-personality-test) 的分步答题结构与 [IDRlabs](https://www.idrlabs.com/cn/test.php) 的测试导航。页面不借用这些产品的准确率、用户量或品牌素材。18 道题的场景和选项文案重新对应编写；题目 ID、选项 ID、快速版范围、评分增量、匹配公式与人物向量均未改变，旧记录仍可回读。文案调整没有新增心理测量有效性的证据。
+
+## 真实历史图像
+
+120 位人物均已有本地图片，源于 Wikimedia Commons 的开放许可资源，逐张保留原文件内容、出处和授权信息。统一画框与等比留白展示，不生成、重绘或美化人物面孔。当前图片合计约 15.88 MiB，按需加载并缓存，不把全部 120 张图放进首屏预缓存。
+
+- 31 张历史照片、30 张历史画像、36 张后世画像、10 张古代艺术品、8 张纪念雕像照片。
+- 5 张相关史料替代图：黄道婆（织机史料）、墨子（《墨子闲诂》书影）、王贞仪（《畴人传》书影）、宋应星（《天工开物》插图）、徐霞客（游记书影）。页面明确说明它们并非本人肖像；王贞仪的配图也不声称是她的手稿。
+- 历史画像不保证是生前写实肖像。后世想象图、纪念雕像和书影在图上、详情、来源页和海报中区分标注；原作归属以来源页记录为准。
+
+页脚“图片来源”可检索全部 120 项；人物详情与剧场第一幕也提供来源链接。机器可读清单为 [credits.json](public/portraits/credits.json)，原始元数据和文件哈希在 [图像快照目录](data-src/portraits/)。这些图片采用各自的 Public domain、CC0、CC BY 或 CC BY-SA 许可，不能把整个图片目录视作同一许可。海报保留作者、原图与许可链接，使用 CC BY-SA 图像时注明相同许可。参见 [Wikimedia Commons 复用说明](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)。
+
+`npm run validate:portraits` 核对 120/120 图片、SHA-256、许可、来源、史料替代说明和人物数据引用，已加入生产构建/CI。首屏内置 16 人也使用相同的真实图片，不会先闪现旧 AI 头像。旧生成素材不再复制到发布产物。
+
+更新图像的人工流程见 [图片采集说明](scripts/portraits/README.md)。采集与复核在独立临时目录进行；日常构建不联网抓图，只验证和发布已经审定的快照。
 
 ## GitHub Pages 与自动发布
 
@@ -81,8 +95,9 @@ npm start
 | `src/data/figureStore.ts` | 首屏人物索引、详情分片按需加载与 16 人内置降级数据 |
 | `data-src/figures/` | 120 位人物源数据（东方 60 / 西方 60） |
 | `scripts/build-figures.mjs` | 从源数据生成公开索引和 8 个详情分片 |
-| `src/components/ResultView.tsx` | 人物对照、六维条形图、差异说明与可展开生平；原 `result/` 剧场模块保留但不进入当前页面 |
+| `src/components/ResultView.tsx`、`src/components/result/` | 五幕剧场、东西方人物切换、六维对照与生平故事 |
 | `src/components/PosterModal.tsx` | 原生模态框与 900×1200 PNG 海报导出 |
+| `public/portraits/`、`src/data/portraitAssets.ts` | 120 张审定图像、来源清单与首屏图片映射 |
 | `src/utils/storage.ts`、`vite.config.ts` | 浏览器档案持久化与 PWA 缓存策略 |
 
 数据修改后运行 `npm run build:figures`。不要只修改 `public/data/figures/` 生成物；`npm run build` 会重新生成它们。构建会刷新索引的 `generatedAt`，单纯时间戳变化不代表人物内容发生变化。

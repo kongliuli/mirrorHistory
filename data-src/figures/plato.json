@@ -65,5 +65,8 @@
     "wang-xizhi"
   ],
   "evidenceSource": "柏拉图《申辩篇》《理想国》《会饮篇》、古典哲学手稿与雅典史研究",
-  "alternativeArchetype": "理念学院"
+  "alternativeArchetype": "理念学院",
+  "portraitUrl": "/portraits/plato.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "古代艺术品"
 }

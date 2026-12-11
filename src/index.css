@@ -65,6 +65,23 @@
 .home-person > div:first-child { border: none; border-radius: 4px; }
 .figure-monogram { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 10% 4%; text-align: center; }
 .figure-portrait { container-type: inline-size; }
+.portrait-kind-label { position: absolute; left: 8px; bottom: 8px; padding: 3px 7px; border-radius: 3px; font-size: 10px; line-height: 1.4; background: rgb(255 255 255 / 92%); color: #514C41; }
+.portrait-credit { color: var(--muted); font-size: .6875rem; line-height: 1.8; margin-top: 12px; overflow-wrap: anywhere; }
+.portrait-credit strong { font-weight: 600; }
+.portrait-credit a, .image-source-list a { text-decoration: underline; text-underline-offset: 3px; }
+.portrait-credit-dark { color: #B8B0C4; }
+.portrait-credit-dark a { color: #E5C17B; }
+.image-sources-page { max-width: 920px; margin: auto; }
+.image-sources-page h1 { font-size: clamp(1.75rem, 1.3rem + 1vw, 2.5rem); font-weight: 650; margin: 12px 0 20px; }
+.image-sources-page > p:not(.section-label) { color: var(--muted); line-height: 1.9; font-size: .875rem; margin-block: 10px; }
+.source-search { width: 100%; padding: 12px 14px; margin-top: 20px; border: 1px solid #BCCAC2; border-radius: 6px; font-size: .9375rem; }
+.image-source-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+.image-source-list article { display: flex; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 22px; min-width: 0; }
+.image-source-list img { width: 80px; height: 112px; object-fit: contain; flex-shrink: 0; background: #EFE9DD; padding: 4px; }
+.image-source-list h2 { font-size: 1rem; font-weight: 600; }
+.image-source-list small { display: block; color: var(--muted); font-size: .6875rem; font-weight: 400; }
+.image-source-list p { font-size: .75rem; color: var(--muted); line-height: 1.8; margin-top: 6px; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .image-source-list { grid-template-columns: 1fr; } }
 .figure-monogram > span { font-family: var(--font-serif); font-size: clamp(1rem, 45cqw, 4.5rem); line-height: 1.3; }
 .figure-monogram small { font-size: .625rem; opacity: .8; }
 .home-person > div:last-child { margin-top: 12px; }

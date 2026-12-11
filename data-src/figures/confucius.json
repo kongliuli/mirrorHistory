@@ -65,5 +65,8 @@
     "cleopatra"
   ],
   "evidenceSource": "《论语·学而》",
-  "alternativeArchetype": "礼乐守序"
+  "alternativeArchetype": "礼乐守序",
+  "portraitUrl": "/portraits/confucius.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

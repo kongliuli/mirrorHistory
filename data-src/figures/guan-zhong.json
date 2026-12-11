@@ -65,5 +65,8 @@
     "hatshepsut"
   ],
   "evidenceSource": "《史记·管晏列传》",
-  "alternativeArchetype": "务实治国"
+  "alternativeArchetype": "务实治国",
+  "portraitUrl": "/portraits/guan-zhong.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

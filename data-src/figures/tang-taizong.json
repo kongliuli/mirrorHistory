@@ -65,5 +65,8 @@
     "winston-churchill"
   ],
   "evidenceSource": "《贞观政要·任贤》；《旧唐书·魏征传》",
-  "alternativeArchetype": "纳谏明君"
+  "alternativeArchetype": "纳谏明君",
+  "portraitUrl": "/portraits/tang-taizong.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

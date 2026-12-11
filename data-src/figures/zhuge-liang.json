@@ -64,5 +64,8 @@
   ],
   "gender": "M",
   "eraGroup": "ming-modern",
-  "evidenceSource": "《诫子书》"
+  "evidenceSource": "《诫子书》",
+  "portraitUrl": "/portraits/zhuge-liang.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

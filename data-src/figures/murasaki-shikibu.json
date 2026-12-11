@@ -65,5 +65,8 @@
     "jane-austen"
   ],
   "evidenceSource": "紫式部《源氏物语》；《紫式部日记》",
-  "alternativeArchetype": "物哀凝视"
+  "alternativeArchetype": "物哀凝视",
+  "portraitUrl": "/portraits/murasaki-shikibu.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

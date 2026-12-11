@@ -65,5 +65,8 @@
     "xie-daoyun"
   ],
   "evidenceSource": "《梅纳布雷亚〈分析机概论〉笔记》、牛津国家传记词典与伦敦科学博物馆资料",
-  "alternativeArchetype": "诗意代码"
+  "alternativeArchetype": "诗意代码",
+  "portraitUrl": "/portraits/ada-lovelace.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

@@ -65,5 +65,8 @@
     "immanuel-kant"
   ],
   "evidenceSource": "孙思邈《备急千金要方·大医精诚》",
-  "alternativeArchetype": "大医精诚"
+  "alternativeArchetype": "大医精诚",
+  "portraitUrl": "/portraits/sun-simiao.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

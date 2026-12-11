@@ -65,5 +65,8 @@
     "wen-cheng"
   ],
   "evidenceSource": "《林肯全集》、美国国家档案馆总统文献与内战年表",
-  "alternativeArchetype": "宽忍合众"
+  "alternativeArchetype": "宽忍合众",
+  "portraitUrl": "/portraits/abraham-lincoln.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

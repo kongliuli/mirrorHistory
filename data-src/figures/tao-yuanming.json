@@ -64,5 +64,8 @@
   ],
   "gender": "M",
   "eraGroup": "tang-song",
-  "evidenceSource": "《归园田居》"
+  "evidenceSource": "《归园田居》",
+  "portraitUrl": "/portraits/tao-yuanming.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

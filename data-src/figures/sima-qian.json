@@ -65,5 +65,8 @@
     "hannah-arendt"
   ],
   "evidenceSource": "司马迁《报任安书》",
-  "alternativeArchetype": "忍辱史笔"
+  "alternativeArchetype": "忍辱史笔",
+  "portraitUrl": "/portraits/sima-qian.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

@@ -84,7 +84,7 @@ export const OvertureCurtain: React.FC<OvertureCurtainProps> = ({
             {figure.name}
           </h1>
           <p className="font-mono text-2xl text-[#E5C17B] tabular-nums">
-            {matchPercent}% 灵魂共振
+            {matchPercent}% 本次相似度
           </p>
         </motion.div>
       </div>

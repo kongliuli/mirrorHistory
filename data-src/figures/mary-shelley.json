@@ -65,5 +65,8 @@
     "huineng"
   ],
   "evidenceSource": "玛丽·雪莱《弗兰肯斯坦》、书信与日记、浪漫主义文学史研究",
-  "alternativeArchetype": "哥特预言"
+  "alternativeArchetype": "哥特预言",
+  "portraitUrl": "/portraits/mary-shelley.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

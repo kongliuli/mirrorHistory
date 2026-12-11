@@ -65,5 +65,8 @@
     "lu-xun"
   ],
   "evidenceSource": "《爱因斯坦文集》《我所看到的世界》、普林斯顿大学档案与诺贝尔奖资料",
-  "alternativeArchetype": "思想实验"
+  "alternativeArchetype": "思想实验",
+  "portraitUrl": "/portraits/albert-einstein.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

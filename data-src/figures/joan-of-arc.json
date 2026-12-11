@@ -65,5 +65,8 @@
     "qiu-jin"
   ],
   "evidenceSource": "鲁昂审判记录、复审记录、法国中世纪战争档案与贞德研究",
-  "alternativeArchetype": "炽焰旗手"
+  "alternativeArchetype": "炽焰旗手",
+  "portraitUrl": "/portraits/joan-of-arc.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

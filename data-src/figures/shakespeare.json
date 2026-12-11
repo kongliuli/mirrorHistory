@@ -65,5 +65,8 @@
     "sei-shonagon"
   ],
   "evidenceSource": "莎士比亚剧本四开本、环球剧场档案、剧团注册记录与英国戏剧史研究",
-  "alternativeArchetype": "人性剧场"
+  "alternativeArchetype": "人性剧场",
+  "portraitUrl": "/portraits/shakespeare.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

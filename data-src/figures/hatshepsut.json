@@ -65,5 +65,8 @@
     "guan-zhong"
   ],
   "evidenceSource": "哈特谢普苏特神庙与方尖碑铭文、埃及考古报告与古埃及史研究",
-  "alternativeArchetype": "商贸女法老"
+  "alternativeArchetype": "商贸女法老",
+  "portraitUrl": "/portraits/hatshepsut.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "古代艺术品"
 }

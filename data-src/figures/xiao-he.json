@@ -65,5 +65,8 @@
     "aristotle"
   ],
   "evidenceSource": "《史记·淮阴侯列传》",
-  "alternativeArchetype": "后勤基石"
+  "alternativeArchetype": "后勤基石",
+  "portraitUrl": "/portraits/xiao-he.png",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

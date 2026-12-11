@@ -65,5 +65,8 @@
     "nelson-mandela"
   ],
   "evidenceSource": "《孟子·滕文公下》",
-  "alternativeArchetype": "浩然仁政"
+  "alternativeArchetype": "浩然仁政",
+  "portraitUrl": "/portraits/mencius.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

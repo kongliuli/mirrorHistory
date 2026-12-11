@@ -65,5 +65,8 @@
     "nikola-tesla"
   ],
   "evidenceSource": "徐霞客《徐霞客游记》；《明史·徐霞客传》",
-  "alternativeArchetype": "孤身行旅"
+  "alternativeArchetype": "孤身行旅",
+  "portraitUrl": "/portraits/xu-xiake.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "相关史料"
 }

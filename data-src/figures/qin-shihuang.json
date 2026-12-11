@@ -65,5 +65,8 @@
     "magellan"
   ],
   "evidenceSource": "《史记·秦始皇本纪》",
-  "alternativeArchetype": "大一统帝"
+  "alternativeArchetype": "大一统帝",
+  "portraitUrl": "/portraits/qin-shihuang.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

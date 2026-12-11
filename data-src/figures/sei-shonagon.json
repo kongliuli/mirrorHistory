@@ -65,5 +65,8 @@
     "shakespeare"
   ],
   "evidenceSource": "清少纳言《枕草子》",
-  "alternativeArchetype": "犀利随笔"
+  "alternativeArchetype": "犀利随笔",
+  "portraitUrl": "/portraits/sei-shonagon.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

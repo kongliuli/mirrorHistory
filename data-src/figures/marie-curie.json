@@ -10,7 +10,7 @@
   "archetype": "孤灯笃行真理者",
   "quote": "生活中没有什么可怕的东西，只有需要去理解的东西。",
   "quoteSource": "居里夫人手记",
-  "portraitUrl": "/src/assets/images/portrait_marie_curie_1796886573369.webp",
+  "portraitUrl": "/portraits/marie-curie.jpg",
   "monogram": "M",
   "sealStyle": {
     "bg": "#E9ECEF",
@@ -64,5 +64,7 @@
     "han-feizi"
   ],
   "gender": "F",
-  "eraGroup": "modern-pol-art-phil"
+  "eraGroup": "modern-pol-art-phil",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

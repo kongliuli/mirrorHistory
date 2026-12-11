@@ -65,5 +65,8 @@
     "nietzsche"
   ],
   "evidenceSource": "《庄子·齐物论》",
-  "alternativeArchetype": "逍遥破界"
+  "alternativeArchetype": "逍遥破界",
+  "portraitUrl": "/portraits/zhuangzi.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

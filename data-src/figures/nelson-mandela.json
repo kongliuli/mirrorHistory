@@ -65,5 +65,8 @@
     "mencius"
   ],
   "evidenceSource": "曼德拉《漫漫自由路》、里沃尼亚审判记录、南非真相与和解档案",
-  "alternativeArchetype": "和解长征"
+  "alternativeArchetype": "和解长征",
+  "portraitUrl": "/portraits/nelson-mandela.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

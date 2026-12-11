@@ -65,5 +65,8 @@
     "hypatia"
   ],
   "evidenceSource": "玄奘《大唐西域记》；《大慈恩寺三藏法师传》",
-  "alternativeArchetype": "西行求法"
+  "alternativeArchetype": "西行求法",
+  "portraitUrl": "/portraits/xuanzang.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

@@ -65,5 +65,8 @@
     "qin-shihuang"
   ],
   "evidenceSource": "皮加费塔《首次环球航行记》、西班牙航海档案与大航海时代研究",
-  "alternativeArchetype": "环球铁舰"
+  "alternativeArchetype": "环球铁舰",
+  "portraitUrl": "/portraits/magellan.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

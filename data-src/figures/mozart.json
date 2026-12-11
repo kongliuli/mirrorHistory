@@ -65,5 +65,8 @@
     "su-shi"
   ],
   "evidenceSource": "莫扎特书信、歌剧手稿、维也纳演出档案与古典音乐史研究",
-  "alternativeArchetype": "天籁顽童"
+  "alternativeArchetype": "天籁顽童",
+  "portraitUrl": "/portraits/mozart.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

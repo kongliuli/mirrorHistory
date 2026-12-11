@@ -65,5 +65,8 @@
     "zeng-guofan"
   ],
   "evidenceSource": "《奥古斯都功业录》、苏维托尼乌斯《奥古斯都传》与罗马帝国史研究",
-  "alternativeArchetype": "帝国总师"
+  "alternativeArchetype": "帝国总师",
+  "portraitUrl": "/portraits/augustus.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "古代艺术品"
 }

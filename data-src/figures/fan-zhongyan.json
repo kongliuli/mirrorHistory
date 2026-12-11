@@ -65,5 +65,8 @@
     "george-washington"
   ],
   "evidenceSource": "范仲淹《岳阳楼记》",
-  "alternativeArchetype": "忧乐担当"
+  "alternativeArchetype": "忧乐担当",
+  "portraitUrl": "/portraits/fan-zhongyan.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

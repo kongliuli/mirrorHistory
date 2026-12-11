@@ -65,5 +65,8 @@
     "thomas-edison"
   ],
   "evidenceSource": "杜甫《茅屋为秋风所破歌》",
-  "alternativeArchetype": "沉郁诗圣"
+  "alternativeArchetype": "沉郁诗圣",
+  "portraitUrl": "/portraits/du-fu.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

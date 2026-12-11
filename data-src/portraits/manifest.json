@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "2026-12-11-wikimedia-v1",
+  "retrievedAt": "2026-12-11T04:38:34Z",
+  "preparedAt": "2026-12-11T05:03:02.210014+00:00",
+  "source": "Wikimedia Commons MediaWiki imageinfo API",
+  "treatment": "Unmodified upstream thumbnail bytes. Uniform frames and contain sizing in the app; no generated or repainted faces.",
+  "review": "All 120 images visually reviewed in five 24-image sheets; five documentary substitutes explicitly labelled.",
+  "rawMetadataSha256": "3a74b8a700a36c31121e79ec9b7c841a235a0db50d3e303e77bfc9001dee8c5c",
+  "files": [
+    {
+      "id": "abraham-lincoln",
+      "path": "public/portraits/abraham-lincoln.jpg",
+      "sha256": "81a6bd51e7f4d3953b78b304766f9f4e8292390691367a4bf33923e5a4a1e05e",
+      "bytes": 71943,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"
+    },
+    {
+      "id": "ada-lovelace",
+      "path": "public/portraits/ada-lovelace.png",
+      "sha256": "6c91854e691da6d63fea1b81ef5550d436dd83a05772a3cf6c3772fb3693338d",
+      "bytes": 596035,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png"
+    },
+    {
+      "id": "adam-smith",
+      "path": "public/portraits/adam-smith.jpg",
+      "sha256": "cc29f9b15cefc2d1ced60f112394fbdd68e52242ec572159d73a0cd71a602b83",
+      "bytes": 47239,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adam_Smith_The_Muir_portrait.jpg"
+    },
+    {
+      "id": "alan-turing",
+      "path": "public/portraits/alan-turing.jpg",
+      "sha256": "7951a9408f6b34c82a512bf0e0fe2ea31a599bb0884f93810262c546985dfb46",
+      "bytes": 82804,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg"
+    },
+    {
+      "id": "albert-einstein",
+      "path": "public/portraits/albert-einstein.jpg",
+      "sha256": "1445fb93f6f084d780fbe2b21fa0d8245c1c42fcccba0185375d591c185c0d54",
+      "bytes": 81486,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg"
+    },
+    {
+      "id": "alexander",
+      "path": "public/portraits/alexander.jpg",
+      "sha256": "27ea93b6e0e1e2306877f224a5144cbcaf4f93001c57a9f4f1277191c3351439",
+      "bytes": 199052,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Mosaic_detail_of_Alexander_the_Great_(3x4_cropped).jpg"
+    },
+    {
+      "id": "archimedes",
+      "path": "public/portraits/archimedes.jpg",
+      "sha256": "88cb596032cae67bde6e2f1ef90636afeeed1190c0f74132978c760164fc041f",
+      "bytes": 146356,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
+    },
+    {
+      "id": "aristotle",
+      "path": "public/portraits/aristotle.jpg",
+      "sha256": "1b7ff20c6ebc5edc4c8e50137ce8db0793927705f1d12992c6d57a171bd7bbb4",
+      "bytes": 81309,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg"
+    },
+    {
+      "id": "augustus",
+      "path": "public/portraits/augustus.jpg",
+      "sha256": "09d78ab17f4c45ef5aab886f77bd3b3847204b32313a362e83dbb11eaaa0e6c3",
+      "bytes": 151172,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augustus_of_Prima_Porta.jpg"
+    },
+    {
+      "id": "ban-zhao",
+      "path": "public/portraits/ban-zhao.jpg",
+      "sha256": "611d462500622c6cf6c790581c4900f95876dab3a80e050824871caf80a1820d",
+      "bytes": 46794,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Famous_Women,_1799_(L).jpg"
+    },
+    {
+      "id": "baruch-spinoza",
+      "path": "public/portraits/baruch-spinoza.jpg",
+      "sha256": "bcf7542b031f6a8427894865dcfedb5c326748f4b383e9325474abe63deeb6a7",
+      "bytes": 69916,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spinoza.jpg"
+    },
+    {
+      "id": "beethoven",
+      "path": "public/portraits/beethoven.jpg",
+      "sha256": "9bcdf743cea059dddbc764e398993ba5190dd89f16a5e604671cdc82c07f2e24",
+      "bytes": 85833,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg"
+    },
+    {
+      "id": "benjamin-franklin",
+      "path": "public/portraits/benjamin-franklin.jpg",
+      "sha256": "b81e8c63d4c4129da8764322b9d6a8b99802aa56a7713be365eeddc05f6b6ae7",
+      "bytes": 47999,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "cai-wenji",
+      "path": "public/portraits/cai-wenji.jpg",
+      "sha256": "121c9a5c8b4f35368ddde7d3dc7b4fe2b709f69bc293579676ff957de83eb0e7",
+      "bytes": 234736,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%95%AB%E9%BA%97%E7%8F%A0%E8%90%83%E7%A7%80_Gathering_Gems_of_Beauty_(%E6%BC%A2%E8%94%A1%E6%96%87%E5%A7%AC)_2.jpg"
+    },
+    {
+      "id": "cai-yuanpei",
+      "path": "public/portraits/cai-yuanpei.jpg",
+      "sha256": "cac0d98ecbfabfb750fb801df1471ea88be82fa798ddeda2fa3f34ac8201ffad",
+      "bytes": 54456,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cai_Yuanpei-loc-nodate-crop.jpg"
+    },
+    {
+      "id": "cao-cao",
+      "path": "public/portraits/cao-cao.jpg",
+      "sha256": "fcaf79fe2938e2b84900672acaed24cda3fe3caa771f5f2351bb1c3cd31e5fe1",
+      "bytes": 133262,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cao_Cao_scth.jpg"
+    },
+    {
+      "id": "catherine-the-great",
+      "path": "public/portraits/catherine-the-great.jpg",
+      "sha256": "919ed658c6560011f660703c02524dd7c562227ef72ba9a5ba0fce80a2f79a27",
+      "bytes": 77853,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catherine_II_after_Roslin,_Rokotov_(1780s,_Kunsthistorisches_Museum).jpg"
+    },
+    {
+      "id": "charles-darwin",
+      "path": "public/portraits/charles-darwin.jpg",
+      "sha256": "0276c364d3926f615438ac4b676f17a611bafaff049c84e24da2f050f973d3c3",
+      "bytes": 87030,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg"
+    },
+    {
+      "id": "cleopatra",
+      "path": "public/portraits/cleopatra.jpg",
+      "sha256": "2e3784e2e77d196f056f0c1ce0a4bbc8692de228dd785192a74a953e0572dec0",
+      "bytes": 60984,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg"
+    },
+    {
+      "id": "coco-chanel",
+      "path": "public/portraits/coco-chanel.jpg",
+      "sha256": "e96025801dd6df17260096f0c8bc48f166aa3ba94f9fbb4ee527a780973595b6",
+      "bytes": 209256,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coco_Chanel_in_Los_Angeles,_1931_(cropped).jpg"
+    },
+    {
+      "id": "confucius",
+      "path": "public/portraits/confucius.jpg",
+      "sha256": "0ed38023e75202b9de0ae05261cc285381b97a9a1f4abcf14426f02111921791",
+      "bytes": 40438,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China_(cropped).jpg"
+    },
+    {
+      "id": "da-vinci",
+      "path": "public/portraits/da-vinci.png",
+      "sha256": "acd6ca854f4cfb1913b7df3ddbd761b2b6716f4e94e73cb32b717c1abfa4b562",
+      "bytes": 797580,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_(colour_correction).png"
+    },
+    {
+      "id": "dante",
+      "path": "public/portraits/dante.jpg",
+      "sha256": "61ca1da458d3ad230043d52933b72ac3c0ee140acbe867e22f74de0e95761805",
+      "bytes": 111708,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bargello_-_Kapelle_Fresko_2a.jpg"
+    },
+    {
+      "id": "du-fu",
+      "path": "public/portraits/du-fu.jpg",
+      "sha256": "b2b0fbd891df708bf4b23ea4170afc25fc95208161680c9da6e3008a02669a74",
+      "bytes": 78127,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dufu.jpg"
+    },
+    {
+      "id": "elizabeth-i",
+      "path": "public/portraits/elizabeth-i.jpg",
+      "sha256": "41ab16c399228e5b964d44be7844f566f39bc0a3244b20dd7a70bc5637d47c92",
+      "bytes": 163771,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Darnley_stage_3.jpg"
+    },
+    {
+      "id": "fan-li",
+      "path": "public/portraits/fan-li.jpg",
+      "sha256": "75da392a48799c35db91bf8d511a7ec275ab300bba279db9ec26517cb25a85f8",
+      "bytes": 67541,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fanli.jpg"
+    },
+    {
+      "id": "fan-zhongyan",
+      "path": "public/portraits/fan-zhongyan.jpg",
+      "sha256": "1f9d9c5d8c7f83a5b96b82e17c36c045ce4ee6f47e6f3425025532cc174454bb",
+      "bytes": 90186,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fan_Zhongyan_scth.jpg"
+    },
+    {
+      "id": "florence-nightingale",
+      "path": "public/portraits/florence-nightingale.jpg",
+      "sha256": "b87dd831d1dcbb857093aebb7d7d95ea5a1a149696b718c09e9e130a149baeca",
+      "bytes": 95043,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg"
+    },
+    {
+      "id": "frida-kahlo",
+      "path": "public/portraits/frida-kahlo.jpg",
+      "sha256": "bf2684788187ade34d0c37132ed71454188470bdb90f49a8808940246bec52dc",
+      "bytes": 116568,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg"
+    },
+    {
+      "id": "galileo",
+      "path": "public/portraits/galileo.jpg",
+      "sha256": "3a90caa85a243caf8ca114f04fa2033752801b12d4978b779885609b77f558aa",
+      "bytes": 71804,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff"
+    },
+    {
+      "id": "gandhi",
+      "path": "public/portraits/gandhi.jpg",
+      "sha256": "87d9935dc8c78589583efacf38db4e00d1d7c4ce5cbcf5976251454cfd2f360c",
+      "bytes": 75875,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg"
+    },
+    {
+      "id": "george-washington",
+      "path": "public/portraits/george-washington.jpg",
+      "sha256": "c749568452e16846a343c8644b36791d17128186014d2fa2c6162e1d5f96f000",
+      "bytes": 43627,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"
+    },
+    {
+      "id": "grace-hopper",
+      "path": "public/portraits/grace-hopper.jpg",
+      "sha256": "3d54499187459c57086d7d257828cf1a55ba4c77014214be1ef1f2d75545ab06",
+      "bytes": 69034,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg"
+    },
+    {
+      "id": "guan-zhong",
+      "path": "public/portraits/guan-zhong.png",
+      "sha256": "124063e7260d5a72537f743d540c7a3dd1988157b3e710850bc764f0db8473a7",
+      "bytes": 435197,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guan_Zhong.png"
+    },
+    {
+      "id": "han-feizi",
+      "path": "public/portraits/han-feizi.png",
+      "sha256": "ffe22368f3c4c8f2958b507c3e768e20359b186e0495ea06ba84ee7c672cdaab",
+      "bytes": 441548,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_Of_Han_Fei.png"
+    },
+    {
+      "id": "hannah-arendt",
+      "path": "public/portraits/hannah-arendt.jpg",
+      "sha256": "f14d6cdc4fab272d2632836efbdc0ba91fe44d210ef93187cab4ff997424fac0",
+      "bytes": 113956,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hannah_Arendt_auf_dem_1._Kulturkritikerkongress,_Barbara_Niggl_Radloff,_FM-2019-1-5-9-16_(cropped).jpg"
+    },
+    {
+      "id": "hatshepsut",
+      "path": "public/portraits/hatshepsut.jpg",
+      "sha256": "ed5df9175dcac8a8a1632430d19820085241e2256f730b3f39871373c524be5a",
+      "bytes": 61907,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated_Statue_of_Hatshepsut_MET_Hatshepsut2012_(cropped).jpg"
+    },
+    {
+      "id": "hu-xueyan",
+      "path": "public/portraits/hu-xueyan.jpg",
+      "sha256": "47c358fd2d4cc53253a27c09dee87f5cf3912c2cc9e0ed5fdca9a9b168c86824",
+      "bytes": 70475,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%83%A1%E9%9B%AA%E5%B2%A9%E5%83%8F.jpg"
+    },
+    {
+      "id": "huang-daopo",
+      "path": "public/portraits/huang-daopo.jpg",
+      "sha256": "c2176d7ff7f27663f7d7d614c6562fed6618279cb84a3de48b9aba6a2b304553",
+      "bytes": 65947,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huang_Daopo_machine.jpg"
+    },
+    {
+      "id": "huineng",
+      "path": "public/portraits/huineng.jpg",
+      "sha256": "21ff9505c75f24720615c661633e7e3e185cf13e5ed9f52a2009081cf24bd536",
+      "bytes": 43281,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huineng.jpg"
+    },
+    {
+      "id": "hypatia",
+      "path": "public/portraits/hypatia.jpg",
+      "sha256": "6fcd6689532a58c264292ba50d06c4da6a056a419842a9f4e9c4e40c50f6419d",
+      "bytes": 13085,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HypatiaGaspardMirrorCopy.jpg"
+    },
+    {
+      "id": "ibn-khaldun",
+      "path": "public/portraits/ibn-khaldun.jpg",
+      "sha256": "74ac71d6e5c87a937a973bc0c46894812509ab2a948602a107b13a6c66a0139d",
+      "bytes": 134580,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bust_of_Ibn_Khaldun_(Casbah_of_Bejaia,_Algeria).jpg"
+    },
+    {
+      "id": "ibn-sina",
+      "path": "public/portraits/ibn-sina.png",
+      "sha256": "fc1f2d497c52360cb2935469a962c36ee6838b2f3de77c53ca32319fcef7d4b1",
+      "bytes": 716290,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avicenne..png"
+    },
+    {
+      "id": "immanuel-kant",
+      "path": "public/portraits/immanuel-kant.jpg",
+      "sha256": "63cab829feb8ab870c978a4fbcecbe52720e5e11c6136d3b0155f98897d7de56",
+      "bytes": 72444,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg"
+    },
+    {
+      "id": "isaac-newton",
+      "path": "public/portraits/isaac-newton.jpg",
+      "sha256": "62ee93256d2e708b21ef1de8b9299a8a2f712de59a524731ad4679c50fb6ca3c",
+      "bytes": 66339,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg"
+    },
+    {
+      "id": "jane-austen",
+      "path": "public/portraits/jane-austen.jpg",
+      "sha256": "12483a3095e2a6aa4e870dedc4206676b40d201a0e220fcc84c38188bda27974",
+      "bytes": 85734,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg"
+    },
+    {
+      "id": "joan-of-arc",
+      "path": "public/portraits/joan-of-arc.jpg",
+      "sha256": "75acbf98e14a1fe6bb66f511fd8042d6f41f5a87fb69ff9a78cf4751128eb2f2",
+      "bytes": 184900,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joan_of_Arc_miniature_graded.jpg"
+    },
+    {
+      "id": "johannes-gutenberg",
+      "path": "public/portraits/johannes-gutenberg.jpg",
+      "sha256": "0a301ff9804405e2b9839587076de033aa36ed1a1937e82eb054051785931887",
+      "bytes": 77727,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mainz_Gutenbergdenkmal_2016_(cropped).jpg"
+    },
+    {
+      "id": "john-d-rockefeller",
+      "path": "public/portraits/john-d-rockefeller.jpg",
+      "sha256": "c5f39a2ed0d8e9b8f6074ce5b070a8f9e07b4e6510f8ca42cde009f2d08f452a",
+      "bytes": 79448,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_J._D._Rockefeller.jpg"
+    },
+    {
+      "id": "julius-caesar",
+      "path": "public/portraits/julius-caesar.jpg",
+      "sha256": "9aec69cfa09c3979e6b0de63fa175ebc3f5a2116362eec24f916f9ac0885d7d5",
+      "bytes": 57189,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg"
+    },
+    {
+      "id": "laozi",
+      "path": "public/portraits/laozi.jpg",
+      "sha256": "ed4e19d118030ac93031e31c5a81aaebfff299113676c00f49b6118a401aba51",
+      "bytes": 36563,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_Tzu_-_Project_Gutenberg_eText_15250.jpg"
+    },
+    {
+      "id": "li-bai",
+      "path": "public/portraits/li-bai.jpg",
+      "sha256": "c1785f30048482a44f174db8ea3e3d86dc4bfcf57a9ec20f22102185c3ce6583",
+      "bytes": 97443,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LiBai.jpg"
+    },
+    {
+      "id": "li-qingzhao",
+      "path": "public/portraits/li-qingzhao.jpg",
+      "sha256": "1a6d8aa6afcdda6803d522b5d3b3930d35db31e0a6ff9dd713e06bb7e6d3632a",
+      "bytes": 56302,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Song_dynasty_poet_Li_Qingzhao.jpg"
+    },
+    {
+      "id": "li-shizhen",
+      "path": "public/portraits/li-shizhen.jpg",
+      "sha256": "a290652c1adff9188da1d2f1878624f6d84932e0e0a2ccbe769e9f8a6d6a6028",
+      "bytes": 16443,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Li_Shizhen_portrait.jpg"
+    },
+    {
+      "id": "lin-huiyin",
+      "path": "public/portraits/lin-huiyin.jpg",
+      "sha256": "9eac22769ae7ce743b22d0bf6dcc70a65746875f5d5a312292c0bf62e1a4a561",
+      "bytes": 46814,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lin_Huiyin_portrait.jpg"
+    },
+    {
+      "id": "lin-qiaozhi",
+      "path": "public/portraits/lin-qiaozhi.jpg",
+      "sha256": "117483a1e9ed3f183cd0f943d151dcc8d738e3625acd51d8362d2947a40a225b",
+      "bytes": 118828,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lin_Qiaozhi_in_1934.jpg"
+    },
+    {
+      "id": "lu-xun",
+      "path": "public/portraits/lu-xun.jpg",
+      "sha256": "07507262c7dd58e18a01702cdc8628c31f64557b9077775d3c5b7370382b7d50",
+      "bytes": 82362,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LuXun1930.jpg"
+    },
+    {
+      "id": "machiavelli",
+      "path": "public/portraits/machiavelli.jpg",
+      "sha256": "b7da4c0728075f1ae75085e5f13b9a80df16cb09b0a8607837e75401a9a81caf",
+      "bytes": 57250,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg"
+    },
+    {
+      "id": "magellan",
+      "path": "public/portraits/magellan.jpg",
+      "sha256": "78b457ba952a7cd51b4c2fa9c3bcb0bbb9e81e3c2e8986d2c5b7f9e46df7a303",
+      "bytes": 50178,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg"
+    },
+    {
+      "id": "mansa-musa",
+      "path": "public/portraits/mansa-musa.jpg",
+      "sha256": "cf486ba4d41e6e5c5fb2078f0ee7ce9b946ca9205809617a5a7c95cb1e60aaeb",
+      "bytes": 122517,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg"
+    },
+    {
+      "id": "marco-polo",
+      "path": "public/portraits/marco-polo.png",
+      "sha256": "a21a10e3ba1c366a0cfcf06d0685f30e2336937b49c94d61707598d3151d0c4c",
+      "bytes": 410646,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frontispice_%C3%A9dition_de_Nuremberg_1477_(cropped).png"
+    },
+    {
+      "id": "marcus-aurelius",
+      "path": "public/portraits/marcus-aurelius.jpg",
+      "sha256": "dbd0232cf4562a5cc604b8a97331a0dd27b49c9b7a991f851897f727f479bc4f",
+      "bytes": 55037,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MSR-ra-61-b-1-DM.jpg"
+    },
+    {
+      "id": "marie-curie",
+      "path": "public/portraits/marie-curie.jpg",
+      "sha256": "bce49fe39bbf5bfa994a64b3f87d6db2da8288c149d47f98bb69df5b663e2143",
+      "bytes": 56176,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg"
+    },
+    {
+      "id": "mary-shelley",
+      "path": "public/portraits/mary-shelley.jpg",
+      "sha256": "12469484617a68024802d85eaf80d1c9f7a63ebe8e17c27306bd97949c9d1e32",
+      "bytes": 48805,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif"
+    },
+    {
+      "id": "mencius",
+      "path": "public/portraits/mencius.jpg",
+      "sha256": "823abe0b381f1854031f2ce41849b6b67945aa0048de368af793323ee486829f",
+      "bytes": 83807,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Meng_Ke_(%E5%AD%9F%E8%BB%BB).jpg"
+    },
+    {
+      "id": "mozart",
+      "path": "public/portraits/mozart.jpg",
+      "sha256": "045e1733e0035096ac1c8180efc99b6a8f74a2bb08bd36aedda8c397b0db0621",
+      "bytes": 111987,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg"
+    },
+    {
+      "id": "mozi",
+      "path": "public/portraits/mozi.jpg",
+      "sha256": "b2d8cbb1546bd194004f62f5d16e5dd71efe583d157fc2ae85ed70e7f0521d21",
+      "bytes": 26917,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A2%A8%E5%AD%90%E9%96%92%E8%A9%81(%E4%BA%8C).djvu"
+    },
+    {
+      "id": "murasaki-shikibu",
+      "path": "public/portraits/murasaki-shikibu.png",
+      "sha256": "f730acb23241796a8b2a6fcc6d5fed79ce0cfa6685ce61fa49379d1fedfac7fa",
+      "bytes": 309495,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murasaki-Shikibu-composing-Genji-Monogatari.png"
+    },
+    {
+      "id": "nelson-mandela",
+      "path": "public/portraits/nelson-mandela.jpg",
+      "sha256": "d0e8af7ca6deafc48314fa5d868bf20612866345bf573da2de4c3bf6b9f3bfd3",
+      "bytes": 74362,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg"
+    },
+    {
+      "id": "nietzsche",
+      "path": "public/portraits/nietzsche.jpg",
+      "sha256": "514aeb0e533a72d7cf16b4ef4bd0c3280bf013847c2626bba902580d481e5188",
+      "bytes": 96440,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg"
+    },
+    {
+      "id": "nikola-tesla",
+      "path": "public/portraits/nikola-tesla.jpg",
+      "sha256": "89f19698a2363f5f48c37781291fa4223d287ed8775b36acc19b6061de3a21d4",
+      "bytes": 90197,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+    },
+    {
+      "id": "otto-von-bismarck",
+      "path": "public/portraits/otto-von-bismarck.jpg",
+      "sha256": "761fdcced603a048685a28a4a6bf4742b5e98d64393726ae9646ccec212b31c8",
+      "bytes": 82373,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otto_von_Bismarck_1885_(cropped).jpg"
+    },
+    {
+      "id": "plato",
+      "path": "public/portraits/plato.png",
+      "sha256": "a27c342e9e8b5c0c5faf768941dedcb50c299b8cc2b8e6e84fdb0875aafc4d19",
+      "bytes": 458829,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png"
+    },
+    {
+      "id": "qin-shihuang",
+      "path": "public/portraits/qin-shihuang.jpg",
+      "sha256": "e7b94cf57d3a7a7a6d046a317c515095378a74429819d496b36042dff1db0788",
+      "bytes": 96782,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:QinShiHuang19century.jpg"
+    },
+    {
+      "id": "qiu-jin",
+      "path": "public/portraits/qiu-jin.jpg",
+      "sha256": "90c677e3e637851292298c4876b882fe800c17dc0640aa70af658a05775c1a2d",
+      "bytes": 92955,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qiu_Jin2.jpg"
+    },
+    {
+      "id": "rosalind-franklin",
+      "path": "public/portraits/rosalind-franklin.jpg",
+      "sha256": "8e5eda792a930e8445879def234de81276f35740779619c49e98a6c45fc93fbf",
+      "bytes": 149219,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosalind_Franklin_(retouched).jpg"
+    },
+    {
+      "id": "sappho",
+      "path": "public/portraits/sappho.jpg",
+      "sha256": "d3ef8736b5152ca84da22d1cc98773efbd0efcf93d2f6357b14fe875103da578",
+      "bytes": 42201,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg"
+    },
+    {
+      "id": "sei-shonagon",
+      "path": "public/portraits/sei-shonagon.jpg",
+      "sha256": "1997905940816f3f3ef3ef23be11976632921149e5b7dc3e2e71dea1c445ecc6",
+      "bytes": 68186,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyakuninisshu_062.jpg"
+    },
+    {
+      "id": "shakespeare",
+      "path": "public/portraits/shakespeare.jpg",
+      "sha256": "0fff9a83be3f8d4654646808fc05f307717cfd5b5b4ae5dc560d27b634edcfe1",
+      "bytes": 67961,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg"
+    },
+    {
+      "id": "shang-yang",
+      "path": "public/portraits/shang-yang.jpg",
+      "sha256": "57c593c63d53a768b1de025c2d2e82272ca5aed066d4ad4211d4225e55f61b06",
+      "bytes": 149716,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Shang_Yang.jpg"
+    },
+    {
+      "id": "shangguan-waner",
+      "path": "public/portraits/shangguan-waner.png",
+      "sha256": "1a5ea83dc01a1cdb68ff070b78f7839bf5faf1f054678c716a8a9b7cdcd7c8cd",
+      "bytes": 200715,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E4%BA%BA%E7%99%BE%E6%85%8B%E7%95%AB%E8%AD%9C%E4%B9%8B%E4%B8%8A%E5%AE%98%E6%98%AD%E5%AE%B9%EF%BC%88Consort_Shangguan%EF%BC%89.png"
+    },
+    {
+      "id": "shen-kuo",
+      "path": "public/portraits/shen-kuo.jpg",
+      "sha256": "068b6667fc601f15eabd8f70ebc3c538b15c97cce582f2e3689e07fb3f9f8f97",
+      "bytes": 56185,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Ancient_Observatory_20090715-19_(cropped).jpg"
+    },
+    {
+      "id": "sima-qian",
+      "path": "public/portraits/sima-qian.jpg",
+      "sha256": "6788a40415033af7d83ed6d79cfd89d927a201add07c358cd519d36f8d3af676",
+      "bytes": 26040,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Si_maqian.jpg"
+    },
+    {
+      "id": "sima-yi",
+      "path": "public/portraits/sima-yi.png",
+      "sha256": "9b12cd933cd0b223e8f7cb52b1cebc0d38b78f7552dd063e53c5a76bf325b965",
+      "bytes": 713260,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sancaituhuisimayi1.png"
+    },
+    {
+      "id": "socrates",
+      "path": "public/portraits/socrates.jpg",
+      "sha256": "6c9b7fcc5da2451a37a5b8e17f888a36ff4c321871c914d2836b96c7620e8049",
+      "bytes": 81083,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg"
+    },
+    {
+      "id": "song-yingxing",
+      "path": "public/portraits/song-yingxing.jpg",
+      "sha256": "a850793271f4a74174368e83ae1b61f4aca47580f78b6d392badc4e5a80b8533",
+      "bytes": 82058,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_Fining_and_Blast_Furnace.jpg"
+    },
+    {
+      "id": "su-shi",
+      "path": "public/portraits/su-shi.jpg",
+      "sha256": "600b79712ff8071f8a9f85022e4c9eaaa5235fd81cc4726899b310cea2cad06f",
+      "bytes": 89300,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Su_shi.jpg"
+    },
+    {
+      "id": "sun-simiao",
+      "path": "public/portraits/sun-simiao.jpg",
+      "sha256": "e5515d50dcda90f549795bf0e0827ca41bf78a1d4048e3686b37d48623f9a155",
+      "bytes": 161031,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_woodcut,_Famous_medical_figures;_Sun_Simiao_Wellcome_L0039324.jpg"
+    },
+    {
+      "id": "sun-zi",
+      "path": "public/portraits/sun-zi.jpg",
+      "sha256": "d8cbfb84d5815654ec6bfdc2958ca43ecc801762c04408741440df0036f4f44e",
+      "bytes": 26685,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%90%B4%E5%8F%B8%E9%A9%AC%E5%AD%99%E6%AD%A6.jpg"
+    },
+    {
+      "id": "tang-taizong",
+      "path": "public/portraits/tang-taizong.png",
+      "sha256": "a6c30b413ba82457cc9fae9a42d7ac9729060aac04c1a24757b94e484d5e2a30",
+      "bytes": 601702,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Receiving_the_Tibetan_Envoy_crop.png"
+    },
+    {
+      "id": "tao-yuanming",
+      "path": "public/portraits/tao-yuanming.jpg",
+      "sha256": "6ac809db67413143065c072f7907b7103abcc9c9b7576ec9820bf66bb8173a2b",
+      "bytes": 77538,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%27en_Hung-shou_002.jpg"
+    },
+    {
+      "id": "thomas-edison",
+      "path": "public/portraits/thomas-edison.jpg",
+      "sha256": "2f5ba648478ae3d2826d63ee83c6055070809760f82c18dd49ae440d1b25f13f",
+      "bytes": 46999,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg"
+    },
+    {
+      "id": "van-gogh",
+      "path": "public/portraits/van-gogh.jpg",
+      "sha256": "5a1c871225e31c5ab1f3ef353e96541909a89480e932c51c0955a6f88ccb37c0",
+      "bytes": 141085,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg"
+    },
+    {
+      "id": "virginia-woolf",
+      "path": "public/portraits/virginia-woolf.jpg",
+      "sha256": "edb0b5082732255c683cc47708e409deac9397914828f23ef92ef75700337721",
+      "bytes": 50568,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Charles_Beresford_-_Virginia_Woolf_in_1902_-_Restoration.jpg"
+    },
+    {
+      "id": "voltaire",
+      "path": "public/portraits/voltaire.jpg",
+      "sha256": "085bc6e28bec2c7debe77ae8627d3e1f795f7b6bbc53dba49ba817148bf97a90",
+      "bytes": 91405,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_(cropped).jpg"
+    },
+    {
+      "id": "walt-disney",
+      "path": "public/portraits/walt-disney.jpg",
+      "sha256": "2aea7a437b51b2f952139e31cb178c706a11aec898706a686d32f4fb194fa8e8",
+      "bytes": 115044,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walt_Disney_1946_(cropped2).JPG"
+    },
+    {
+      "id": "wang-anshi",
+      "path": "public/portraits/wang-anshi.jpg",
+      "sha256": "97b0e0df117408c00320f654f9ba0fd7ac66263d364710f203bf09f8a9e73908",
+      "bytes": 85222,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wang_Anshi.jpg"
+    },
+    {
+      "id": "wang-xizhi",
+      "path": "public/portraits/wang-xizhi.png",
+      "sha256": "fdfc6fafaf16f9dda18d50337a68b72b2992448b9eaaa7dae399c3fd87dcf3f1",
+      "bytes": 560194,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%80%8A%E4%B8%89%E6%89%8D%E5%9B%BE%E4%BC%9A%E3%80%8B%E7%8E%8B%E7%BE%B2%E4%B9%8B.png"
+    },
+    {
+      "id": "wang-yangming",
+      "path": "public/portraits/wang-yangming.jpg",
+      "sha256": "ad94b73b0f79164054df8d147c33766db4e61e703bd78a9de9b60845007315a4",
+      "bytes": 87384,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E5%AE%88%E4%BB%81.jpg"
+    },
+    {
+      "id": "wang-zhenyi",
+      "path": "public/portraits/wang-zhenyi.jpg",
+      "sha256": "f780e488e969a6d01e4b4e670d1460b11256ed618efab6d90e8c09689c0eaeec",
+      "bytes": 27003,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%96%87%E4%BA%BA%E5%82%B3(%E5%8D%81%E4%B9%9D).djvu"
+    },
+    {
+      "id": "wen-cheng",
+      "path": "public/portraits/wen-cheng.jpg",
+      "sha256": "94f5c98a03fe2de2bc337aa4f7e3305b46f61b959815abb84d596a7ac4a45536",
+      "bytes": 56130,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Princess_Wencheng.jpg"
+    },
+    {
+      "id": "winston-churchill",
+      "path": "public/portraits/winston-churchill.jpg",
+      "sha256": "521853de11c7908a5a570c844ef30de4a79174ab9c9bf310b00fb922e204f1bb",
+      "bytes": 35090,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg"
+    },
+    {
+      "id": "wu-jianxiong",
+      "path": "public/portraits/wu-jianxiong.jpg",
+      "sha256": "2a7771f5626d73e25db8414de0ce7b5cdc25beb70919820071cf6479d0f29cf6",
+      "bytes": 60175,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Informal_portrait_of_Chien-shiung_Wu_(cropped).jpg"
+    },
+    {
+      "id": "wu-zetian",
+      "path": "public/portraits/wu-zetian.png",
+      "sha256": "a66299fd8e4403b051ab7dd4940cebe76c79ee0ac7c055795b2bccac1cd0a267",
+      "bytes": 963017,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_(%E5%B1%80%E9%83%A8)_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png"
+    },
+    {
+      "id": "xiao-he",
+      "path": "public/portraits/xiao-he.png",
+      "sha256": "d09f5cb88aab5f4329fd28d1e527dad7504e36e344cfe6694228b3e196f11e47",
+      "bytes": 344471,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiao_he2.png"
+    },
+    {
+      "id": "xiao-zhuang",
+      "path": "public/portraits/xiao-zhuang.jpg",
+      "sha256": "ea62cd313bf8c8e029aadf6dcc242b61f06891d3b0eb8489f71b06bd349b60e6",
+      "bytes": 42638,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%80%8A%E5%AD%9D%E5%BA%84%E6%96%87%E7%9A%87%E5%90%8E%E5%B8%B8%E6%9C%8D%E5%83%8F%E3%80%8B%E5%B1%80%E9%83%A8.jpg"
+    },
+    {
+      "id": "xie-daoyun",
+      "path": "public/portraits/xie-daoyun.jpg",
+      "sha256": "8272bdb2d5985ed77ee30444ab5d53ea828517dae00c666cd8f9809436f64168",
+      "bytes": 53093,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xie_Daoyun.jpg"
+    },
+    {
+      "id": "xin-qiji",
+      "path": "public/portraits/xin-qiji.jpg",
+      "sha256": "58c1247edb411d078e0a75247f193e7f52f091613b628f21a48fbba145869c4d",
+      "bytes": 77886,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_statue_of_Xin_Qiji.JPG"
+    },
+    {
+      "id": "xu-xiake",
+      "path": "public/portraits/xu-xiake.jpg",
+      "sha256": "ee5a8bc9e28335f2d5ad9be2feabccf1c64d9e130595c0d2ed48ed99dd21e4ea",
+      "bytes": 140352,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CADAL09010129_%E5%BE%90%E9%9C%9E%E5%AE%A2%E6%B8%B8%E8%A8%98%C2%B7%EF%BC%88%E4%B8%80%EF%BC%89.djvu"
+    },
+    {
+      "id": "xuanzang",
+      "path": "public/portraits/xuanzang.jpg",
+      "sha256": "a8b3481193f527589eeab7f601391287893d7e5e257f3285644d87d644cab766",
+      "bytes": 200662,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xuanzang_w.jpg"
+    },
+    {
+      "id": "zeng-guofan",
+      "path": "public/portraits/zeng-guofan.jpg",
+      "sha256": "976b0fadec4894664a1c1d9b95d67c2d32e821c2e9562a73cc929be32ebb6fe9",
+      "bytes": 79610,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tseng_Kwo-Fan.tif"
+    },
+    {
+      "id": "zhang-ailing",
+      "path": "public/portraits/zhang-ailing.jpg",
+      "sha256": "cb0ad5b973dc989b3382a014854e6adf55216de0f378cdc48353dddb61a71b75",
+      "bytes": 100478,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1944%E5%B9%B4%E7%9A%84%E5%BC%A0%E7%88%B1%E7%8E%B2.jpg"
+    },
+    {
+      "id": "zhang-jian",
+      "path": "public/portraits/zhang-jian.jpg",
+      "sha256": "05864e77e6588bfef0781656dd4121fec76f971cb5e94d8ed24be55d5d14c491",
+      "bytes": 51530,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhang_Jian.jpg"
+    },
+    {
+      "id": "zhang-juzheng",
+      "path": "public/portraits/zhang-juzheng.jpg",
+      "sha256": "58954ae8bc948c2be28cdfca229b5e8bf6d71b97744e7abdd13ae733cba13a5a",
+      "bytes": 182794,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E5%B1%85%E6%AD%A3-%E6%B8%85%E6%99%B0%E7%89%88.jpeg"
+    },
+    {
+      "id": "zhang-qian",
+      "path": "public/portraits/zhang-qian.jpg",
+      "sha256": "ff8146918fd1cf32e705f85d686f8886d25bbb2c2396b6c151b45f2524185b63",
+      "bytes": 77717,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ZhangQianTravels.jpg"
+    },
+    {
+      "id": "zheng-he",
+      "path": "public/portraits/zheng-he.jpg",
+      "sha256": "1c7c7c079b07742aa141a5347b177806e0b5fa5e817797ceaca698a37cffeffe",
+      "bytes": 132871,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Zheng_He,_published_about_1600.jpg"
+    },
+    {
+      "id": "zheng-yi-sao",
+      "path": "public/portraits/zheng-yi-sao.jpg",
+      "sha256": "e24a3a84c2db78b78d78cc875ce66c9b22fea821ef442a018609310479921f3a",
+      "bytes": 68086,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%84%AD%E4%B8%80%E5%AB%82.jpg"
+    },
+    {
+      "id": "zhuangzi",
+      "path": "public/portraits/zhuangzi.jpg",
+      "sha256": "7ed72dc597eabd539247255cfcc5e20c2942416cb4e1533fd7d7c608fa56547a",
+      "bytes": 89501,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E9%96%80%E5%8D%81%E5%AD%90%E5%9C%96_%E8%8E%8A%E5%AD%90.jpg"
+    },
+    {
+      "id": "zhuge-liang",
+      "path": "public/portraits/zhuge-liang.jpg",
+      "sha256": "9ac4029678bc7b322d090aab1b1dbe89f838ad0c3ed3725131eae4236e22efb1",
+      "bytes": 122184,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%98%8E%E4%BA%BA%E7%BB%98_%E3%80%8A%E8%AF%B8%E8%91%9B%E4%BA%AE%E5%83%8F%E3%80%8B%EF%BC%88%E5%8D%97%E8%96%B0%E6%AE%BF%E6%9C%AC%EF%BC%89.jpg"
+    },
+    {
+      "id": "zu-chongzhi",
+      "path": "public/portraits/zu-chongzhi.jpg",
+      "sha256": "2688a9651c9e86be69c11ce720ae823b1e074a1bd21f68c8014990c02c516a37",
+      "bytes": 86174,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A5%96%E5%86%B2%E4%B9%8B%E9%93%9C%E5%83%8F.jpg"
+    }
+  ]
+}

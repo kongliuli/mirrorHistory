@@ -65,5 +65,8 @@
     "sima-yi"
   ],
   "evidenceSource": "马基雅维利《君主论》《李维史论》、佛罗伦萨共和国档案与政治思想史研究",
-  "alternativeArchetype": "冷眼权术"
+  "alternativeArchetype": "冷眼权术",
+  "portraitUrl": "/portraits/machiavelli.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

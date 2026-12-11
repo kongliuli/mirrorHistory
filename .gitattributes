@@ -1,0 +1,4 @@
+data-src/portraits/*.json text eol=lf
+public/portraits/*.json text eol=lf
+data-src/figures/*.json text eol=lf
+public/data/figures/**/*.json text eol=lf

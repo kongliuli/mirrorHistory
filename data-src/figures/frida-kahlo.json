@@ -63,5 +63,8 @@
     "li-bai"
   ],
   "gender": "F",
-  "eraGroup": "modern-pol-art-phil"
+  "eraGroup": "modern-pol-art-phil",
+  "portraitUrl": "/portraits/frida-kahlo.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

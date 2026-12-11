@@ -65,5 +65,8 @@
     "fan-zhongyan"
   ],
   "evidenceSource": "华盛顿《告别演说》、大陆会议文献、总统文件与美国建国史研究",
-  "alternativeArchetype": "克制立宪"
+  "alternativeArchetype": "克制立宪",
+  "portraitUrl": "/portraits/george-washington.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

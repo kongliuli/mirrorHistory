@@ -65,5 +65,8 @@
     "galileo"
   ],
   "evidenceSource": "《宋史·王安石传》",
-  "alternativeArchetype": "拗相变法"
+  "alternativeArchetype": "拗相变法",
+  "portraitUrl": "/portraits/wang-anshi.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

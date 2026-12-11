@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { DIMENSIONS } from '../data/dimensions';
 import { assetUrl } from '../utils/assetUrl';
+import { getPortraitCredit, type PortraitCreditRecord } from '../data/portraitCredits';
+import { PortraitCredit } from './PortraitCredit';
 import type { FigureComparisonReport, PersonalityVector } from '../types';
 
 interface PosterModalProps {
@@ -60,9 +62,9 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
     setDownload('');
     setError(false);
     const image = new Image();
-    image.crossOrigin = 'anonymous';
+    let credit: PortraitCreditRecord | null = null;
     const draw = (portrait: HTMLImageElement | null) => {
-      if (!active) return;
+      if (!active || !credit) return;
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext('2d');
       if (!canvas || !ctx) {
@@ -98,7 +100,9 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
       ctx.font = `600 48px ${font}`;
       drawLines(ctx, report.figure.name, 56, 220, 788, 56, 2);
       if (portrait) {
-        const ratio = Math.max(264 / portrait.naturalWidth, 352 / portrait.naturalHeight);
+        const ratio = Math.min(264 / portrait.naturalWidth, 352 / portrait.naturalHeight);
+        ctx.fillStyle = '#EFE9DD';
+        ctx.fillRect(56, 300, 264, 352);
         ctx.save();
         ctx.beginPath();
         ctx.rect(56, 300, 264, 352);
@@ -106,7 +110,7 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
         ctx.drawImage(
           portrait,
           56 + (264 - portrait.naturalWidth * ratio) / 2,
-          300,
+          300 + (352 - portrait.naturalHeight * ratio) / 2,
           portrait.naturalWidth * ratio,
           portrait.naturalHeight * ratio
         );
@@ -132,6 +136,9 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
       ctx.fillStyle = muted;
       ctx.font = `18px ${font}`;
       drawLines(ctx, `${report.figure.lifespan} · ${report.figure.era}`, 386, 619, 448, 28, 2);
+      ctx.font = `16px ${font}`;
+      const imageLabel = credit.kind === 'document' ? '相关史料（非本人画像）' : credit.kind === 'memorial' ? '纪念雕像（非本人肖像）' : credit.kind === 'posthumous' ? '后世画像（非生前写实）' : credit.kindLabel;
+      ctx.fillText(imageLabel, 56, 680);
       ctx.fillStyle = ink;
       ctx.font = `600 24px ${font}`;
       ctx.fillText('六维倾向', 56, 718);
@@ -166,10 +173,11 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
       ctx.lineTo(844, 1068);
       ctx.stroke();
       ctx.fillStyle = muted;
-      ctx.font = `16px ${font}`;
-      ctx.fillText('结果用于自我探索与历史阅读，不是性格定论。', 56, 1110);
-      ctx.font = `15px ${font}`;
-      ctx.fillText('kongliuli.github.io/mirrorHistory', 56, 1143);
+      ctx.font = `13px ${font}`;
+      drawLines(ctx, `图像：${credit.artist} · ${credit.license}`, 56, 1094, 788, 18, 2);
+      ctx.fillText(`原图：commons.wikimedia.org/?curid=${credit.commonsPageId}`, 56, 1135);
+      ctx.fillText(credit.licenseUrl, 56, 1155);
+      ctx.fillText(`${credit.license.includes('BY-SA') ? `海报依 ${credit.license} 共享 · ` : ''}等比展示与报告排版 · kongliuli.github.io/mirrorHistory`, 56, 1180);
       try {
         setDownload(canvas.toDataURL('image/png'));
       } catch {
@@ -177,9 +185,13 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
       }
     };
     image.onload = () => draw(image);
-    image.onerror = () => draw(null);
-    if (report.figure.portraitUrl) image.src = assetUrl(report.figure.portraitUrl);
-    else draw(null);
+    image.onerror = () => { if (active) setError(true); };
+    void getPortraitCredit(report.figure.id).then((value) => {
+      if (!active) return;
+      credit = value;
+      if (report.figure.portraitUrl) image.src = assetUrl(report.figure.portraitUrl);
+      else setError(true);
+    }).catch(() => { if (active) setError(true); });
     return () => {
       active = false;
       image.onload = null;
@@ -238,7 +250,8 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
         height={1200}
         aria-label={`${report.figure.name}，相似度 ${report.matchPercent}% 的结果海报`}
       />
-      {error && <p role="alert">海报暂时无法生成，请关闭后重试。</p>}
+      <PortraitCredit figureId={report.figure.id} />
+      {error && <p role="alert">请联网确认图片与出处已加载，再关闭窗口重试生成海报。</p>}
       <div className="poster-dialog-actions">
         <button type="button" className="ui-button ui-button-quiet" onClick={onClose}>
           返回结果
@@ -252,9 +265,9 @@ export const PosterModal: React.FC<PosterModalProps> = ({ report, userVector, on
             <Download size={17} />
             下载海报
           </a>
-        ) : (
+        ) : !error ? (
           <span role="status">正在生成…</span>
-        )}
+        ) : null}
       </div>
     </dialog>
   );

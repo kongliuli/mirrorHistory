@@ -65,5 +65,8 @@
     "zu-chongzhi"
   ],
   "evidenceSource": "牛顿《原理》《光学》、皇家学会文献与英国铸币厂档案",
-  "alternativeArchetype": "宇宙律法"
+  "alternativeArchetype": "宇宙律法",
+  "portraitUrl": "/portraits/isaac-newton.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

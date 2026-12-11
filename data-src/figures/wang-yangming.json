@@ -10,7 +10,7 @@
   "archetype": "知行合一破局者",
   "quote": "破山中贼易，破心中贼难。",
   "quoteSource": "《与杨仕德薛尚谦书》",
-  "portraitUrl": "/src/assets/images/portrait_wang_yangming_1796886572701.webp",
+  "portraitUrl": "/portraits/wang-yangming.jpg",
   "monogram": "阳",
   "sealStyle": {
     "bg": "#EDE9DF",
@@ -65,5 +65,7 @@
   ],
   "gender": "M",
   "eraGroup": "ming-modern",
-  "evidenceSource": "《与杨仕德薛尚谦书》"
+  "evidenceSource": "《与杨仕德薛尚谦书》",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史画像"
 }

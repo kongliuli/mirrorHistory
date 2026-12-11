@@ -63,5 +63,8 @@
     "lin-qiaozhi"
   ],
   "gender": "M",
-  "eraGroup": "modern-pol-art-phil"
+  "eraGroup": "modern-pol-art-phil",
+  "portraitUrl": "/portraits/alan-turing.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

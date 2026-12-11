@@ -65,5 +65,8 @@
     "xu-xiake"
   ],
   "evidenceSource": "特斯拉专利、美国专利档案、自传《我的发明》与电气化史研究",
-  "alternativeArchetype": "孤傲电神"
+  "alternativeArchetype": "孤傲电神",
+  "portraitUrl": "/portraits/nikola-tesla.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "历史照片"
 }

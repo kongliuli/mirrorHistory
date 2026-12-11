@@ -70,6 +70,7 @@ export interface FigureIndexItem {
   shardId?: string;
   portraitTier?: 'hero' | 'curated' | 'monogram';
   portraitUrl?: string;
+  portraitKindLabel?: string;
   monogram: string;
   sealStyle: {
     bg: string;
@@ -171,4 +172,4 @@ export interface ChatTurn {
   text: string;
 }
 
-export type AppView = 'home' | 'quiz' | 'result' | 'gallery' | 'archive' | 'methodology';
+export type AppView = 'home' | 'quiz' | 'result' | 'gallery' | 'archive' | 'methodology' | 'sources';

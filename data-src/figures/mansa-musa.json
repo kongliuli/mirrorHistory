@@ -65,5 +65,8 @@
     "zheng-he"
   ],
   "evidenceSource": "阿拉伯史家记载、《加泰罗尼亚地图册》、马里考古材料与西非史研究",
-  "alternativeArchetype": "黄金外交"
+  "alternativeArchetype": "黄金外交",
+  "portraitUrl": "/portraits/mansa-musa.jpg",
+  "portraitTier": "curated",
+  "portraitKindLabel": "后世画像"
 }

@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { ArrowLeft, Check } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { AssessmentQuestion } from '../types';
 
 interface QuizViewProps {
@@ -8,6 +8,7 @@ interface QuizViewProps {
   currentIndex: number;
   answers: Record<string, string>;
   onSelectOption: (questionId: string, optionId: string) => void;
+  onNext: () => void;
   onPrev: () => void;
   onCancel: () => void;
 }
@@ -18,130 +19,100 @@ export const QuizView: React.FC<QuizViewProps> = ({
   currentIndex,
   answers,
   onSelectOption,
+  onNext,
   onPrev,
   onCancel,
 }) => {
   const question = questions[currentIndex];
-  const total = questions.length;
-  const progressPercent = Math.round(((currentIndex + 1) / total) * 100);
-  const selectedId = question ? answers[question.id] : undefined;
-
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const selected = answers[question.id];
+  const completed = questions.filter((item) => answers[item.id]).length;
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!question) return;
-      if (e.key >= '1' && e.key <= '4') {
-        const idx = Number(e.key) - 1;
-        const opt = question.options[idx];
-        if (opt) {
-          onSelectOption(question.id, opt.id);
-        }
-      } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
-        onPrev();
+    headingRef.current?.focus();
+  }, [currentIndex]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey)
+        return;
+      const index = Number(event.key) - 1;
+      if (/^[1-4]$/.test(event.key) && question.options[index]) {
+        event.preventDefault();
+        onSelectOption(question.id, question.options[index].id);
+      } else if (event.key === 'Enter' && event.target === headingRef.current) {
+        event.preventDefault();
+        formRef.current?.requestSubmit();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [question, currentIndex, onSelectOption, onPrev]);
-
-  if (!question) return null;
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [question, onSelectOption]);
 
   return (
-    <section
-      className="max-w-3xl mx-auto py-6 sm:py-10 space-y-8"
-      aria-label="六维性格情境评测"
-    >
-      {/* Top Progress Header */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-4 text-xs text-[#78716C]">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={currentIndex > 0 ? onPrev : onCancel}
-              className="inline-flex items-center gap-1.5 text-[#57534E] hover:text-[#1A1816] min-h-[40px] pr-2 cursor-pointer"
+    <section className="quiz-page" aria-labelledby="question-title">
+      <div className="quiz-meta">
+        <span>{mode === 'quick' ? '快速版' : '完整版'}</span>
+        <span aria-live="polite">
+          第 {currentIndex + 1} 题 / 共 {questions.length} 题
+        </span>
+      </div>
+      <progress
+        className="quiz-progress"
+        value={completed}
+        max={questions.length}
+        aria-label="已答题数"
+      />
+      <form
+        ref={formRef}
+        onSubmit={(event) => {
+          event.preventDefault();
+          onNext();
+        }}
+        className="quiz-form"
+      >
+        <p className="section-label">{question.category}</p>
+        <h1 id="question-title" ref={headingRef} tabIndex={-1}>
+          {question.scenario}
+        </h1>
+        <p className="quiz-hint">选一个最接近平时做法的答案。</p>
+        <fieldset className="quiz-options" key={question.id}>
+          <legend className="sr-only">{question.scenario}</legend>
+          {question.options.map((option, index) => (
+            <label
+              className={`quiz-option ${selected === option.id ? 'is-selected' : ''}`}
+              key={option.id}
             >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>{currentIndex > 0 ? '上一题' : '返回首页'}</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2 font-mono tabular-nums">
-            <span>{mode === 'quick' ? '快速对照' : '深度剖面'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-[#1A1816] font-medium">
-              {String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-          </div>
+              <input
+                type="radio"
+                name={question.id}
+                value={option.id}
+                checked={selected === option.id}
+                required
+                onChange={() => onSelectOption(question.id, option.id)}
+              />
+              <span className="option-letter" aria-hidden="true">
+                {String.fromCharCode(65 + index)}
+              </span>
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="quiz-actions">
+          <button
+            type="button"
+            className="ui-button ui-button-quiet"
+            onClick={currentIndex ? onPrev : onCancel}
+          >
+            <ArrowLeft size={17} aria-hidden="true" />
+            {currentIndex ? '上一题' : '返回首页'}
+          </button>
+          <button type="submit" className="ui-button ui-button-primary">
+            {currentIndex === questions.length - 1 ? '查看结果' : '下一题'}
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
         </div>
-
-        <div
-          className="h-1 w-full bg-[#E5DFD3] rounded-full overflow-hidden"
-          role="progressbar"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label="评测完成进度"
-        >
-          <div
-            className="h-full bg-[#1E3A5F] transition-transform duration-300 ease-out origin-left"
-            style={{ transform: `scaleX(${(currentIndex + 1) / total})` }}
-          />
-        </div>
-      </div>
-
-      {/* Question Card */}
-      <div className="bg-white border border-[#E4DFD4] rounded-2xl p-6 sm:p-10 space-y-7">
-        <div className="space-y-3">
-          <p className="text-xs tracking-[0.14em] text-[#8C6239] uppercase">
-            情境 {String(currentIndex + 1).padStart(2, '0')} · {question.category}
-          </p>
-          <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
-            {question.scenario}
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#1A1816] leading-snug text-balance">
-            {question.prompt}
-          </h2>
-        </div>
-
-        <div className="space-y-3" role="list">
-          {question.options.map((opt, idx) => {
-            const isSelected = selectedId === opt.id;
-            const letter = ['A', 'B', 'C', 'D'][idx];
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => onSelectOption(question.id, opt.id)}
-                className={`w-full text-left rounded-xl border p-4 sm:p-5 min-h-[64px] transition-all duration-150 cursor-pointer flex items-start gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
-                  isSelected
-                    ? 'border-[#1E3A5F] bg-[#1E3A5F]/[0.05]'
-                    : 'border-[#E4DFD4] bg-[#FCFBF8] hover:border-[#1E3A5F]/50 hover:bg-white'
-                }`}
-              >
-                <span
-                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-mono font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-[#1E3A5F] text-white'
-                      : 'bg-[#EFECE4] text-[#57534E]'
-                  }`}
-                >
-                  {isSelected ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : letter}
-                </span>
-                <div className="space-y-1 flex-1">
-                  <div className="text-sm sm:text-base font-medium text-[#1A1816] leading-snug">
-                    {opt.label}
-                  </div>
-                  <div className="text-xs text-[#78716C]">{opt.subtext}</div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="pt-2 flex items-center justify-between text-xs text-[#78716C]">
-          <span>提示：按真实第一直觉作答，结果更贴近本心</span>
-          <span className="hidden sm:inline font-mono">快捷键 1–4 选择 · ← 返回</span>
-        </div>
-      </div>
+      </form>
+      <p className="quiz-keyboard-hint">可以用数字键 1–4 选择。返回上一题时，已选答案会保留。</p>
     </section>
   );
 };

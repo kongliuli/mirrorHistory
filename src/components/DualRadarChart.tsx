@@ -41,16 +41,16 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
 
   const isTheater = theme === 'theater';
   const gridStroke = isTheater ? '#353042' : '#DDD6C8';
-  const userStroke = isTheater ? '#93C5FD' : '#1E3A5F';
-  const userFill = isTheater ? '#60A5FA' : '#1E3A5F';
+  const userStroke = isTheater ? '#93C5FD' : '#24685D';
+  const userFill = isTheater ? '#60A5FA' : '#24685D';
   const figureStroke = isTheater ? '#E5C17B' : '#8C6239';
   const figureFill = isTheater ? '#E5C17B' : '#8C6239';
-  const dotOutline = isTheater ? '#16131E' : '#F8F6F1';
+  const dotOutline = isTheater ? '#16131E' : '#FFFFFF';
 
   return (
     <div className="w-full" data-testid="dual-radar-chart">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <div className={`flex items-center gap-5 text-xs ${isTheater ? 'text-[#B8B0C2]' : 'text-[#57534E]'}`}>
+        <div className={`flex items-center gap-5 text-xs ${isTheater ? 'text-[#B8B0C2]' : 'text-[#62716B]'}`}>
           <span className="inline-flex items-center gap-2">
             <span
               className="inline-block h-2.5 w-5 rounded-xs border-2"
@@ -59,8 +59,8 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
                 backgroundColor: isTheater ? 'rgba(147,197,253,0.22)' : 'rgba(30,58,95,0.2)',
               }}
             />
-            <span className={`font-medium ${isTheater ? 'text-[#F5EFE6]' : 'text-[#1A1816]'}`}>
-              你的光轨
+            <span className={`font-medium ${isTheater ? 'text-[#F5EFE6]' : 'text-[#25342F]'}`}>
+              你的回答
             </span>
           </span>
           <span className="inline-flex items-center gap-2">
@@ -71,12 +71,12 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
                 backgroundColor: isTheater ? 'rgba(229,193,123,0.2)' : 'rgba(140,98,57,0.2)',
               }}
             />
-            <span className={`font-medium ${isTheater ? 'text-[#F5EFE6]' : 'text-[#1A1816]'}`}>
+            <span className={`font-medium ${isTheater ? 'text-[#F5EFE6]' : 'text-[#25342F]'}`}>
               {figureName}
             </span>
           </span>
         </div>
-        <span className={`text-xs ${isTheater ? 'text-[#9B93A8]' : 'text-[#78716C]'}`}>
+        <span className={`text-xs ${isTheater ? 'text-[#9B93A8]' : 'text-[#62716B]'}`}>
           点击维度顶点查看分差
         </span>
       </div>
@@ -198,8 +198,8 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
                       ? 'fill-[#E5C17B]'
                       : 'fill-[#F5EFE6]'
                     : isSelected
-                      ? 'fill-[#1E3A5F]'
-                      : 'fill-[#1A1816]'
+                      ? 'fill-[#24685D]'
+                      : 'fill-[#25342F]'
                 }`}
               >
                 {dim.shortLabel}
@@ -209,7 +209,7 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
                 y={labelPt.y + 12}
                 textAnchor={anchor}
                 className={`text-[10.5px] font-mono tabular-nums ${
-                  isTheater ? 'fill-[#A8A0B5]' : 'fill-[#78716C]'
+                  isTheater ? 'fill-[#A8A0B5]' : 'fill-[#62716B]'
                 }`}
               >
                 你 {userVector[dim.key]} · Δ{delta}
@@ -224,11 +224,11 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
           className={`mt-3 pt-3 border-t text-xs flex flex-wrap items-center justify-between gap-2 ${
             isTheater
               ? 'border-[#2E293A] text-[#D8D1C4]'
-              : 'border-[#E4DFD4] text-[#44403C]'
+              : 'border-[#DFE7E2] text-[#44403C]'
           }`}
         >
           <div>
-            <span className={`font-semibold ${isTheater ? 'text-[#F5EFE6]' : 'text-[#1A1816]'}`}>
+            <span className={`font-semibold ${isTheater ? 'text-[#F5EFE6]' : 'text-[#25342F]'}`}>
               {activeDim.label}
             </span>
             <span className="mx-1.5 opacity-60">·</span>
@@ -238,7 +238,7 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
           </div>
           <div
             className={`font-mono tabular-nums ${
-              isTheater ? 'text-[#E5C17B]' : 'text-[#1E3A5F]'
+              isTheater ? 'text-[#E5C17B]' : 'text-[#24685D]'
             }`}
           >
             你 {userVector[activeDim.key]} / {figureName} {figureVector[activeDim.key]}（差{' '}

@@ -17,7 +17,7 @@ import type {
   SavedAssessmentRecord,
 } from './types';
 import { LandingView } from './components/LandingView';
-import { OfflineIndicator } from './components/PWAControls';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAControls';
 import { QuizView } from './components/QuizView';
 
 const ResultView = lazy(() =>
@@ -81,15 +81,20 @@ export default function App() {
 
   const handleSelectOption = useCallback(
     (questionId: string, optionId: string) => {
-      const nextAnswers = { ...answers, [questionId]: optionId };
-      setAnswers(nextAnswers);
+      setAnswers((current) => ({ ...current, [questionId]: optionId }));
+    }, []
+  );
 
+  const handleNextQuestion = useCallback(
+    () => {
+      const question = activeQuestions[currentQuestionIdx];
+      if (!question.options.some((option) => option.id === answers[question.id])) return;
       if (currentQuestionIdx < activeQuestions.length - 1) {
         setCurrentQuestionIdx((prev) => prev + 1);
       } else {
         if (isSubmittingRef.current) return;
         isSubmittingRef.current = true;
-        const userVector = computeUserVector(nextAnswers, activeQuestions);
+        const userVector = computeUserVector(answers, activeQuestions);
         const result = matchHistoricalFigures(userVector, figures);
         setMatchResult(result);
         const saved = saveAssessmentResult(result, quizMode);
@@ -122,30 +127,30 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F6F1] text-[#1A1816]">
+    <div className={`app-shell ${view === 'quiz' ? 'is-testing' : ''}`}>
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 h-14 md:h-16 bg-[#F8F6F1]/92 backdrop-blur-md border-b border-[#E4DFD4]">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+      <header className="site-header">
+        <div className="site-header-inner">
           {/* Zone 1: Single-element Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-[#1A1816] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F]"
+            className="site-brand"
           >
-            史镜
+            史镜<span>历史人物性格测试</span>
           </button>
 
           {/* Zone 2: 4 Concise Single-Line Text Navigation Links */}
           <nav
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534E]"
+            className={`site-navigation ${view === 'quiz' ? 'is-hidden' : ''}`}
             aria-label="主导航"
           >
             {(
               [
                 { id: 'home', label: '首页' },
-                { id: 'gallery', label: '名人图鉴' },
-                { id: 'archive', label: '档案库' },
-                { id: 'methodology', label: '六维方法' },
+                { id: 'gallery', label: '人物库' },
+                { id: 'archive', label: '我的记录' },
+                { id: 'methodology', label: '测试说明' },
               ] as const
             ).map((item) => {
               const isActive = view === item.id || (item.id === 'home' && view === 'result');
@@ -154,10 +159,11 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigate(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                     isActive
-                      ? 'text-[#1A1816] border-[#1E3A5F]'
-                      : 'border-transparent hover:text-[#1A1816]'
+                      ? 'text-[#25342F] border-[#24685D]'
+                      : 'border-transparent hover:text-[#25342F]'
                   }`}
                 >
                   {item.label}
@@ -168,19 +174,20 @@ export default function App() {
 
           {/* Zone 3: Single Primary Action */}
           <div className="shrink-0">
+            {view === 'quiz' ? <span className="testing-label">专心作答，不用着急</span> :
             <button
               type="button"
               onClick={() => startQuiz(quizMode)}
-              className="px-4 py-2 min-h-[40px] rounded-lg bg-[#1E3A5F] text-white text-xs sm:text-sm font-medium hover:bg-[#162C49] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F]"
+              className="ui-button ui-button-primary header-start"
             >
-              开始评测
-            </button>
+              开始测试
+            </button>}
           </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 md:pb-12">
+      <main className="site-main">
         {view === 'home' && (
           <LandingView
             quizMode={quizMode}
@@ -205,6 +212,7 @@ export default function App() {
             currentIndex={currentQuestionIdx}
             answers={answers}
             onSelectOption={handleSelectOption}
+              onNext={handleNextQuestion}
             onPrev={() => setCurrentQuestionIdx((i) => Math.max(0, i - 1))}
             onCancel={() => navigate('home')}
           />
@@ -212,7 +220,7 @@ export default function App() {
 
         <Suspense
           fallback={
-            <div className="py-20 text-center text-sm text-[#78716C]">正在加载页面……</div>
+            <div className="py-20 text-center text-sm text-[#62716B]">正在加载页面……</div>
           }
         >
           {view === 'result' && matchResult && (
@@ -251,25 +259,26 @@ export default function App() {
       </main>
 
       {/* Quiet Editorial Footer */}
-      <footer className="hidden md:block border-t border-[#E4DFD4] py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 text-xs text-[#78716C]">
-          <span>史镜 · 跨时空人格志</span>
-          <span>人文性格投射与历史文化对照 · 仅供自我探索与阅读启发</span>
+      {view !== 'quiz' && <footer className="site-footer">
+        <div>
+          <span>史镜</span>
+          <p>从自己的选择，读懂一点历史。</p>
         </div>
-      </footer>
+        <PWAInstallButton />
+      </footer>}
 
       {/* Mobile Compact Bottom Tab Bar (Thumb-Zone Ergonomics, <=15% Sticky Cap) */}
-      <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#F8F6F1]/95 backdrop-blur-md border-t border-[#E4DFD4] pb-safe"
+      {view !== 'quiz' && <nav
+        className="mobile-navigation md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E1E7E5] pb-safe"
         aria-label="移动端底部导航"
       >
         <div className="grid grid-cols-4 h-14 items-center">
           {(
             [
               { id: 'home', label: '首页', icon: Home },
-              { id: 'quiz', label: '评测', icon: Compass },
-              { id: 'gallery', label: '图鉴', icon: BookOpen },
-              { id: 'archive', label: '档案', icon: Archive },
+              { id: 'quiz', label: '测试', icon: Compass },
+              { id: 'gallery', label: '人物', icon: BookOpen },
+              { id: 'archive', label: '记录', icon: Archive },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -293,7 +302,7 @@ export default function App() {
                   }
                 }}
                 className={`flex flex-col items-center justify-center min-h-[48px] gap-0.5 transition-colors cursor-pointer ${
-                  isActive ? 'text-[#1E3A5F]' : 'text-[#78716C]'
+                  isActive ? 'text-[#24685D]' : 'text-[#62716B]'
                 }`}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />
@@ -302,7 +311,7 @@ export default function App() {
             );
           })}
         </div>
-      </nav>
+      </nav>}
 
       <OfflineIndicator />
     </div>

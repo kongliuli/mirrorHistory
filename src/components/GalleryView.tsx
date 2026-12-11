@@ -36,6 +36,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
   const [domainFilter, setDomainFilter] = useState('all');
   const [unlockedOnly, setUnlockedOnly] = useState(false);
   const [sortByMatch, setSortByMatch] = useState(initialSortByMatch && Boolean(latestUserVector));
+  const [modalTab, setModalTab] = useState<'profile' | 'compare'>('profile');
   const detailRequestRef = useRef(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -65,6 +66,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
     setSelectedFigure(figure);
     setSelectedDetail(null);
     setComparisonFigureId(null);
+    setModalTab('profile');
     setDetailLoading(true);
     void getFigureByIdAsync(figure.id).then((detail) => {
       if (detailRequestRef.current !== requestId) return;
@@ -331,8 +333,8 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
             closeModal();
           }}
         >
-          <div className="p-5 sm:p-8 space-y-6">
-            <div className="flex items-start justify-between gap-4 border-b border-[#E3DED2] pb-4">
+          <div className="p-4 sm:p-8 space-y-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E3DED2] pb-3.5">
               <div>
                 <p className="text-xs text-[#5F6E67]">
                   {selectedFigure.era}
@@ -352,225 +354,228 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
                 type="button"
                 onClick={closeModal}
                 aria-label="关闭人物档案详情"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5F6E67] hover:bg-[#F3EFE6] transition-colors cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#5F6E67] hover:bg-[#F3EFE6] transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-              <div className="sm:col-span-4">
-                <FigurePortrait figure={selectedFigure} className="rounded-xl" />
-                <PortraitCredit figureId={selectedFigure.id} />
-              </div>
-              <div className="sm:col-span-8 space-y-4">
-                {selectedDetail ? (
-                  <>
-                    <p className="text-sm text-[#5F6E67] leading-relaxed">
-                      {selectedDetail.summary}
-                    </p>
-                    <blockquote className="py-3.5 px-4 bg-[#F3EFE6] border-l-[3px] border-[#A66E38] rounded-r-xl">
-                      <p className="font-editorial text-base text-[#1F2D28] leading-relaxed">
-                        “{selectedDetail.quote}”
-                      </p>
-                      <footer className="mt-1.5 text-xs text-[#5F6E67]">
-                        —— {selectedDetail.quoteSource}
-                      </footer>
-                    </blockquote>
-
-                    <div className="space-y-3 pt-1">
-                      <h3 className="text-sm font-semibold text-[#1F2D28]">生平三个关键节点</h3>
-                      {selectedDetail.biographyMilestones.map((m) => (
-                        <div
-                          key={m.period}
-                          className="text-xs sm:text-sm space-y-1 bg-white border border-[#E3DED2] rounded-xl p-3.5"
-                        >
-                          <p className="font-semibold text-[#144038]">{m.period}</p>
-                          <p className="text-[#5F6E67] leading-relaxed">{m.detail}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <p className="rounded-xl border border-dashed border-[#CBC4B4] p-4 text-sm text-[#5F6E67]">
-                    {detailLoading ? '正在加载人物档案……' : '人物档案暂时无法加载。'}
-                  </p>
-                )}
-              </div>
+            <div className="inline-flex p-1 rounded-xl bg-[#F3EFE6] border border-[#E3DED2] w-full sm:w-auto" role="tablist" aria-label="人物档案视图">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={modalTab === 'profile'}
+                onClick={() => setModalTab('profile')}
+                className={`flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm rounded-lg min-h-[40px] cursor-pointer transition-colors ${
+                  modalTab === 'profile' ? 'bg-white text-[#144038] font-semibold shadow-xs' : 'text-[#5F6E67]'
+                }`}
+              >
+                人物志
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={modalTab === 'compare'}
+                onClick={() => setModalTab('compare')}
+                className={`flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm rounded-lg min-h-[40px] cursor-pointer transition-colors ${
+                  modalTab === 'compare' ? 'bg-white text-[#144038] font-semibold shadow-xs' : 'text-[#5F6E67]'
+                }`}
+              >
+                双人并读
+              </button>
             </div>
 
-            <section
-              className="rounded-2xl border border-[#E3DED2] bg-[#F3EFE6] p-4 sm:p-5 space-y-4"
-              aria-labelledby="gallery-pair-title"
-            >
-              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E3DED2] pb-3">
-                <div>
-                  <p className="section-label">人物并读</p>
-                  <h3
-                    id="gallery-pair-title"
-                    className="font-editorial mt-1.5 text-lg font-bold text-[#1F2D28]"
-                  >
-                    再选一位人物，查看双人坐标
-                  </h3>
-                </div>
-                <label className="flex min-w-52 flex-col gap-1.5 text-xs text-[#5F6E67]">
-                  <span>第二位人物</span>
-                  <select
-                    name="comparison-figure"
-                    value={comparisonFigureId ?? ''}
-                    onChange={(event) => setComparisonFigureId(event.target.value || null)}
-                    aria-label="选择第二位人物"
-                    className="min-h-[44px] rounded-xl border border-[#CBC4B4] bg-white px-3 text-base sm:text-sm text-[#1F2D28] focus-visible:border-[#1E5B50]"
-                  >
-                    <option value="">从当前馆藏选择</option>
-                    {comparisonCandidates.map((figure) => (
-                      <option key={figure.id} value={figure.id}>
-                        {figure.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              {comparisonFigure && figurePairComparison ? (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[selectedFigure, comparisonFigure].map((figure, index) => (
-                      <div
-                        key={figure.id}
-                        className="flex items-center gap-3 rounded-xl border border-[#E3DED2] bg-white p-3"
-                      >
-                        <FigurePortrait
-                          figure={figure}
-                          className="w-16 shrink-0 rounded-lg"
-                          aspectClass="aspect-square"
-                          compact
-                        />
-                        <div className="min-w-0">
-                          <p className="text-[11px] tracking-wider text-[#5F6E67]">
-                            人物 {index === 0 ? 'A' : 'B'}
-                          </p>
-                          <h4 className="font-editorial truncate text-base font-bold text-[#1F2D28]">
-                            {figure.name}
-                          </h4>
-                          <p className="truncate text-xs text-[#5F6E67]">
-                            {figure.role.split(' · ')[0]}
-                          </p>
-                          {latestUserVector && (
-                            <p className="mt-1 font-mono text-xs tabular-nums text-[#1E5B50]">
-                              与你相似 {matchPercentMap.get(figure.id) ?? '—'}%
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+            {modalTab === 'profile' ? (
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+                  <div className="sm:col-span-4 max-w-[180px] sm:max-w-none mx-auto w-full">
+                    <FigurePortrait figure={selectedFigure} className="rounded-xl" />
+                    <PortraitCredit figureId={selectedFigure.id} />
                   </div>
+                  <div className="sm:col-span-8 space-y-4">
+                    {selectedDetail ? (
+                      <>
+                        <blockquote className="py-3 px-4 bg-[#F3EFE6] border-l-[3px] border-[#A66E38] rounded-r-xl">
+                          <p className="font-editorial text-base text-[#1F2D28] leading-relaxed">
+                            “{selectedDetail.quote}”
+                          </p>
+                          <footer className="mt-1.5 text-xs text-[#5F6E67]">
+                            —— {selectedDetail.quoteSource}
+                          </footer>
+                        </blockquote>
 
-                  <div className="rounded-xl border border-[#E3DED2] bg-white p-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFECE4] pb-3">
-                      <div>
-                        <h4 className="font-semibold text-[#1F2D28]">双人相似度</h4>
-                        <p className="mt-1 text-xs text-[#5F6E67]">
-                          以人物 A 的六维坐标对照人物 B
+                        <p className="text-sm text-[#5F6E67] leading-relaxed">
+                          {selectedDetail.summary}
                         </p>
-                      </div>
-                      <span className="font-mono text-lg font-semibold tabular-nums text-[#A66E38]">
-                        {figurePairComparison.affinity.matchPercent}%
+
+                        <details className="result-fold">
+                          <summary>
+                            <span>展开生平三个节点</span>
+                          </summary>
+                          <div className="space-y-2.5 pt-3">
+                            {selectedDetail.biographyMilestones.map((m) => (
+                              <div
+                                key={m.period}
+                                className="text-xs sm:text-sm space-y-1 bg-white border border-[#E3DED2] rounded-xl p-3"
+                              >
+                                <p className="font-semibold text-[#144038]">{m.period}</p>
+                                <p className="text-[#5F6E67] leading-relaxed">{m.detail}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </details>
+                      </>
+                    ) : (
+                      <p className="rounded-xl border border-dashed border-[#CBC4B4] p-4 text-sm text-[#5F6E67]">
+                        {detailLoading ? '正在加载人物档案…' : '人物档案暂时无法加载。'}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {comparisonReport && latestUserVector ? (
+                  <div className="bg-white border border-[#E3DED2] rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFECE4] pb-3">
+                      <h3 className="font-editorial text-lg font-bold text-[#1F2D28]">
+                        你与{selectedFigure.name}的对照
+                      </h3>
+                      <span className="font-mono text-base font-semibold text-[#1E5B50] tabular-nums">
+                        相似度 {comparisonReport.matchPercent}%
                       </span>
                     </div>
 
-                    <div className="mt-3 space-y-2.5">
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3 text-[11px] text-[#5F6E67]">
-                        <span>六维差异</span>
-                        <span className="max-w-24 truncate text-right">{selectedFigure.name}</span>
-                        <span className="max-w-24 truncate text-right">
-                          {comparisonFigure.name}
-                        </span>
-                        <span className="text-right">分差</span>
-                      </div>
-                      {figurePairComparison.dimensions.map((dimension) => (
+                    <DualRadarChart
+                      userVector={latestUserVector}
+                      figureVector={selectedFigure.vector}
+                      figureName={selectedFigure.name}
+                    />
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-[#E3DED2] bg-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-sm text-[#5F6E67]">
+                      完成测试后，可查看你与{selectedFigure.name}的六维对照。
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeModal();
+                        onStartQuiz();
+                      }}
+                      className="ui-button ui-button-primary"
+                    >
+                      <span>去测一次</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <section
+                className="rounded-2xl border border-[#E3DED2] bg-[#F3EFE6] p-4 sm:p-5 space-y-4"
+                aria-labelledby="gallery-pair-title"
+              >
+                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E3DED2] pb-3">
+                  <div>
+                    <p className="section-label">人物并读</p>
+                    <h3
+                      id="gallery-pair-title"
+                      className="font-editorial mt-1 text-lg font-bold text-[#1F2D28]"
+                    >
+                      再选一位人物，查看双人坐标
+                    </h3>
+                  </div>
+                  <label className="flex min-w-52 w-full sm:w-auto flex-col gap-1.5 text-xs text-[#5F6E67]">
+                    <span>第二位人物</span>
+                    <select
+                      name="comparison-figure"
+                      value={comparisonFigureId ?? ''}
+                      onChange={(event) => setComparisonFigureId(event.target.value || null)}
+                      aria-label="选择第二位人物"
+                      className="min-h-[44px] rounded-xl border border-[#CBC4B4] bg-white px-3 text-base sm:text-sm text-[#1F2D28] focus-visible:border-[#1E5B50]"
+                    >
+                      <option value="">从当前馆藏选择</option>
+                      {comparisonCandidates.map((figure) => (
+                        <option key={figure.id} value={figure.id}>
+                          {figure.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                {comparisonFigure && figurePairComparison ? (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {[selectedFigure, comparisonFigure].map((figure, index) => (
                         <div
-                          key={dimension.key}
-                          className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3 text-xs"
+                          key={figure.id}
+                          className="flex items-center gap-3 rounded-xl border border-[#E3DED2] bg-white p-3"
                         >
-                          <span className="truncate text-[#1F2D28]">{dimension.label}</span>
-                          <span className="font-mono tabular-nums text-[#1E5B50]">
-                            {dimension.firstScore}
-                          </span>
-                          <span className="font-mono tabular-nums text-[#A66E38]">
-                            {dimension.secondScore}
-                          </span>
-                          <span className="font-mono tabular-nums text-right text-[#5F6E67]">
-                            {dimension.difference > 0 ? '+' : ''}
-                            {dimension.difference}
-                          </span>
+                          <FigurePortrait
+                            figure={figure}
+                            className="w-14 shrink-0 rounded-lg"
+                            aspectClass="aspect-square"
+                            compact
+                          />
+                          <div className="min-w-0">
+                            <p className="text-[11px] tracking-wider text-[#5F6E67]">
+                              人物 {index === 0 ? 'A' : 'B'}
+                            </p>
+                            <h4 className="font-editorial truncate text-base font-bold text-[#1F2D28]">
+                              {figure.name}
+                            </h4>
+                            <p className="truncate text-xs text-[#5F6E67]">
+                              {figure.role.split(' · ')[0]}
+                            </p>
+                          </div>
                         </div>
                       ))}
                     </div>
-                  </div>
-                </div>
-              ) : (
-                <p className="text-sm leading-relaxed text-[#5F6E67]">
-                  选择第二位人物后，这里会并排显示两人的相似度与六维分数。
-                </p>
-              )}
-            </section>
 
-            {comparisonReport && latestUserVector ? (
-              <div className="bg-white border border-[#E3DED2] rounded-2xl p-5 space-y-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFECE4] pb-3">
-                  <h3 className="font-editorial text-lg font-bold text-[#1F2D28]">
-                    你与{selectedFigure.name}的实时对照
-                  </h3>
-                  <span className="font-mono text-lg font-semibold text-[#1E5B50] tabular-nums">
-                    相似度 {comparisonReport.matchPercent}%
-                  </span>
-                </div>
+                    <div className="rounded-xl border border-[#E3DED2] bg-white p-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFECE4] pb-3">
+                        <h4 className="font-semibold text-[#1F2D28]">双人相似度</h4>
+                        <span className="font-mono text-lg font-semibold tabular-nums text-[#A66E38]">
+                          {figurePairComparison.affinity.matchPercent}%
+                        </span>
+                      </div>
 
-                <DualRadarChart
-                  userVector={latestUserVector}
-                  figureVector={selectedFigure.vector}
-                  figureName={selectedFigure.name}
-                />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#EFECE4] text-xs sm:text-sm">
-                  <div className="space-y-1.5">
-                    <p className="font-semibold text-[#1E5B50]">最相似维度</p>
-                    <p className="text-[#5F6E67] leading-relaxed">
-                      {comparisonReport.similarities[0]?.label}：你{' '}
-                      {comparisonReport.similarities[0]?.userScore} 分，{selectedFigure.name}{' '}
-                      {comparisonReport.similarities[0]?.figureScore} 分，相差{' '}
-                      {comparisonReport.similarities[0]?.absDelta} 分。
-                    </p>
+                      <div className="mt-3 space-y-2.5">
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3 text-[11px] text-[#5F6E67]">
+                          <span>六维差异</span>
+                          <span className="max-w-20 truncate text-right">{selectedFigure.name}</span>
+                          <span className="max-w-20 truncate text-right">
+                            {comparisonFigure.name}
+                          </span>
+                          <span className="text-right">分差</span>
+                        </div>
+                        {figurePairComparison.dimensions.map((dimension) => (
+                          <div
+                            key={dimension.key}
+                            className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3 text-xs"
+                          >
+                            <span className="truncate text-[#1F2D28]">{dimension.label}</span>
+                            <span className="font-mono tabular-nums text-[#1E5B50]">
+                              {dimension.firstScore}
+                            </span>
+                            <span className="font-mono tabular-nums text-[#A66E38]">
+                              {dimension.secondScore}
+                            </span>
+                            <span className="font-mono tabular-nums text-right text-[#5F6E67]">
+                              {dimension.difference > 0 ? '+' : ''}
+                              {dimension.difference}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <div className="space-y-1.5">
-                    <p className="font-semibold text-[#A66E38]">最显著差异</p>
-                    <p className="text-[#5F6E67] leading-relaxed">
-                      {comparisonReport.differences[0]?.label}：你{' '}
-                      {comparisonReport.differences[0]?.userScore} 分，{selectedFigure.name}{' '}
-                      {comparisonReport.differences[0]?.figureScore} 分，相差{' '}
-                      {comparisonReport.differences[0]?.absDelta} 分。
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-[#E3DED2] bg-white p-5 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-[#5F6E67]">
-                  完成测试后，可以在这里查看你与{selectedFigure.name}的六维对照。
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeModal();
-                    onStartQuiz();
-                  }}
-                  className="ui-button ui-button-primary"
-                >
-                  <span>去测一次</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
+                ) : (
+                  <p className="text-sm leading-relaxed text-[#5F6E67]">
+                    选择第二位人物后，这里会并排显示两人的相似度与六维分数。
+                  </p>
+                )}
+              </section>
             )}
           </div>
         </dialog>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { AssessmentQuestion } from '../types';
@@ -28,12 +28,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const autoAdvanceTimerRef = useRef<number | null>(null);
-  const [autoAdvance, setAutoAdvance] = useState(true);
   const prefersReduced = useReducedMotion();
 
   const selected = answers[question.id];
   const isLast = currentIndex === questions.length - 1;
-  const completed = questions.filter((item) => answers[item.id]).length;
   const progressPercent = Math.round(((currentIndex + (selected ? 1 : 0)) / questions.length) * 100);
 
   const clearPendingAdvance = () => {
@@ -52,12 +50,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const handleChoose = (optionId: string) => {
     clearPendingAdvance();
     onSelectOption(question.id, optionId);
-    if (autoAdvance && !isLast) {
-      autoAdvanceTimerRef.current = window.setTimeout(() => {
-        autoAdvanceTimerRef.current = null;
-        onNext(optionId);
-      }, prefersReduced ? 80 : 260);
-    }
+    autoAdvanceTimerRef.current = window.setTimeout(() => {
+      autoAdvanceTimerRef.current = null;
+      onNext(optionId);
+    }, prefersReduced ? 60 : 220);
   };
 
   useEffect(() => {
@@ -75,14 +71,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [question, autoAdvance, isLast, prefersReduced]);
+  }, [question, prefersReduced]);
 
   return (
     <section className="quiz-page" aria-labelledby="question-title">
       <div className="quiz-topbar">
-        <span>{mode === 'quick' ? '快速版 · 8 题' : '完整版 · 18 题'}</span>
+        <span>{mode === 'quick' ? '快速版' : '完整版'}</span>
         <span className="font-mono tabular-nums" aria-live="polite">
-          第 {currentIndex + 1} / {questions.length} 题 · 已答 {completed} 题
+          {currentIndex + 1} / {questions.length}
         </span>
       </div>
 
@@ -104,10 +100,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={question.id}
-            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
           >
             <form
               ref={formRef}
@@ -122,7 +118,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <h1 id="question-title" ref={headingRef} tabIndex={-1}>
                 {question.scenario}
               </h1>
-              <p className="quiz-hint">选一个最接近平时做法的答案，没有对错之分。</p>
 
               <fieldset className="quiz-options">
                 <legend className="sr-only">{question.scenario}</legend>
@@ -158,42 +153,32 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   }}
                 >
                   <ArrowLeft size={17} aria-hidden="true" />
-                  {currentIndex ? '上一题' : '返回首页'}
+                  {currentIndex ? '上一题' : '返回'}
                 </button>
-                <button
-                  type="submit"
-                  className="ui-button ui-button-primary"
-                  disabled={!selected}
-                >
-                  {isLast ? (
-                    <>
-                      <Sparkles size={16} aria-hidden="true" />
-                      揭晓历史镜像
-                    </>
-                  ) : (
-                    <>
-                      下一题
-                      <ArrowRight size={17} aria-hidden="true" />
-                    </>
-                  )}
-                </button>
+                {selected && (
+                  <button type="submit" className="ui-button ui-button-secondary">
+                    {isLast ? (
+                      <>
+                        <Sparkles size={15} aria-hidden="true" />
+                        查看结果
+                      </>
+                    ) : (
+                      <>
+                        下一题
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
             </form>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="quiz-footer-bar">
-        <span>快捷键：数字键 1–4 选择，返回上一题会保留已选答案。</span>
-        <label className="quiz-auto-toggle">
-          <input
-            type="checkbox"
-            checked={autoAdvance}
-            onChange={(event) => setAutoAdvance(event.target.checked)}
-          />
-          <span>选后自动进入下一题</span>
-        </label>
-      </div>
+      <p className="quiz-desktop-hint hidden md:block">
+        点击选项自动进入下一题 · 桌面端可用数字键 1–4 快捷选择
+      </p>
     </section>
   );
 };

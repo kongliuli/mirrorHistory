@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { FigureIndexItem } from '../types';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -24,11 +24,15 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
   compact = false,
   eager = false,
 }) => {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [failedUrl, setFailedUrl] = useState<string | undefined>();
   const [loadedUrl, setLoadedUrl] = useState<string | undefined>();
 
   useEffect(() => {
     setFailedUrl(undefined);
+    if (figure.portraitUrl && imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoadedUrl(figure.portraitUrl);
+    }
   }, [figure.portraitUrl]);
 
   const showImage =
@@ -57,11 +61,13 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
 
       {showImage && (
         <img
+          ref={imgRef}
           src={assetUrl(figure.portraitUrl!)}
           alt={`${figure.name} · ${figure.portraitKindLabel ?? '人物图像'}`}
           width={300}
           height={400}
           loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
           fetchPriority={eager ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
           onLoad={() => setLoadedUrl(figure.portraitUrl)}

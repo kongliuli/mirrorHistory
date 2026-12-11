@@ -80,7 +80,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                       <span>{dateStr}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-sans px-2 py-0.5 rounded-full bg-[#F3EFE6] text-[#1F2D28]">
-                        {rec.mode === 'quick' ? '快速版 8 题' : '完整版 18 题'}
+                        {rec.mode === 'quick' ? '快速版 12 题' : '完整版 18 题'}
                       </span>
                     </div>
                     <h2 className="font-editorial text-lg sm:text-xl font-bold text-[#1F2D28] flex flex-wrap items-baseline gap-2">

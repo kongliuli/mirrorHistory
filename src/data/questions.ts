@@ -192,7 +192,7 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = SCENARIOS.map(
     id: `q${index + 1}`,
     index: index + 1,
     category,
-    quickIncluded: index < 8,
+    quickIncluded: index < 12,
     scenario,
     prompt: '哪一个更接近平时的你？',
     options: OPTIONS.map((letter, optionIndex) => ({

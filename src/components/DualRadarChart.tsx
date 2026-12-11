@@ -76,8 +76,8 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
             </span>
           </span>
         </div>
-        <span className={`text-xs ${isTheater ? 'text-[#9B93A8]' : 'text-[#62716B]'}`}>
-          点击维度顶点查看分差
+        <span className={`text-xs ${isTheater ? 'text-[#9B93A8]' : 'text-[#5F6E67]'}`}>
+          越靠外圈越偏该端 · 点击顶点看分差
         </span>
       </div>
 

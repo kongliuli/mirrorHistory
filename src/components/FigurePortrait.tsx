@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { FigureIndexItem } from '../types';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -25,16 +25,37 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
   eager = false,
 }) => {
   const [failedUrl, setFailedUrl] = useState<string | undefined>();
+  const [loadedUrl, setLoadedUrl] = useState<string | undefined>();
+
+  useEffect(() => {
+    setFailedUrl(undefined);
+  }, [figure.portraitUrl]);
+
   const showImage =
     getPortraitPresentation(
       figure,
       Boolean(figure.portraitUrl && failedUrl === figure.portraitUrl)
     ) === 'image';
+  const isLoaded = Boolean(figure.portraitUrl && loadedUrl === figure.portraitUrl);
+
   return (
-    <div
-      className={`figure-portrait relative overflow-hidden ${aspectClass} ${className}`}
-    >
-      {showImage ? (
+    <div className={`figure-portrait relative overflow-hidden ${aspectClass} ${className}`}>
+      {/* Archival monogram stays visible until real image finishes loading, avoiding blank gray boxes */}
+      {(!showImage || !isLoaded) && (
+        <div
+          className="figure-monogram"
+          role={showImage ? undefined : 'img'}
+          aria-hidden={showImage ? 'true' : undefined}
+          aria-label={showImage ? undefined : `${figure.name}人物占位图`}
+          style={{ color: figure.sealStyle.ink }}
+        >
+          {!compact && <small>{figure.culture === 'east' ? '东方人物' : '西方人物'}</small>}
+          <span>{figure.monogram}</span>
+          {!compact && <small>{figure.lifespan}</small>}
+        </div>
+      )}
+
+      {showImage && (
         <img
           src={assetUrl(figure.portraitUrl!)}
           alt={`${figure.name} · ${figure.portraitKindLabel ?? '人物图像'}`}
@@ -43,22 +64,17 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
+          onLoad={() => setLoadedUrl(figure.portraitUrl)}
           onError={() => setFailedUrl(figure.portraitUrl)}
-          className="h-full w-full object-contain p-2"
+          className={`relative z-1 h-full w-full object-contain p-2 transition-opacity duration-200 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
         />
-      ) : (
-        <div
-          className="figure-monogram"
-          role="img"
-          aria-label={`${figure.name}人物占位图`}
-          style={{ color: figure.sealStyle.ink }}
-        >
-          {!compact && <small>{figure.culture === 'east' ? '东方人物' : '西方人物'}</small>}
-          <span>{figure.monogram}</span>
-          {!compact && <small>{figure.lifespan}</small>}
-        </div>
       )}
-      {!compact && showImage && <span className="portrait-kind-label">{figure.portraitKindLabel}</span>}
+
+      {!compact && showImage && isLoaded && (
+        <span className="portrait-kind-label z-2">{figure.portraitKindLabel}</span>
+      )}
     </div>
   );
 };

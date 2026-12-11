@@ -2,6 +2,54 @@ import type { AssessmentMatchResult, SavedAssessmentRecord } from '../types';
 
 const ARCHIVE_STORAGE_KEY = 'chronicle_mirror_archives_v1';
 const UNLOCKED_FIGURES_KEY = 'chronicle_mirror_unlocked_v1';
+const QUIZ_DRAFT_STORAGE_KEY = 'chronicle_mirror_quiz_draft_v1';
+
+export interface QuizDraft {
+  mode: 'quick' | 'deep';
+  currentIndex: number;
+  answers: Record<string, string>;
+  updatedAt: number;
+}
+
+export function loadQuizDraft(): QuizDraft | null {
+  try {
+    const raw = window.localStorage.getItem(QUIZ_DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<QuizDraft>;
+    if (
+      (parsed.mode !== 'quick' && parsed.mode !== 'deep') ||
+      typeof parsed.currentIndex !== 'number' ||
+      !parsed.answers ||
+      typeof parsed.answers !== 'object'
+    ) {
+      return null;
+    }
+    return {
+      mode: parsed.mode,
+      currentIndex: Math.max(0, parsed.currentIndex),
+      answers: parsed.answers as Record<string, string>,
+      updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveQuizDraft(draft: QuizDraft): void {
+  try {
+    window.localStorage.setItem(QUIZ_DRAFT_STORAGE_KEY, JSON.stringify(draft));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
+
+export function clearQuizDraft(): void {
+  try {
+    window.localStorage.removeItem(QUIZ_DRAFT_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
 
 export function loadSavedArchives(): SavedAssessmentRecord[] {
   try {

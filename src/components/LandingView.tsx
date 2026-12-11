@@ -1,15 +1,22 @@
 import React from 'react';
-import { ArrowRight, Check, History } from 'lucide-react';
+import { ArrowRight, Check, History, PlayCircle, Sparkles, X } from 'lucide-react';
 import type { FigureIndexItem, SavedAssessmentRecord } from '../types';
+import type { QuizDraft } from '../utils/storage';
 import { FigurePortrait } from './FigurePortrait';
 
 interface LandingViewProps {
   quizMode: 'quick' | 'deep';
   onChangeMode: (mode: 'quick' | 'deep') => void;
   onStartQuiz: (mode: 'quick' | 'deep') => void;
+  quizDraft?: QuizDraft | null;
+  onResumeQuiz?: () => void;
+  invitedFigure?: FigureIndexItem | null;
+  invitedMatchPercent?: number;
+  onDismissInvite?: () => void;
   onOpenGallery: () => void;
   onSelectFigurePreview: (figure: FigureIndexItem) => void;
   unlockedCount: number;
+  totalFigureCount: number;
   hasHistory: boolean;
   latestRecord?: SavedAssessmentRecord | null;
   onOpenLatestRecord?: () => void;
@@ -23,9 +30,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
   quizMode,
   onChangeMode,
   onStartQuiz,
+  quizDraft,
+  onResumeQuiz,
+  invitedFigure,
+  invitedMatchPercent,
+  onDismissInvite,
   onOpenGallery,
   onSelectFigurePreview,
   unlockedCount,
+  totalFigureCount,
   hasHistory,
   latestRecord,
   onOpenLatestRecord,
@@ -39,8 +52,33 @@ export const LandingView: React.FC<LandingViewProps> = ({
     ? figures.find((f) => f.id === latestRecord.primaryFigureId)
     : null;
 
+  const draftAnsweredCount = quizDraft ? Object.keys(quizDraft.answers).length : 0;
+  const draftTotalCount = quizDraft ? (quizDraft.mode === 'quick' ? 12 : 18) : 0;
+
   return (
     <div className="home-page">
+      {invitedFigure && (
+        <div className="invite-banner" role="status">
+          <div className="invite-banner-content">
+            <Sparkles size={16} className="text-[#A66E38] shrink-0" aria-hidden="true" />
+            <p>
+              你的朋友测出了 <strong>「{invitedFigure.name}」</strong>
+              {invitedMatchPercent ? `（相似度 ${invitedMatchPercent}%）` : ''}，测测你会照见哪位历史人物。
+            </p>
+          </div>
+          {onDismissInvite && (
+            <button
+              type="button"
+              onClick={onDismissInvite}
+              aria-label="关闭好友邀请提示"
+              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-[#5F6E67] hover:bg-[#E3DED2]/50 cursor-pointer shrink-0"
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+
       <section className="home-intro" aria-labelledby="home-title">
         <div className="home-copy">
           <p className="section-label">六维历史人物测试</p>
@@ -50,15 +88,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
             更像哪位历史人物？
           </h1>
           <p className="home-description">
-            1 分钟完成日常情境题，在 {figures.length} 位中外历史人物中，照见你的东方与西方镜像。
+            1 分钟完成日常情境题，在 {totalFigureCount} 位中外历史人物中，照见你的东方与西方镜像。
           </p>
 
           <fieldset className="mode-picker">
             <legend className="sr-only">选择测试版本</legend>
             {(
               [
-                ['quick', '快速版', '8 题 · 1 分钟'],
-                ['deep', '完整版', '18 题 · 3 分钟'],
+                ['quick', '快速版', '12 题 · 每维 2 题'],
+                ['deep', '完整版', '18 题 · 每维 3 题'],
               ] as const
             ).map(([mode, label, meta]) => (
               <label key={mode} className={`mode-option ${quizMode === mode ? 'is-selected' : ''}`}>
@@ -88,7 +126,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <ArrowRight size={18} aria-hidden="true" />
             </button>
 
-            {hasHistory && latestFigure && onOpenLatestRecord ? (
+            {draftAnsweredCount > 0 && onResumeQuiz && (
+              <button
+                type="button"
+                className="ui-button ui-button-secondary home-history-btn"
+                onClick={onResumeQuiz}
+              >
+                <PlayCircle size={16} aria-hidden="true" />
+                继续上次进度 ({draftAnsweredCount}/{draftTotalCount})
+              </button>
+            )}
+
+            {draftAnsweredCount === 0 && hasHistory && latestFigure && onOpenLatestRecord ? (
               <button
                 type="button"
                 className="ui-button ui-button-secondary home-history-btn"
@@ -97,7 +146,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 <History size={16} aria-hidden="true" />
                 上次：{latestFigure.name}
               </button>
-            ) : hasHistory ? (
+            ) : draftAnsweredCount === 0 && hasHistory ? (
               <button type="button" className="ui-text-button" onClick={onOpenArchive}>
                 查看记录
               </button>
@@ -111,7 +160,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="home-showcase-header">
             <span>东西方双镜示例</span>
             <span className="font-mono tabular-nums">
-              {unlockedCount > 0 ? `已解锁 ${unlockedCount}/${figures.length}` : `${figures.length} 位真实史料`}
+              {unlockedCount > 0
+                ? `已解锁 ${unlockedCount}/${totalFigureCount}`
+                : `${totalFigureCount} 位真实史料`}
             </span>
           </div>
           <div className="home-people">
@@ -156,7 +207,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <h2 id="library-title">先认识几位人物</h2>
           </div>
           <button type="button" className="ui-text-button" onClick={onOpenGallery}>
-            全部 {figures.length} 位
+            全部 {totalFigureCount} 位
             <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>

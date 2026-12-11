@@ -50,10 +50,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const handleChoose = (optionId: string) => {
     clearPendingAdvance();
     onSelectOption(question.id, optionId);
-    autoAdvanceTimerRef.current = window.setTimeout(() => {
-      autoAdvanceTimerRef.current = null;
-      onNext(optionId);
-    }, prefersReduced ? 60 : 220);
+    // Final question stays highlighted for deliberate confirmation instead of instant submit
+    if (!isLast) {
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        autoAdvanceTimerRef.current = null;
+        onNext(optionId);
+      }, prefersReduced ? 60 : 340);
+    }
   };
 
   useEffect(() => {
@@ -71,12 +74,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [question, prefersReduced]);
+  }, [question, isLast, prefersReduced]);
 
   return (
     <section className="quiz-page" aria-labelledby="question-title">
       <div className="quiz-topbar">
-        <span>{mode === 'quick' ? '快速版' : '完整版'}</span>
+        <span>{mode === 'quick' ? '快速版 · 12 题' : '完整版 · 18 题'}</span>
         <span className="font-mono tabular-nums" aria-live="polite">
           {currentIndex + 1} / {questions.length}
         </span>
@@ -155,21 +158,21 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   <ArrowLeft size={17} aria-hidden="true" />
                   {currentIndex ? '上一题' : '返回'}
                 </button>
-                {selected && (
-                  <button type="submit" className="ui-button ui-button-secondary">
-                    {isLast ? (
-                      <>
-                        <Sparkles size={15} aria-hidden="true" />
-                        查看结果
-                      </>
-                    ) : (
-                      <>
-                        下一题
-                        <ArrowRight size={16} aria-hidden="true" />
-                      </>
-                    )}
+                {isLast ? (
+                  <button
+                    type="submit"
+                    className="ui-button ui-button-primary"
+                    disabled={!selected}
+                  >
+                    <Sparkles size={15} aria-hidden="true" />
+                    揭晓历史镜像
                   </button>
-                )}
+                ) : selected ? (
+                  <button type="submit" className="ui-button ui-button-secondary">
+                    下一题
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                ) : null}
               </div>
             </form>
           </motion.div>
@@ -177,7 +180,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       </div>
 
       <p className="quiz-desktop-hint hidden md:block">
-        点击选项自动进入下一题 · 桌面端可用数字键 1–4 快捷选择
+        点击选项自动进入下一题（最后一题需手动确认） · 桌面端可用数字键 1–4 快捷选择
       </p>
     </section>
   );

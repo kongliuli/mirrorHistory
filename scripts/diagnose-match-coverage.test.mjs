@@ -38,8 +38,8 @@ test('coupled questions are rejected rather than producing a false exact probabi
 });
 
 for (const [mode, id, sequence] of [
-  ['quick', 'qiu-jin', 'CDCDCDDD'],
-  ['quick', 'van-gogh', 'DDBDDCDD'],
+  ['quick', 'qiu-jin', 'CDCDCDDDDDDD'],
+  ['quick', 'van-gogh', 'DDADDCDDBDDD'],
   ['deep', 'qiu-jin', 'BDBDBDDDDDDDDDDDDD'],
   ['deep', 'van-gogh', 'DCADDBDDADDDDDCDDD'],
 ]) {

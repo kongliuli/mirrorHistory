@@ -2,6 +2,8 @@ import type { FigureDetail, FigureIndex, FigureIndexItem, HistoricalFigure } fro
 import { HISTORICAL_FIGURES } from './figures';
 import { assetUrl } from '../utils/assetUrl';
 
+export const CATALOG_FIGURE_COUNT = 120;
+
 let indexPromise: Promise<FigureIndex> | null = null;
 const shardPromises = new Map<string, Promise<HistoricalFigure[]>>();
 

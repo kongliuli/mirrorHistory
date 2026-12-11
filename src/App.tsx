@@ -328,13 +328,15 @@ export default function App() {
               </div>
             ) : (
               <>
-                <button
-                  type="button"
-                  onClick={() => startQuiz(quizMode)}
-                  className="ui-button ui-button-primary header-start hidden md:inline-flex"
-                >
-                  开始测试
-                </button>
+                {view !== 'result' && (
+                  <button
+                    type="button"
+                    onClick={() => startQuiz(quizMode)}
+                    className="ui-button ui-button-primary header-start hidden md:inline-flex"
+                  >
+                    开始测试
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => navigate('methodology')}

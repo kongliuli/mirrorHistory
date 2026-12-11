@@ -135,7 +135,7 @@
 .chapter-navigation button[aria-selected=true]::after, .chapter-navigation button[aria-current]::after { content: ''; position: absolute; inset: auto 14px 0; border-bottom: 3px solid var(--green); }
 .chapter-panel { scroll-margin-top: 24px; }
 .chapter-panel:focus { outline: none; }
-.chapter-panel:focus-visible { outline: 2px solid var(--line); outline-offset: 8px; }
+.chapter-panel:focus-visible { outline: 2px solid var(--green); outline-offset: 8px; }
 .result-title:focus { outline: none; }
 .chapter-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
 .chapter-heading > span { font-family: var(--font-serif); font-size: 2.75rem; line-height: 1; color: #879E90; }

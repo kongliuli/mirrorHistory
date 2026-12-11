@@ -81,7 +81,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
                   或在浏览器右上角菜单中选择 <strong>安装「史镜 · 跨时空人格志」</strong>。
                 </li>
                 <li>
-                  联网完成缓存后，可离线测评、查看双轨雷达与已缓存的人物档案；AI 对话仍需联网。
+                  联网完成缓存后，可离线测评、查看双轨雷达与已缓存的人物档案。
                 </li>
               </ol>
             )}

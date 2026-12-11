@@ -1,6 +1,27 @@
 # 史镜 · 跨时空人格志
 
-React + TypeScript + Vite PWA，以六维性格向量匹配中外历史人物。基础评测、人物图鉴、对照报告、海报与历史记录在浏览器运行；Express 只负责页面服务及可选的 Gemini AI 接口。没有数据库、登录或服务端档案同步。
+React + TypeScript + Vite PWA，以六维性格向量匹配中外历史人物。评测、人物图鉴、对照报告、海报与历史记录均在浏览器运行。没有数据库、登录或服务端档案同步。
+
+**AI 功能暂时关闭**：页面不再显示对话与 AI 手记入口，静态产物不包含 AI 面板或接口调用。原组件和服务端实现保留在源码中；本地 Express 的 `/api/ai/*` 也统一返回 503，即使设置 Key 也不会调用模型。
+
+## GitHub Pages 与自动发布
+
+站点地址：<https://kongliuli.github.io/mirrorHistory/>。
+
+[Pages 工作流](.github/workflows/pages.yml) 在推送 `main` 时构建发布，也支持 Actions 页面手动触发。PR 只执行检查和构建，不部署。使用 Node.js 26、Bun 1.4.5 冻结安装依赖，执行类型检查、全部单元测试、题库和人物结构校验，再将 `dist/` 通过官方 Pages artifact/deploy Actions 发布。没有部署 Express、环境文件或 API Key。
+
+仓库的 Settings → Pages → Source 必须设为 **GitHub Actions**。Vite 的 `BASE_PATH` 从 Pages 配置读取；数据、图片、图标、manifest 与 Service Worker 均支持 `/mirrorHistory/` 子路径。后续推送 `main` 即自动更新站点，Actions 的 `deploy` 作业成功才代表该次发布完成。
+
+本地模拟相同子路径：
+
+```powershell
+$env:BASE_PATH = '/mirrorHistory/'
+npm run build
+npm run preview -- --host 127.0.0.1 --port 3110
+# 打开 http://127.0.0.1:3110/mirrorHistory/
+```
+
+本次发布保留已有分布诊断边界：`validate:monte-carlo` 的覆盖率和熵仍未达标，该独立统计验收未纳入静态站点发布作业；CI 构建通过不表示分布已通过。
 
 ## 本地启动
 
@@ -12,7 +33,7 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev
 ```
 
-使用示例环境配置时打开 <http://localhost:3107>；没有 `.env` 或 `PORT` 时默认端口为 3000。首次运行不需要 Gemini Key。前端由 Vite 热更新；修改 `server.ts` 或环境变量后需重启服务。
+使用示例环境配置时打开 <http://localhost:3107>；没有 `.env` 或 `PORT` 时默认端口为 3000。不需要 Gemini Key。前端由 Vite 热更新；修改 `server.ts` 或环境变量后需重启服务。若此前模拟子路径，先清除当前终端的 `BASE_PATH` 再恢复根路径开发。
 
 若在 Windows 中出现“node/npm 不是内部或外部命令”，先检查当前进程的 PATH。本次调试中，在任务子进程内缩短 PATH 后 npm 脚本恢复正常；没有修改系统环境变量。可在专用 PowerShell 窗口临时运行（路径按本机安装位置调整）：
 
@@ -37,12 +58,13 @@ npm start
 | --- | --- |
 | `PORT` | Express 端口，未设置时为 3000；服务目前监听 `0.0.0.0` |
 | `NODE_ENV=production` | 从 `dist/` 提供静态页面；其他值启用 Vite 中间件 |
-| `GEMINI_API_KEY` | 可选，仅在服务端使用；空值时基础功能照常工作，AI 接口返回 503 |
-| `GEMINI_MODEL` | 可选，覆盖服务端默认模型 `gemini-4-hydrogen`；启用 AI 前须确认账号实际支持的模型 |
+| `BASE_PATH` | Vite 构建与预览路径，默认 `/`；Pages 工作流自动设置 |
+| `GEMINI_API_KEY` | 为以后恢复 AI 保留，当前填写也不会启用 AI |
+| `GEMINI_MODEL` | 为以后恢复 AI 保留，当前不调用任何模型 |
 
-`.env` 已被 Git 忽略。旧环境示例中的 `APP_URL` 没有代码消费者，已移除。`GET /api/health` 返回服务状态和 `aiReady`，其中 `aiReady` 仅说明已设置可接受的 Key 字符串，不代表 Key 或模型已通过实际调用验证。
+`.env` 已被 Git 忽略。旧环境示例中的 `APP_URL` 没有代码消费者，已移除。本地 Express 的 `GET /api/health` 当前固定报告 `aiReady: false`；Pages 是静态站点，不提供这个 API。将来恢复 AI 需要重新接入前端面板、开启 `server.ts` 的开关并部署可用后端，仅设置环境变量不够。
 
-历史评测与解锁记录保存在当前浏览器、当前站点来源的 localStorage。更换域名或端口会使用另一份本地存储。PWA 缓存首页、脚本和人物索引；详情分片在访问后缓存，未访问的扩展人物不保证离线可读。AI 始终需要联网。
+历史评测与解锁记录保存在当前浏览器、当前站点来源的 localStorage。更换域名或端口会使用另一份本地存储。PWA 缓存首页、脚本和人物索引；详情分片在访问后缓存，未访问的扩展人物不保证离线可读。
 
 ## 实现地图
 
@@ -75,7 +97,7 @@ npm run build
 
 浏览器已验证：8 题快速评测、18 题深度评测、120 人索引、详情分片按需加载、李清照/苏轼双人比较、900×1200 海报生成、刷新后的档案回读，以及生产 PWA 缓存完成后的断网首页和已访问报告回读。尚未验证真实手机安装及 Gemini 成功调用。
 
-本次修复首页测评模式按钮在窄屏上的横向溢出；320、375、390、768、1024、1440px 六档视口均复测通过。开发与生产服务均验证了健康接口 200、无效 AI 请求 400、缺少 Key 时 AI 接口 503 的降级行为。
+前轮修复首页测评模式按钮在窄屏上的横向溢出；320、375、390、768、1024、1440px 六档视口均复测通过。当前 AI 已整体关闭，覆盖此前的“缺少 Key 才降级”行为，所有本地 AI 请求统一返回 503。
 
 Monte Carlo 输出现已拆分为 `randomAnswers` 和 `calibration`，两者的计数器、分母、覆盖率和熵完全独立，不再提供混合统计。随机样本固定为深度版 18 题、100,000 次独立等概率选项抽样、种子 `0x6d2b79f5`。门禁要求：零匹配人数为 0、最高单人物占比 ≤ 5%、归一化熵 ≥ 0.90；校准要求 120 个人物自身向量分别返回本人，错配会列出。低于 0.10% 的随机命中率单独预警，任何硬门禁不满足都返回退出码 1。
 

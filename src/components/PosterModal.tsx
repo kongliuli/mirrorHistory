@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { DIMENSIONS } from '../data/dimensions';
+import { assetUrl } from '../utils/assetUrl';
 import type { FigureComparisonReport, PersonalityVector } from '../types';
 
 const LIBRARY_SIZE = 120;
@@ -378,7 +379,7 @@ export const PosterModal: React.FC<PosterModalProps> = ({
       img.crossOrigin = 'anonymous';
       img.onload = () => drawPoster(img);
       img.onerror = () => drawPoster(null);
-      img.src = figure.portraitUrl;
+      img.src = assetUrl(figure.portraitUrl);
     } else {
       drawPoster(null);
     }

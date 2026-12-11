@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
 import { HERO_ARTWORK_URL } from '../data/figures';
+import { assetUrl } from '../utils/assetUrl';
 import type { FigureIndexItem } from '../types';
 import { FigurePortrait } from './FigurePortrait';
 import { PWAInstallButton } from './PWAControls';
@@ -132,7 +133,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <figure className="flex-1 flex flex-col">
             <div className="relative flex-1 min-h-[260px] lg:min-h-[410px] overflow-hidden rounded-2xl border border-[#DFD8CA] bg-[#EAE4D8]">
               <img
-                src={HERO_ARTWORK_URL}
+            src={assetUrl(HERO_ARTWORK_URL)}
                 alt="浑天仪、水墨画卷、文艺复兴几何手稿与古典雕像的博物馆策展静物"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
@@ -173,10 +174,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-[#1E3A5F]">
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-[#1A1816]">离线可用 + AI 跨时空对话</h2>
+            <h2 className="text-base font-semibold text-[#1A1816]">离线可用 · 专属对照海报</h2>
           </div>
           <p className="text-sm text-[#57534E] leading-relaxed">
-            本地向量算法毫秒出图、离线可导出对照海报与查阅档案；联网时更可调用 AI 生成专属对照手记并与名人展开书信对话。
+            本地向量算法生成六维对照报告，支持导出专属海报、保存评测记录，并在完成缓存后离线查阅人物档案。
           </p>
         </div>
       </section>

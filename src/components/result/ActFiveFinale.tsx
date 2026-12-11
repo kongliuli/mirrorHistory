@@ -1,12 +1,8 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { Share2, Sparkles } from 'lucide-react';
 import type { FigureComparisonReport } from '../../types';
 import type { TheaterScript } from '../../utils/theaterScript';
-
-const AIDialoguePanel = lazy(() =>
-  import('../AIDialoguePanel').then((m) => ({ default: m.AIDialoguePanel }))
-);
 
 interface ActFiveFinaleProps {
   report: FigureComparisonReport;
@@ -30,18 +26,8 @@ export const ActFiveFinale: React.FC<ActFiveFinaleProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       className="space-y-8"
-      aria-label="终幕：后台沙龙与谢幕戏票"
+      aria-label="终幕：谢幕留念与专属戏票"
     >
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-[#2C253A] bg-[#181422] p-8 text-center text-sm text-[#9E95AC]">
-            正在布置后台沙龙……
-          </div>
-        }
-      >
-        <AIDialoguePanel report={report} theme="theater" />
-      </Suspense>
-
       <div className="rounded-2xl border border-[#E5C17B]/30 bg-[#191423] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <p className="text-xs tracking-[0.18em] text-[#E5C17B] uppercase">

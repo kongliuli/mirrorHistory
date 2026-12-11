@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+const AI_ENABLED = false;
 
 let cachedClient: GoogleGenAI | null = null;
 let cachedApiKey: string | undefined;
@@ -146,7 +147,15 @@ async function createServer() {
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, aiReady: Boolean(getGeminiClient()) });
+    res.json({ ok: true, aiReady: AI_ENABLED && Boolean(getGeminiClient()) });
+  });
+
+  app.use('/api/ai', (_req, res, next) => {
+    if (!AI_ENABLED) {
+      res.status(503).json({ error: 'AI 功能暂时关闭。' });
+      return;
+    }
+    next();
   });
 
   app.post('/api/ai/insight', async (req, res) => {

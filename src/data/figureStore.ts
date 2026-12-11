@@ -1,5 +1,6 @@
 import type { FigureDetail, FigureIndex, FigureIndexItem, HistoricalFigure } from '../types';
 import { HISTORICAL_FIGURES } from './figures';
+import { assetUrl } from '../utils/assetUrl';
 
 let indexPromise: Promise<FigureIndex> | null = null;
 const shardPromises = new Map<string, Promise<HistoricalFigure[]>>();
@@ -10,7 +11,7 @@ function getStaticFigureIndex(): FigureIndexItem[] {
 
 function loadIndex(): Promise<FigureIndex> {
   if (!indexPromise) {
-    indexPromise = fetch('/data/figures/index.json').then((response) => {
+    indexPromise = fetch(assetUrl('/data/figures/index.json')).then((response) => {
       if (!response.ok) throw new Error(`Failed to load figure index: ${response.status}`);
       return response.json() as Promise<FigureIndex>;
     });
@@ -34,7 +35,7 @@ export async function loadFigureLibrary(): Promise<FigureIndexItem[]> {
 export function loadFigureShard(shardId: string): Promise<HistoricalFigure[]> {
   const cached = shardPromises.get(shardId);
   if (cached) return cached;
-  const promise = fetch(`/data/figures/shards/${shardId}.json`).then(async (response) => {
+  const promise = fetch(assetUrl(`/data/figures/shards/${shardId}.json`)).then(async (response) => {
     if (!response.ok) throw new Error(`Failed to load figure shard: ${response.status}`);
     return response.json() as Promise<HistoricalFigure[]>;
   });

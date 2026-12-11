@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { FigureDomain, FigureIndexItem } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 
 interface FigurePortraitProps {
   figure: FigureIndexItem;
@@ -97,7 +98,7 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
         className={`relative overflow-hidden bg-[#EFECE4] border border-[#E4DFD4] ${aspectClass} ${className}`}
       >
         <img
-          src={figure.portraitUrl}
+          src={assetUrl(figure.portraitUrl!)}
           alt={`${figure.name} 历史档案肖像`}
           referrerPolicy="no-referrer"
           loading="lazy"

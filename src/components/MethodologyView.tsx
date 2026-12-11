@@ -77,7 +77,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({ onStartQuiz })
         <div className="space-y-1">
           <h2 className="text-xl font-semibold text-[#1A1816]">准备好测绘你的历史坐标了吗？</h2>
           <p className="text-sm text-[#57534E]">
-            全程免注册、本地计算毫秒出图，同时支持离线保存与 AI 深度延伸。
+            全程免注册、本地计算生成对照报告，同时支持离线保存与海报导出。
           </p>
         </div>
         <button

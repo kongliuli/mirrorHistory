@@ -1,20 +1,22 @@
-import React, { Suspense, lazy } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import type { AssessmentMatchResult } from '../types';
-import { ACTS } from './result/constants';
-import { useTheaterStage } from './result/useTheaterStage';
-import { PlaybillTopBar } from './result/PlaybillTopBar';
-import { OvertureCurtain } from './result/OvertureCurtain';
-import { ActBottomNav, ActTopNav } from './result/ActNavigationBar';
-import { ActOneEntrance } from './result/ActOneEntrance';
-import { ActTwoTwinShadows } from './result/ActTwoTwinShadows';
-import { ActThreeBiographyPlay } from './result/ActThreeBiographyPlay';
-import { ActFourCrossroadsDuet } from './result/ActFourCrossroadsDuet';
-import { ActFiveFinale } from './result/ActFiveFinale';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Download, RotateCcw } from 'lucide-react';
+import { getFigureByIdAsync } from '../data/figureStore';
+import { compareUserWithFigure } from '../utils/matching';
+import type { AssessmentMatchResult, DimensionComparison, HistoricalFigure } from '../types';
+import { FigurePortrait } from './FigurePortrait';
+import { PortraitCredit } from './PortraitCredit';
+import { DualRadarChart } from './DualRadarChart';
 
 const PosterModal = lazy(() =>
-  import('./PosterModal').then((m) => ({ default: m.PosterModal }))
+  import('./PosterModal').then((module) => ({ default: module.PosterModal }))
 );
+const ACTS = [
+  { id: 'entrance', title: '人物登场', ordinal: '第一幕' },
+  { id: 'dimensions', title: '六维对照', ordinal: '第二幕' },
+  { id: 'biography', title: '生平片段', ordinal: '第三幕' },
+  { id: 'comparison', title: '相近与不同', ordinal: '第四幕' },
+  { id: 'finale', title: '谢幕留念', ordinal: '第五幕' },
+] as const;
 
 interface ResultViewProps {
   matchResult: AssessmentMatchResult;
@@ -22,152 +24,431 @@ interface ResultViewProps {
   onOpenGallery: () => void;
 }
 
-export const ResultView: React.FC<ResultViewProps> = ({
-  matchResult,
-  onRetake,
-  onOpenGallery,
-}) => {
-  const {
-    activeFigure,
-    detailLoading,
-    detailError,
-    report,
-    script,
-    showOverture,
-    activeAct,
-    viewAllActs,
-    showPosterModal,
-    isViewingEast,
-    isViewingWest,
-    setSelectedFigureId,
-    setActiveAct,
-    setShowPosterModal,
-    openPoster,
-    replayOverture,
-    enterStage,
-    selectAct,
-    toggleViewAllActs,
-    showAct,
-  } = useTheaterStage(matchResult);
+function comparisonText(dimension: DimensionComparison, name: string): string {
+  if (dimension.delta === 0) return `这一项的分数相同，都是 ${dimension.userScore} 分。`;
+  const yourDirection = dimension.delta > 0 ? dimension.highLabel : dimension.lowLabel;
+  return `相比${name}，你的回答更偏向「${yourDirection}」这一端。`;
+}
 
-  return (
-    <div className="pb-16 space-y-6">
-      <p className="text-xs text-[#62716B]">以五幕剧场阅读你的结果。剧场对白为文学化改写，并非历史人物原话；相似度不是准确率。</p>
-      <div
-        className="relative rounded-2xl sm:rounded-3xl bg-[#120F19] text-[#F5EFE6] border border-[#2C2538] shadow-2xl overflow-hidden"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 75% 42% at 50% 0%, rgba(229, 193, 123, 0.12), transparent 68%), radial-gradient(ellipse 60% 45% at 85% 95%, rgba(96, 165, 250, 0.08), transparent 65%)',
-        }}
-      >
-        <PlaybillTopBar
-          matchResult={matchResult}
-          isViewingEast={isViewingEast}
-          isViewingWest={isViewingWest}
-          showOverture={showOverture}
-          viewAllActs={viewAllActs}
-          onSelectFigure={setSelectedFigureId}
-          onToggleViewAll={toggleViewAllActs}
-          onOpenPoster={openPoster}
-          onRetake={onRetake}
-        />
+export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, onOpenGallery }) => {
+  const [selectedId, setSelectedId] = useState(matchResult.primaryMatch.figure.id);
+  const [activeAct, setActiveAct] = useState(0);
+  const [readAll, setReadAll] = useState(false);
+  const [detail, setDetail] = useState<HistoricalFigure | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [retry, setRetry] = useState(0);
+  const [showPoster, setShowPoster] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const panelRefs = useRef<(HTMLElement | null)[]>([]);
+  const focusPanelAfterChange = useRef(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
-        <AnimatePresence mode="wait">
-          {showOverture && activeFigure && report && script ? (
-            <OvertureCurtain
-              key={`overture-${activeFigure.id}`}
-              figure={activeFigure}
-              matchPercent={report.matchPercent}
-              overtureLines={script.overtureLines}
-              onEnterStage={enterStage}
-            />
-          ) : activeFigure && report && script ? (
-            <motion.div
-              key="stage-body"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3 }}
-              className="divide-y divide-[#252031]"
-            >
-              <ActTopNav
-                activeAct={activeAct}
-                viewAllActs={viewAllActs}
-                onSelectAct={selectAct}
-                onReplayOverture={replayOverture}
-              />
+  const selected =
+    matchResult.rankings.find((item) => item.figure.id === selectedId) ?? matchResult.primaryMatch;
+  const figure = selected.figure;
+  const report = useMemo(
+    () => (detail?.id === figure.id ? compareUserWithFigure(matchResult.userVector, detail) : null),
+    [matchResult.userVector, detail, figure.id]
+  );
 
-              <div className="px-5 sm:px-8 lg:px-10 py-8 sm:py-10 space-y-12">
-                {showAct(0) && (
-                  <ActOneEntrance
-                    figure={activeFigure}
-                    matchPercent={report.matchPercent}
-                    script={script}
-                    topMatches={matchResult.topMatches}
-                    onSelectFigure={setSelectedFigureId}
-                  />
-                )}
+  useEffect(() => {
+    setSelectedId(matchResult.primaryMatch.figure.id);
+    setActiveAct(0);
+    setShowPoster(false);
+    titleRef.current?.focus({ preventScroll: true });
+  }, [matchResult]);
 
-                {showAct(1) && (
-                  <ActTwoTwinShadows
-                    userVector={matchResult.userVector}
-                    report={report}
-                    script={script}
-                  />
-                )}
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setDetail(null);
+    void getFigureByIdAsync(figure.id)
+      .then((value) => {
+        if (active) {
+          setDetail(value ?? null);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [figure.id, retry]);
 
-                {showAct(2) && (
-                  <ActThreeBiographyPlay
-                    key={`act-2-${activeFigure.id}`}
-                    figure={activeFigure}
-                  />
-                )}
+  useEffect(() => {
+    const tab = tabRefs.current[activeAct];
+    const nav = navRef.current;
+    if (tab && nav) {
+      if (tab.offsetLeft < nav.scrollLeft) nav.scrollLeft = tab.offsetLeft;
+      else if (tab.offsetLeft + tab.offsetWidth > nav.scrollLeft + nav.clientWidth)
+        nav.scrollLeft = tab.offsetLeft + tab.offsetWidth - nav.clientWidth;
+    }
+    if (focusPanelAfterChange.current) {
+      focusPanelAfterChange.current = false;
+      const panel = panelRefs.current[activeAct];
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [activeAct]);
 
-                {showAct(3) && (
-                  <ActFourCrossroadsDuet
-                    key={`act-3-${activeFigure.id}`}
-                    script={script}
-                  />
-                )}
+  const selectAct = (index: number, focusPanel = false) => {
+    if (index === activeAct) {
+      if (readAll)
+        panelRefs.current[index]?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      return;
+    }
+    focusPanelAfterChange.current = focusPanel || readAll;
+    setActiveAct(index);
+  };
 
-                {showAct(4) && (
-                  <ActFiveFinale
-                    report={report}
-                    script={script}
-                    onOpenPoster={openPoster}
-                    onOpenGallery={onOpenGallery}
-                  />
-                )}
+  const selectFigure = (id: string) => {
+    setSelectedId(id);
+    setActiveAct(0);
+    setShowPoster(false);
+  };
 
-                {!viewAllActs && (
-                  <ActBottomNav
-                    activeAct={activeAct}
-                    onPrev={() => setActiveAct((a) => Math.max(0, a - 1))}
-                    onNext={() => setActiveAct((a) => Math.min(ACTS.length - 1, a + 1))}
-                    onRetake={onRetake}
-                  />
-                )}
-              </div>
-            </motion.div>
-          ) : (
-            <div className="min-h-[420px] flex items-center justify-center px-6 text-center">
-              <p className="text-sm text-[#B8B0C4]">
-                {detailLoading
-                  ? '正在加载人物档案……'
-                  : detailError
-                    ? '人物档案暂时无法加载，请稍后重试。'
-                    : '正在准备剧场演出……'}
+  const handleTabKey = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (readAll) return;
+    const next =
+      event.key === 'ArrowRight'
+        ? (index + 1) % ACTS.length
+        : event.key === 'ArrowLeft'
+          ? (index + ACTS.length - 1) % ACTS.length
+          : event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? ACTS.length - 1
+              : null;
+    if (next === null) return;
+    event.preventDefault();
+    tabRefs.current[next]?.focus();
+  };
+
+  const panelBody = (index: number) => {
+    if (index === 0)
+      return (
+        <div className="result-profile entrance-profile" key={figure.id}>
+          <div className="entrance-portrait">
+            <FigurePortrait figure={figure} eager />
+            <PortraitCredit figureId={figure.id} />
+          </div>
+          <div className="entrance-description">
+            <p className="section-label">
+              {figure.id === matchResult.primaryMatch.figure.id
+                ? '与你最接近的人物'
+                : '另一位对照人物'}
+            </p>
+            <h3 className="entrance-name">{figure.name}</h3>
+            <p className="result-role">{figure.role}</p>
+            <p className="result-era">
+              {figure.lifespan} · {figure.era}
+            </p>
+            <p className="entrance-intro">
+              这份对照从六种日常倾向出发。接下来，看看你们相似和不同的地方。
+            </p>
+            <div className="result-profile-bottom">
+              <p className="result-score">
+                <strong>
+                  {selected.matchPercent}
+                  <span>%</span>
+                </strong>
+                <span>本次相似度</span>
               </p>
             </div>
-          )}
-        </AnimatePresence>
+            <p className="result-score-note">表示本次回答与人物设定的接近程度，不是准确率。</p>
+          </div>
+        </div>
+      );
+    if (!report)
+      return (
+        <p className="chapter-data-note">
+          {loading ? '正在读取人物资料…' : '人物资料暂未加载，请使用上方的重试按钮。'}
+        </p>
+      );
+    if (index === 1)
+      return (
+        <>
+          <div className="section-heading">
+            <p>两端是不同倾向，没有高低好坏之分。</p>
+            <div className="dimension-legend">
+              <span>
+                <i className="user-dot" />你
+              </span>
+              <span>
+                <i className="figure-tick" />
+                {figure.name}
+              </span>
+            </div>
+          </div>
+          <div className="dimension-list">
+            {report.dimensionComparisons.map((dimension) => (
+              <div className="dimension-row" key={dimension.key}>
+                <div className="dimension-heading">
+                  <h3>{dimension.label}</h3>
+                  <span>
+                    你 {dimension.userScore} · {figure.name} {dimension.figureScore}
+                  </span>
+                </div>
+                <div
+                  className="dimension-bar"
+                  role="img"
+                  aria-label={`${dimension.label}：你 ${dimension.userScore}，${figure.name} ${dimension.figureScore}；左侧${dimension.lowLabel}，右侧${dimension.highLabel}`}
+                >
+                  <span className="dimension-midpoint" />
+                  <span className="dimension-user" style={{ left: `${dimension.userScore}%` }} />
+                  <span
+                    className="dimension-figure"
+                    style={{ left: `${dimension.figureScore}%` }}
+                  />
+                </div>
+                <div className="dimension-endpoints">
+                  <span>{dimension.lowLabel}</span>
+                  <span>{dimension.highLabel}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <details className="report-details">
+            <summary>查看六维雷达图</summary>
+            <div className="report-radar">
+              <DualRadarChart
+                userVector={matchResult.userVector}
+                figureVector={figure.vector}
+                figureName={figure.name}
+              />
+            </div>
+          </details>
+        </>
+      );
+    if (index === 2)
+      return (
+        <>
+          <p className="chapter-intro">三个生平节点，展开了解背景。</p>
+          <div className="biography-accordion" key={figure.id}>
+            {report.figure.biographyMilestones.map((item, position) => (
+              <details key={`${item.period}-${position}`} open={position === 0}>
+                <summary>
+                  <span className="biography-number" aria-hidden="true">
+                    0{position + 1}
+                  </span>
+                  {item.period}
+                </summary>
+                <p>{item.detail}</p>
+              </details>
+            ))}
+          </div>
+        </>
+      );
+    if (index === 3)
+      return (
+        <>
+          <p className="chapter-intro">按本次分差排序，分别看看最接近和差异较大的维度。</p>
+          <div className="report-comparison chapter-comparison">
+            {[
+              { title: '相近的地方', rows: report.similarities },
+              { title: '不同的地方', rows: report.differences },
+            ].map(({ title, rows }) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                {rows.map((dimension) => (
+                  <article key={dimension.key}>
+                    <h4>
+                      {dimension.label}
+                      <span>相差 {dimension.absDelta} 分</span>
+                    </h4>
+                    <p>{comparisonText(dimension, figure.name)}</p>
+                    <p className="comparison-values">
+                      你 {dimension.userScore} · {figure.name} {dimension.figureScore}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      );
+    return (
+      <div className="curtain-call">
+        <div className="curtain-call-summary">
+          <FigurePortrait figure={figure} compact />
+          <div>
+            <p className="section-label">
+              这次与你最接近的{figure.culture === 'east' ? '东方' : '西方'}人物
+            </p>
+            <h3>{figure.name}</h3>
+            <p>相似度 {selected.matchPercent}% · 六维人物对照</p>
+          </div>
+        </div>
+        <p className="chapter-intro">保存这次结果，或继续认识另一位人物。</p>
+        <div className="curtain-call-actions">
+          <button
+            type="button"
+            className="ui-button ui-button-primary"
+            onClick={() => setShowPoster(true)}
+          >
+            <Download size={17} aria-hidden="true" />
+            保存结果海报
+          </button>
+          <button type="button" className="ui-button ui-button-secondary" onClick={onOpenGallery}>
+            浏览人物库
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
+        </div>
+        <p className="curtain-call-note">结果已保存在当前浏览器的“我的记录”中。</p>
       </div>
+    );
+  };
 
-      {showPosterModal && report && (
-        <Suspense fallback={null}>
+  return (
+    <div className={`result-page simple-theater ${readAll ? 'is-reading-all' : ''}`}>
+      <div className="section-heading result-toolbar">
+        <div>
+          <h1 className="section-label result-title" ref={titleRef} tabIndex={-1}>
+            你的测试结果
+          </h1>
+          <p className="chapter-format-label">五幕人物剧场</p>
+        </div>
+        <div className="result-header-actions">
+          <button
+            type="button"
+            className="ui-text-button"
+            onClick={() => setReadAll((value) => !value)}
+          >
+            {readAll ? '返回分幕阅读' : '完整阅读'}
+          </button>
+          <button type="button" className="ui-text-button" onClick={onRetake}>
+            <RotateCcw size={16} aria-hidden="true" />
+            重新测试
+          </button>
+        </div>
+      </div>
+      <div className="result-switcher" aria-label="切换对照人物">
+        {[matchResult.bestEast, matchResult.bestWest].map((item) => (
+          <button
+            type="button"
+            key={item.figure.id}
+            aria-pressed={figure.id === item.figure.id}
+            onClick={() => selectFigure(item.figure.id)}
+          >
+            <small>{item.figure.culture === 'east' ? '东方人物' : '西方人物'}</small>
+            <strong>{item.figure.name}</strong>
+            <span>相似度 {item.matchPercent}%</span>
+          </button>
+        ))}
+      </div>
+      <div
+        className="chapter-navigation"
+        ref={navRef}
+        role={readAll ? 'navigation' : 'tablist'}
+        aria-label="结果分幕"
+      >
+        {ACTS.map((act, index) => (
+          <button
+            type="button"
+            key={act.id}
+            id={`result-tab-${act.id}`}
+            ref={(element) => {
+              tabRefs.current[index] = element;
+            }}
+            role={readAll ? undefined : 'tab'}
+            aria-selected={readAll ? undefined : activeAct === index}
+            aria-current={readAll && activeAct === index ? 'location' : undefined}
+            tabIndex={readAll || activeAct === index ? 0 : -1}
+            onClick={() => selectAct(index)}
+            onKeyDown={(event) => handleTabKey(event, index)}
+          >
+            <span className="chapter-number" aria-hidden="true">
+              0{index + 1}
+            </span>
+            <span>{act.title}</span>
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {readAll ? '完整阅读 · 共五幕' : `${ACTS[activeAct].ordinal} / 共五幕`}
+      </p>
+      {!loading && !report && (
+        <div className="chapter-error" role="status">
+          <p>人物资料暂时无法读取，请联网后重试。</p>
+          <button
+            type="button"
+            className="ui-button ui-button-secondary"
+            onClick={() => setRetry((value) => value + 1)}
+          >
+            重新加载资料
+          </button>
+        </div>
+      )}
+      {ACTS.map((act, index) => (
+        <section
+          key={act.id}
+          ref={(element) => {
+            panelRefs.current[index] = element;
+          }}
+          className="chapter-panel"
+          role={readAll ? 'region' : 'tabpanel'}
+          aria-labelledby={`result-heading-${act.id}`}
+          tabIndex={readAll ? -1 : activeAct === index ? 0 : -1}
+          hidden={!readAll && activeAct !== index}
+        >
+          <div className="chapter-panel-inner">
+            <div className="chapter-heading">
+              <span aria-hidden="true">0{index + 1}</span>
+              <div>
+                <p>{act.ordinal}</p>
+                <h2 id={`result-heading-${act.id}`}>{act.title}</h2>
+              </div>
+            </div>
+            {panelBody(index)}
+            {!readAll && (
+              <div className="chapter-actions">
+                {index > 0 ? (
+                  <button
+                    type="button"
+                    className="ui-button ui-button-quiet"
+                    onClick={() => selectAct(index - 1, true)}
+                  >
+                    <ArrowLeft size={16} aria-hidden="true" />
+                    上一幕
+                  </button>
+                ) : (
+                  <span aria-hidden="true" />
+                )}
+                {index < ACTS.length - 1 ? (
+                  <button
+                    type="button"
+                    className="ui-button ui-button-primary"
+                    onClick={() => selectAct(index + 1, true)}
+                  >
+                    下一幕：{ACTS[index + 1].title}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="ui-text-button"
+                    onClick={() => selectAct(0, true)}
+                  >
+                    回看人物登场
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+      <p className="result-bottom-note">
+        结果用于自我探索与历史阅读。人物图像的性质、出处和许可均可查看。
+      </p>
+      {showPoster && report && (
+        <Suspense fallback={<p role="status">正在准备海报…</p>}>
           <PosterModal
             report={report}
             userVector={matchResult.userVector}
-            onClose={() => setShowPosterModal(false)}
+            onClose={() => setShowPoster(false)}
           />
         </Suspense>
       )}

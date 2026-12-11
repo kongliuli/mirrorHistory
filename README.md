@@ -4,7 +4,9 @@ React + TypeScript + Vite PWA，以六维性格向量匹配中外历史人物。
 
 **AI 功能暂时关闭**：页面不再显示对话与 AI 手记入口，静态产物不包含 AI 面板或接口调用。原组件和服务端实现保留在源码中；本地 Express 的 `/api/ai/*` 也统一返回 503，即使设置 Key 也不会调用模型。
 
-当前界面采用简洁的答题流程：选择快速版或完整版 → 每题选项确认后进入下一题。结果已恢复五幕剧场，可跳过序幕、逐幕阅读或展开全部五幕；AI 对话仍关闭。海报保留简约白与墨绿色两种样式，并加入真实史料图像与署名来源。
+当前界面采用简洁的答题流程：选择快速版或完整版 → 每题选项确认后进入下一题。结果在新版白底墨绿界面上分为“人物登场、六维对照、生平片段、相近与不同、谢幕留念”五幕。打开就显示人物，没有等待序幕；可逐幕阅读或切换为完整阅读。保留轻微登场动效，并尊重系统的减少动态效果设置。旧版深色幕布、候场、人物独白组件不进入当前结果页。
+
+分幕导航支持方向键移动焦点，Enter 确认切换；上一幕/下一幕按钮会将焦点移到新内容。人物资料加载失败时可以重新请求，不会把一次失败永久缓存。AI 对话仍关闭，120 张真实史料图与出处保持不变；海报保留简约白和墨绿色两种样式及完整署名。
 
 2026-12-11 页面改版参考了 [16Personalities](https://www.16personalities.com/ch) 的入口层级、[Truity](https://www.truity.com/test/big-five-personality-test) 的分步答题结构与 [IDRlabs](https://www.idrlabs.com/cn/test.php) 的测试导航。页面不借用这些产品的准确率、用户量或品牌素材。18 道题的场景和选项文案重新对应编写；题目 ID、选项 ID、快速版范围、评分增量、匹配公式与人物向量均未改变，旧记录仍可回读。文案调整没有新增心理测量有效性的证据。
 
@@ -95,7 +97,7 @@ npm start
 | `src/data/figureStore.ts` | 首屏人物索引、详情分片按需加载与 16 人内置降级数据 |
 | `data-src/figures/` | 120 位人物源数据（东方 60 / 西方 60） |
 | `scripts/build-figures.mjs` | 从源数据生成公开索引和 8 个详情分片 |
-| `src/components/ResultView.tsx`、`src/components/result/` | 五幕剧场、东西方人物切换、六维对照与生平故事 |
+| `src/components/ResultView.tsx` | 新版简洁五幕结果、东西方人物切换、六维条形对照与生平片段；`result/` 中旧剧场组件仅保留为历史代码，不由当前结果页导入 |
 | `src/components/PosterModal.tsx` | 原生模态框与 900×1200 PNG 海报导出 |
 | `public/portraits/`、`src/data/portraitAssets.ts` | 120 张审定图像、来源清单与首屏图片映射 |
 | `src/utils/storage.ts`、`vite.config.ts` | 浏览器档案持久化与 PWA 缓存策略 |

@@ -38,6 +38,9 @@ export function loadFigureShard(shardId: string): Promise<HistoricalFigure[]> {
   const promise = fetch(assetUrl(`/data/figures/shards/${shardId}.json`)).then(async (response) => {
     if (!response.ok) throw new Error(`Failed to load figure shard: ${response.status}`);
     return response.json() as Promise<HistoricalFigure[]>;
+  }).catch((error) => {
+    shardPromises.delete(shardId);
+    throw error;
   });
   shardPromises.set(shardId, promise);
   return promise;

@@ -41,11 +41,11 @@ export const DualRadarChart: React.FC<DualRadarChartProps> = ({
 
   const isTheater = theme === 'theater';
   const gridStroke = isTheater ? '#353042' : '#DDD6C8';
-  const userStroke = isTheater ? '#93C5FD' : '#24685D';
-  const userFill = isTheater ? '#60A5FA' : '#24685D';
-  const figureStroke = isTheater ? '#E5C17B' : '#8C6239';
-  const figureFill = isTheater ? '#E5C17B' : '#8C6239';
-  const dotOutline = isTheater ? '#16131E' : '#FFFFFF';
+  const userStroke = isTheater ? '#93C5FD' : '#1E5B50';
+  const userFill = isTheater ? '#60A5FA' : '#1E5B50';
+  const figureStroke = isTheater ? '#E5C17B' : '#A66E38';
+  const figureFill = isTheater ? '#E5C17B' : '#A66E38';
+  const dotOutline = isTheater ? '#16131E' : '#FAF8F3';
 
   return (
     <div className="w-full" data-testid="dual-radar-chart">

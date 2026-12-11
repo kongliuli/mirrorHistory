@@ -33,7 +33,6 @@ export const FigurePortrait: React.FC<FigurePortraitProps> = ({
   return (
     <div
       className={`figure-portrait relative overflow-hidden ${aspectClass} ${className}`}
-      style={{ backgroundColor: '#EFE9DD' }}
     >
       {showImage ? (
         <img

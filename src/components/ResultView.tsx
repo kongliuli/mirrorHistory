@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Download, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Download, RotateCcw } from 'lucide-react';
 import { getFigureByIdAsync } from '../data/figureStore';
 import { compareUserWithFigure } from '../utils/matching';
 import type { AssessmentMatchResult, DimensionComparison, HistoricalFigure } from '../types';
@@ -130,7 +130,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
   const panelBody = (index: number) => {
     if (index === 0)
       return (
-        <div className="result-profile entrance-profile" key={figure.id}>
+        <div className="entrance-profile" key={figure.id}>
           <div className="entrance-portrait">
             <FigurePortrait figure={figure} eager />
             <PortraitCredit figureId={figure.id} />
@@ -138,25 +138,45 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
           <div className="entrance-description">
             <p className="section-label">
               {figure.id === matchResult.primaryMatch.figure.id
-                ? '与你最接近的人物'
-                : '另一位对照人物'}
+                ? '与你最接近的历史镜像'
+                : '另一位跨时空对照人物'}
             </p>
             <h3 className="entrance-name">{figure.name}</h3>
             <p className="result-role">{figure.role}</p>
-            <p className="result-era">
+            <p className="result-era tabular-nums">
               {figure.lifespan} · {figure.era}
             </p>
+
+            {detail?.quote && (
+              <blockquote className="entrance-quote">
+                <p>“{detail.quote}”</p>
+                {detail.quoteSource && <footer>—— {detail.quoteSource}</footer>}
+              </blockquote>
+            )}
+
             <p className="entrance-intro">
-              这份对照从六种日常倾向出发。接下来，看看你们相似和不同的地方。
+              {detail?.summary ??
+                '这份对照从六种日常倾向出发。接下来，看看你们相似和不同的地方。'}
             </p>
+
             <div className="result-profile-bottom">
               <p className="result-score">
-                <strong>
+                <strong className="tabular-nums">
                   {selected.matchPercent}
                   <span>%</span>
                 </strong>
                 <span>本次相似度</span>
               </p>
+              {report && (
+                <button
+                  type="button"
+                  className="ui-button ui-button-secondary"
+                  onClick={() => setShowPoster(true)}
+                >
+                  <Download size={16} aria-hidden="true" />
+                  生成结果海报
+                </button>
+              )}
             </div>
             <p className="result-score-note">表示本次回答与人物设定的接近程度，不是准确率。</p>
           </div>
@@ -183,61 +203,60 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
               </span>
             </div>
           </div>
-          <div className="dimension-list">
-            {report.dimensionComparisons.map((dimension) => (
-              <div className="dimension-row" key={dimension.key}>
-                <div className="dimension-heading">
-                  <h3>{dimension.label}</h3>
-                  <span>
-                    你 {dimension.userScore} · {figure.name} {dimension.figureScore}
-                  </span>
+          <div className="dimensions-layout">
+            <div className="dimension-list">
+              {report.dimensionComparisons.map((dimension) => (
+                <div className="dimension-row" key={dimension.key}>
+                  <div className="dimension-heading">
+                    <h3>{dimension.label}</h3>
+                    <span className="tabular-nums">
+                      你 {dimension.userScore} · {figure.name} {dimension.figureScore}
+                    </span>
+                  </div>
+                  <div
+                    className="dimension-bar"
+                    role="img"
+                    aria-label={`${dimension.label}：你 ${dimension.userScore}，${figure.name} ${dimension.figureScore}；左侧${dimension.lowLabel}，右侧${dimension.highLabel}`}
+                  >
+                    <span className="dimension-midpoint" />
+                    <span className="dimension-user" style={{ left: `${dimension.userScore}%` }} />
+                    <span
+                      className="dimension-figure"
+                      style={{ left: `${dimension.figureScore}%` }}
+                    />
+                  </div>
+                  <div className="dimension-endpoints">
+                    <span>{dimension.lowLabel}</span>
+                    <span>{dimension.highLabel}</span>
+                  </div>
                 </div>
-                <div
-                  className="dimension-bar"
-                  role="img"
-                  aria-label={`${dimension.label}：你 ${dimension.userScore}，${figure.name} ${dimension.figureScore}；左侧${dimension.lowLabel}，右侧${dimension.highLabel}`}
-                >
-                  <span className="dimension-midpoint" />
-                  <span className="dimension-user" style={{ left: `${dimension.userScore}%` }} />
-                  <span
-                    className="dimension-figure"
-                    style={{ left: `${dimension.figureScore}%` }}
-                  />
-                </div>
-                <div className="dimension-endpoints">
-                  <span>{dimension.lowLabel}</span>
-                  <span>{dimension.highLabel}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <details className="report-details">
-            <summary>查看六维雷达图</summary>
-            <div className="report-radar">
+              ))}
+            </div>
+            <div className="radar-panel">
               <DualRadarChart
                 userVector={matchResult.userVector}
                 figureVector={figure.vector}
                 figureName={figure.name}
               />
             </div>
-          </details>
+          </div>
         </>
       );
     if (index === 2)
       return (
         <>
-          <p className="chapter-intro">三个生平节点，展开了解背景。</p>
-          <div className="biography-accordion" key={figure.id}>
+          <p className="chapter-intro">三个关键生平节点，在时代背景中理解人物的抉择。</p>
+          <div className="biography-timeline" key={figure.id}>
             {report.figure.biographyMilestones.map((item, position) => (
-              <details key={`${item.period}-${position}`} open={position === 0}>
-                <summary>
-                  <span className="biography-number" aria-hidden="true">
-                    0{position + 1}
-                  </span>
-                  {item.period}
-                </summary>
-                <p>{item.detail}</p>
-              </details>
+              <article className="biography-card" key={`${item.period}-${position}`}>
+                <span className="biography-index" aria-hidden="true">
+                  0{position + 1}
+                </span>
+                <div>
+                  <h3 className="biography-period">{item.period}</h3>
+                  <p className="biography-detail">{item.detail}</p>
+                </div>
+              </article>
             ))}
           </div>
         </>
@@ -245,22 +264,22 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
     if (index === 3)
       return (
         <>
-          <p className="chapter-intro">按本次分差排序，分别看看最接近和差异较大的维度。</p>
-          <div className="report-comparison chapter-comparison">
+          <p className="chapter-intro">按本次分差排序，分别看看最接近与最具反差的维度。</p>
+          <div className="report-comparison">
             {[
               { title: '相近的地方', rows: report.similarities },
               { title: '不同的地方', rows: report.differences },
             ].map(({ title, rows }) => (
-              <div key={title}>
+              <div className="comparison-column" key={title}>
                 <h3>{title}</h3>
                 {rows.map((dimension) => (
                   <article key={dimension.key}>
                     <h4>
                       {dimension.label}
-                      <span>相差 {dimension.absDelta} 分</span>
+                      <span className="tabular-nums">相差 {dimension.absDelta} 分</span>
                     </h4>
                     <p>{comparisonText(dimension, figure.name)}</p>
-                    <p className="comparison-values">
+                    <p className="comparison-values tabular-nums">
                       你 {dimension.userScore} · {figure.name} {dimension.figureScore}
                     </p>
                   </article>
@@ -279,10 +298,12 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
               这次与你最接近的{figure.culture === 'east' ? '东方' : '西方'}人物
             </p>
             <h3>{figure.name}</h3>
-            <p>相似度 {selected.matchPercent}% · 六维人物对照</p>
+            <p className="tabular-nums">相似度 {selected.matchPercent}% · 六维人物对照</p>
           </div>
         </div>
-        <p className="chapter-intro">保存这次结果，或继续认识另一位人物。</p>
+        <p className="chapter-intro">
+          你可以将这次对照保存为简约白或墨绿海报，或前往人物库按相似度查看全部 120 位历史人物。
+        </p>
         <div className="curtain-call-actions">
           <button
             type="button"
@@ -293,11 +314,11 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
             保存结果海报
           </button>
           <button type="button" className="ui-button ui-button-secondary" onClick={onOpenGallery}>
-            浏览人物库
-            <ArrowRight size={17} aria-hidden="true" />
+            <BookOpen size={17} aria-hidden="true" />
+            按相似度探索人物库
           </button>
         </div>
-        <p className="curtain-call-note">结果已保存在当前浏览器的“我的记录”中。</p>
+        <p className="curtain-call-note">结果已自动保存在当前浏览器的“我的记录”中。</p>
       </div>
     );
   };
@@ -309,9 +330,19 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
           <h1 className="section-label result-title" ref={titleRef} tabIndex={-1}>
             你的测试结果
           </h1>
-          <p className="chapter-format-label">五幕人物剧场</p>
+          <p className="chapter-format-label">五幕人物对照志</p>
         </div>
         <div className="result-header-actions">
+          {report && (
+            <button
+              type="button"
+              className="ui-text-button"
+              onClick={() => setShowPoster(true)}
+            >
+              <Download size={15} aria-hidden="true" />
+              保存海报
+            </button>
+          )}
           <button
             type="button"
             className="ui-text-button"
@@ -320,11 +351,12 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
             {readAll ? '返回分幕阅读' : '完整阅读'}
           </button>
           <button type="button" className="ui-text-button" onClick={onRetake}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             重新测试
           </button>
         </div>
       </div>
+
       <div className="result-switcher" aria-label="切换对照人物">
         {[matchResult.bestEast, matchResult.bestWest].map((item) => (
           <button
@@ -333,12 +365,21 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
             aria-pressed={figure.id === item.figure.id}
             onClick={() => selectFigure(item.figure.id)}
           >
-            <small>{item.figure.culture === 'east' ? '东方人物' : '西方人物'}</small>
-            <strong>{item.figure.name}</strong>
-            <span>相似度 {item.matchPercent}%</span>
+            <FigurePortrait
+              figure={item.figure}
+              compact
+              className="result-switcher-thumb"
+              aspectClass="aspect-square"
+            />
+            <div className="result-switcher-body">
+              <small>{item.figure.culture === 'east' ? '东方镜像' : '西方镜像'}</small>
+              <strong>{item.figure.name}</strong>
+            </div>
+            <span className="result-switcher-score tabular-nums">{item.matchPercent}%</span>
           </button>
         ))}
       </div>
+
       <div
         className="chapter-navigation"
         ref={navRef}
@@ -367,9 +408,11 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
           </button>
         ))}
       </div>
+
       <p className="sr-only" aria-live="polite">
         {readAll ? '完整阅读 · 共五幕' : `${ACTS[activeAct].ordinal} / 共五幕`}
       </p>
+
       {!loading && !report && (
         <div className="chapter-error" role="status">
           <p>人物资料暂时无法读取，请联网后重试。</p>
@@ -382,6 +425,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
           </button>
         </div>
       )}
+
       {ACTS.map((act, index) => (
         <section
           key={act.id}
@@ -394,7 +438,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
           tabIndex={readAll ? -1 : activeAct === index ? 0 : -1}
           hidden={!readAll && activeAct !== index}
         >
-          <div className="chapter-panel-inner">
+          <div className="chapter-panel-inner chapter-card">
             <div className="chapter-heading">
               <span aria-hidden="true">0{index + 1}</span>
               <div>
@@ -440,9 +484,11 @@ export const ResultView: React.FC<ResultViewProps> = ({ matchResult, onRetake, o
           </div>
         </section>
       ))}
+
       <p className="result-bottom-note">
         结果用于自我探索与历史阅读。人物图像的性质、出处和许可均可查看。
       </p>
+
       {showPoster && report && (
         <Suspense fallback={<p role="status">正在准备海报…</p>}>
           <PosterModal

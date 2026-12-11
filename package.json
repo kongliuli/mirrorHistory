@@ -14,7 +14,8 @@
     "validate:figures": "node scripts/validate-figures.mjs",
     "validate:questions": "node --import tsx scripts/validate-question-structure.mjs",
     "validate:monte-carlo": "node --import tsx scripts/validate-monte-carlo.mjs",
-    "test": "node --import tsx --test src/**/*.test.ts"
+    "diagnose:coverage": "node --import tsx scripts/diagnose-match-coverage.mjs",
+    "test": "node --import tsx --test src/**/*.test.ts scripts/*.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

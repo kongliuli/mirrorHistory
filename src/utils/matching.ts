@@ -125,8 +125,11 @@ export function calculateFigureAffinity(
   const cosineSimilarity = denom > 1e-6 ? dotCentered / denom : 0;
   const cosineNormalized = (cosineSimilarity + 1) / 2; // 0..1
 
-  // Weighted blend: Euclidean captures absolute intensity, cosine captures directional shape
-  const blended = distanceScore * 0.65 + cosineNormalized * 0.35;
+  // Keep directional shape as the primary signal. The deep questionnaire has
+  // three questions per dimension, so its random answers cluster near 50. A
+  // cosine-heavy blend keeps those central profiles distributed by their
+  // six-dimensional direction while retaining a distance term for intensity.
+  const blended = distanceScore * 0.2 + cosineNormalized * 0.8;
   const matchPercent = Math.max(46, Math.min(98, Math.round(42 + blended * 56)));
 
   return {

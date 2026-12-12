@@ -37,17 +37,27 @@ test('coupled questions are rejected rather than producing a false exact probabi
   assert.throws(() => buildScoreAxes([question]), /exactly one dimension/);
 });
 
-for (const [mode, id, sequence] of [
-  ['quick', 'qiu-jin', 'CDCDCDDDDDDD'],
-  ['quick', 'van-gogh', 'DDADDCDDBDDD'],
-  ['deep', 'qiu-jin', 'BDBDBDDDDDDDDDDDDD'],
-  ['deep', 'van-gogh', 'DCADDBDDADDDDDCDDD'],
+for (const [mode, id, sequence, expectedVector] of [
+  ['quick', 'qiu-jin', 'CDCDCDDDDDDD', [78, 92, 78, 92, 78, 92]],
+  ['quick', 'van-gogh', 'DDADDCDDBDDD', [92, 92, 22, 92, 92, 78]],
+  ['deep', 'qiu-jin', 'BDBDBDDDDDDDDDDDDD', [73, 92, 73, 92, 73, 92]],
+  ['deep', 'van-gogh', 'DCADDBDDADDDDDCDDD', [92, 83, 27, 92, 92, 73]],
 ]) {
   test(`${id} is reachable through actual ${mode} answers in the full 120-person library`, async () => {
     const questions = getQuestionsByMode(mode);
     assert.equal(sequence.length, questions.length);
     const answers = Object.fromEntries(questions.map((question, index) => [question.id, question.options[sequence.charCodeAt(index) - 65].id]));
-    const result = matchHistoricalFigures(computeUserVector(answers, questions), await loadFigures());
+    const userVector = computeUserVector(answers, questions);
+    assert.deepEqual([
+      userVector.reason,
+      userVector.order,
+      userVector.social,
+      userVector.drive,
+      userVector.empathy,
+      userVector.risk,
+    ], expectedVector);
+    const result = matchHistoricalFigures(userVector, await loadFigures());
     assert.equal(result.primaryMatch.figure.id, id);
+    assert.ok(result.primaryMatch.rawAffinity > result.rankings[1].rawAffinity);
   });
 }

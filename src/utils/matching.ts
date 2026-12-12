@@ -18,7 +18,7 @@ export function clampScore(value: number): number {
 
 /**
  * Compute a normalized 6-dimensional personality vector (5..95) from user answers.
- * Scales dynamically by the number of answered questions so both 8-question Quick mode
+ * Scales dynamically by the number of answered questions so both 12-question Quick mode
  * and 18-question Deep mode achieve full, expressive dynamic range across 0-100.
  */
 export function computeUserVector(
